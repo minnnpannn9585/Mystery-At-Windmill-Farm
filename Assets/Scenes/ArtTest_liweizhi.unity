@@ -32602,6 +32602,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hen_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a0f0144e12384b098b4bf109b31816f4, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: d32692cd89e194988994e9c50e6c5030, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32676,6 +32680,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chicken1_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 6e0775d01c184290a16dc1a23c9db05c, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: 622dc71df956c46c58aacebbbb51a23c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32750,6 +32758,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chicken3_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 1cd23ccced2345a78236ff71679f1310, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: b7d8a989966424e2480ac73766b037bc, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32824,6 +32836,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chicken4_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 9f3a0ac1014144ca8db8454403f057e7, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: 3f32c4466c76342ff9d8c14315a35526, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32898,6 +32914,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chicken5_Eggshell_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: caa1bd8c74db4db7b958d393b7058fa4, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: 980df69f00f294fccbedce39885b43db, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32972,6 +32992,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chicken2_202611
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a5607eaebf9c4fb6a05e66dc5a4fd97a, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 9100000, guid: 959b1997e4cc846938332d0957b030f2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
