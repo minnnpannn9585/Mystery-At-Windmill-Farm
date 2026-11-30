@@ -7,6 +7,7 @@ namespace EggRescue
     public sealed class DialogueManager : MonoBehaviour
     {
         public static DialogueManager Instance { get; private set; }
+        public static event System.Action<string, DialogueNode, bool> LinePresented;
 
         [SerializeField] GameObject dialoguePanel;
         [SerializeField] GameObject playerNamePanel;
@@ -189,7 +190,7 @@ namespace EggRescue
             PresentPanel();
             GameEvents.RaiseDialogueStarted();
             AudioDirector.PlayAudio("audio_hello");
-            UpdateDialogueUi();
+            UpdateDialogueUi(true);
         }
 
         public bool JumpToNode(int nodeId)
@@ -249,7 +250,7 @@ namespace EggRescue
             UpdateDialogueUi();
         }
 
-        void UpdateDialogueUi()
+        void UpdateDialogueUi(bool firstLine = false)
         {
             var guard = 0;
             while (guard++ < 48)
@@ -303,6 +304,7 @@ namespace EggRescue
             SetNextVisible(false);
             if (playerPanel != null) playerPanel.SetActive(false);
             ClearOptionButtons();
+            LinePresented?.Invoke(_graph.Module, _current, firstLine);
             UpdateNpcInfo(_current);
         }
 
