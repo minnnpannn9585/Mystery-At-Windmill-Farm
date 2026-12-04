@@ -24189,7 +24189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae289f1b8154244438784b887fe0011b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cheesePrefab: {fileID: 0}
+  cheesePrefab: {fileID: 653259988731356698, guid: 32f7eabdcba4a40a1b31743ecfd5db94, type: 3}
 --- !u!114 &710000138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88699,6 +88699,93 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!1001 &381201101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5656698708996004788, guid: 96524c8c5d7df46a6bb83116d071452e, type: 3}
+      propertyPath: m_Name
+      value: "谷仓对面 · 调查空地"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500353779720287252, guid: 96524c8c5d7df46a6bb83116d071452e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500353779720287252, guid: 96524c8c5d7df46a6bb83116d071452e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500353779720287252, guid: 96524c8c5d7df46a6bb83116d071452e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 96524c8c5d7df46a6bb83116d071452e, type: 3}
+--- !u!1 &381201103
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 7
+  m_Component:
+  - component: {fileID: 381201104}
+  - component: {fileID: 381201105}
+  - component: {fileID: 381201106}
+  m_Layer: 0
+  m_Name: "近岸 · 第一块桥板"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &381201104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381201103}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.4115144, z: 0, w: 0.9114033}
+  m_LocalPosition: {x: -28.12, y: -2.37, z: 7.78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -48.6, z: 0}
+--- !u!65 &381201105
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381201103}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.25, y: 4, z: 2.15}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!114 &381201106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381201103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b4c22d831a3a49548f7a6bf794b7c5d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -88726,3 +88813,5 @@ SceneRoots:
   - {fileID: 1186902054}
   - {fileID: 6846368}
   - {fileID: 1317654481}
+  - {fileID: 381201101}
+  - {fileID: 381201104}

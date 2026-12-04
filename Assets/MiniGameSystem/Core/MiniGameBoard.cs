@@ -252,6 +252,8 @@ namespace EggRescue.MiniGame
                 bgArt.SetAsFirstSibling();   // 贴在最底，BodyBg 之下也不影响（BodyBg 近乎全透明）
             }
 
+            if(Def!=null) SheepChapterPuzzles.Layout(Body,Def.Id);
+
             _hintButton = MiniGameUIKit.Btn(Root, "Hint", "提示 0/2", MiniGameTheme.Yellow, MiniGameTheme.Deep, 20f);
             MiniGameUIKit.PlaceArt((RectTransform)_hintButton.transform, MiniGameLayout.HintButtonArea);
             _hintLabel = _hintButton.GetComponentInChildren<TMP_Text>();
@@ -287,7 +289,7 @@ namespace EggRescue.MiniGame
                 _replay = new MiniGameReplay(Root);
                 var module = replayModule;
                 var tag = Content.ReplayTag;
-                replayBtn.onClick.AddListener(() => _replay.Open(module, tag));
+                replayBtn.onClick.AddListener(() => _replay.Open(module, tag, LinearCase.ReplayText(DefId)));
             }
 
             BuildConfirm();

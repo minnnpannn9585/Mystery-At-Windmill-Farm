@@ -46,7 +46,7 @@ namespace EggRescue
                 WirePickup(existing.gameObject, marker.name);
                 return;
             }
-            if (CheeseRegistry.IsPicked(marker.name)) return;
+            if (!LinearCase.Active && CheeseRegistry.IsPicked(marker.name)) return;
             var go = Instantiate(cheesePrefab, marker);
             go.name = ChildName;
             go.transform.localPosition = Vector3.zero;

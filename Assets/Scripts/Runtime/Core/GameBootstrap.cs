@@ -44,6 +44,8 @@ namespace EggRescue
             InteractionPointVfx.ClearDiscovered();
             ClimbPathPoint.ResetPaths();
             SaveService.ClearPose();
+            if (SceneManager.GetActiveScene().name == GameSession.GameSceneName)
+                gameObject.AddComponent<LinearCase>();
             if (GameSession.ShouldLoadSave())
                 SaveService.Load();
             GameSession.Consume();
@@ -51,7 +53,8 @@ namespace EggRescue
             EnsureDialogue();
             EnsurePlayer();
             EnsureSystems();
-            AutoWireWorld();
+            if (LinearCase.Active) gameObject.AddComponent<LinearWorld>();
+            else AutoWireWorld();
             DisableDouyinRuntime();
         }
 
@@ -63,8 +66,17 @@ namespace EggRescue
                     GameEvents.SetPaused(!GameEvents.Paused);
                 return;
             }
+            // A modal owns its input until it commits or cancels.
+            if (GameEvents.InputLocked || LinearCase.Busy || EggRescue.MiniGame.MiniGameHost.IsOpen) return;
             if (Input.GetKeyDown(KeyCode.F5)) SaveService.Save();
-            if (Input.GetKeyDown(KeyCode.F9)) SaveService.Load();
+            if (Input.GetKeyDown(KeyCode.F9) && SaveService.Load())
+            {
+                if (PlayerController.Instance != null)
+                    ApplySavedPose(PlayerController.Instance.gameObject);
+                if (CheeseSpawner.Instance != null) CheeseSpawner.Instance.SpawnAll();
+                foreach (var pickup in FindObjectsOfType<CheesePickup>(true)) pickup.ApplyVisibility();
+            }
+            if (LinearCase.Active) return;
             // F7 自检：直接开 T7（证词归位）。之前这里开的是 M1 的 DEBUG-01，
             // 它按设计「错位留存」，跟 T7 的「错误卡闪后回位」相反，导致按 F7 永远测不到 T7 的回位逻辑。
             // 用 def 重载打开 sample（sample def 不进 Registry 的 Index，Open(id) 找不到）。
@@ -278,9 +290,9 @@ namespace EggRescue
         {
             if (GetComponent<PauseMenu>() == null)
                 gameObject.AddComponent<PauseMenu>();
-            if (FindObjectOfType<MouseBrotherShop>() == null)
+            if (!LinearCase.Active && FindObjectOfType<MouseBrotherShop>() == null)
                 gameObject.AddComponent<MouseBrotherShop>();
-            if (FindObjectOfType<CheeseRefreshManager>() == null)
+            if (!LinearCase.Active && FindObjectOfType<CheeseRefreshManager>() == null)
                 gameObject.AddComponent<CheeseRefreshManager>();
             var notebook = GameObject.Find("Notebook");
             if (notebook != null && notebook.GetComponent<BookController>() == null)

@@ -75,7 +75,7 @@ namespace EggRescue.MiniGame.EditorTools
         void Update()
         {
             var board = MiniGameHost.IsOpen ? FindObjectOfType<TestimonyBoard>() : null;
-            var show = board != null;
+            var show = board != null && !LinearCase.Active;
             if (_panel != null) _panel.gameObject.SetActive(show);
             if (!show) return;
 

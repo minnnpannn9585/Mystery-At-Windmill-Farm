@@ -11,9 +11,21 @@ namespace EggRescue
     {
         const string FileName = "windmill_farm_save.json";
 
+#if UNITY_EDITOR
+        public static string TestPath;
+#endif
         public static string Path
         {
-            get { return System.IO.Path.Combine(Application.persistentDataPath, FileName); }
+            get {
+#if UNITY_EDITOR
+                if (!string.IsNullOrEmpty(TestPath)) return TestPath;
+                if (Application.isBatchMode) {
+                    var file=Environment.GetEnvironmentVariable("WINDMILL_TEST_SAVE_PATH");
+                    if (!string.IsNullOrEmpty(file)) return file;
+                }
+#endif
+                return System.IO.Path.Combine(Application.persistentDataPath, FileName);
+            }
         }
 
         public static bool Exists()
@@ -61,7 +73,7 @@ namespace EggRescue
         static void WriteFile()
         {
             var sb = new StringBuilder();
-            sb.Append("{\n");
+            sb.Append("{\n  \"linearCaseVersion\": 1,\n");
             sb.Append("  \"variables\": {\n");
             var first = true;
             foreach (var kv in GameState.All)
@@ -116,7 +128,10 @@ namespace EggRescue
             MiniGameSave.AppendJson(sb);
             AppendPlayer(sb);
             sb.Append("\n}\n");
-            File.WriteAllText(Path, sb.ToString(), Encoding.UTF8);
+            var temp = Path + ".tmp";
+            File.WriteAllText(temp, sb.ToString(), Encoding.UTF8);
+            if (File.Exists(Path)) File.Replace(temp, Path, null);
+            else File.Move(temp, Path);
         }
 
         static void AppendPlayer(StringBuilder sb)
@@ -149,7 +164,14 @@ namespace EggRescue
         public static bool Load()
         {
             if (!File.Exists(Path)) return false;
-            var json = JsonValue.Parse(File.ReadAllText(Path, Encoding.UTF8));
+            JsonValue json;
+            try { json = JsonValue.Parse(File.ReadAllText(Path, Encoding.UTF8)); }
+            catch (Exception ex) { Debug.LogError("[SaveService] " + ex.Message); return false; }
+            if (json["variables"].Type != JsonValue.Kind.Object) return false;
+            bool legacy = !json.Has("linearCaseVersion");
+            if (legacy && !File.Exists(Path + ".pre-linear")) File.Copy(Path, Path + ".pre-linear");
+            GameState.LoadDefaults();
+            NpcRegistry.ResetBranchesToStart();
             var vars = json["variables"];
             if (vars.Type == JsonValue.Kind.Object && vars.ObjectValue != null)
             {
@@ -177,6 +199,8 @@ namespace EggRescue
                 GameState.SaveBranchFlag(flag.AsString());
             MiniGameSave.Read(json["miniGames"]);
             ReadPose(json["player"]);
+            if (legacy) CaseMigration.Import();
+            LinearCase.Restored();
             Debug.Log("[SaveService] loaded " + Path);
             return true;
         }

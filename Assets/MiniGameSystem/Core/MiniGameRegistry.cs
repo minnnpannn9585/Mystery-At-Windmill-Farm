@@ -25,6 +25,7 @@ namespace EggRescue.MiniGame
             // 自检局不进 Defs —— §15.1 那张表只放正式 19 局，多一条会污染 ByTemplate 统计。
             // 但它必须能被查出来，否则自检入口会停在「unknown def id」。
             if (id == DebugId) return DebugDef;
+            if (id.StartsWith("L0")) return SheepChapterPuzzles.Find(id);
             // Q12 的续段同样不进主表（维持 19 局统计），但要能被 Host 按 id 查到做无缝衔接。
             if (id == "Q12B") return Q12Continuation;
             return null;
@@ -61,6 +62,7 @@ namespace EggRescue.MiniGame
             if (def == null) return null;
             // M1：自检局
             if (def.Id == DebugId) return MiniGameContent.DebugDefault();
+            if (def.Id != null && def.Id.StartsWith("L0")) return SheepChapterPuzzles.Content(def.Id);
             // M2：七个模板的示例内容，只为「板子能单独开起来验收」
             if (def.Id != null && def.Id.StartsWith(MiniGameSamples.Prefix))
                 return MiniGameSamples.For(def.Template);

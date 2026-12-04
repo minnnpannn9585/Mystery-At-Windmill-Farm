@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace EggRescue
 {
-    public sealed class BookController : MonoBehaviour
+    public sealed partial class BookController : MonoBehaviour
     {
         public Button open;
         public Button close;
@@ -93,6 +93,7 @@ namespace EggRescue
 
         void OnLocaleChanged()
         {
+            if (LinearCase.Active) { RefreshLinearJournal(true); return; }
             if (_intelText.Count == 0) return;
             RebuildIntel();
         }
@@ -131,20 +132,24 @@ namespace EggRescue
             }
             foreach (var mod in _mods)
                 if (mod.Go != null) mod.Go.SetActive(false);
-            RebuildIntel();
+            if (LinearCase.Active) InstallLinearJournal();
+            else RebuildIntel();
             HidePages();
             ShowPage();
             ResolveIcon();
             RefreshOpenInteractable();
             UpdatePageDots();
-            CheckAllEntries();
+            if (LinearCase.Active) RefreshLinearJournal(true);
+            else CheckAllEntries();
         }
 
         void Update()
         {
             RefreshOpenInteractable();
             TickIcon(Time.deltaTime);
-            if (!GameEvents.Paused && !GameEvents.DialogueActive && NotebookTogglePressed())
+            if (LinearCase.Active && IsOpen() && Input.GetKeyDown(KeyCode.Escape))
+            { if (!CloseLinearDetail()) OnCloseClick(); }
+            else if (!GameEvents.Paused && !GameEvents.DialogueActive && NotebookTogglePressed())
             {
                 if (IsOpen()) OnCloseClick();
                 else if (open != null && open.gameObject.activeSelf) OnOpenClick();
@@ -185,6 +190,8 @@ namespace EggRescue
 
         void OnVarChanged(string name)
         {
+            // A load replaces many variables before its single Restored notification.
+            if (LinearCase.Active) return;
             CheckAllEntries();
             if (!string.IsNullOrEmpty(name) && (name.StartsWith("Mouse_CheapSold_") || name.StartsWith("Mouse_PremiumSold_")))
                 SpawnIntel(name, true);
@@ -422,20 +429,22 @@ namespace EggRescue
 
         void OnOpenClick()
         {
-            if (GameEvents.DialogueActive || IsOpen()) return;
+            if (GameEvents.DialogueActive || IsOpen() || (LinearCase.Active && LinearCase.Busy)) return;
             AudioDirector.PlayAudio("audio_openNote");
             HideHud();
             boolPanel.SetActive(true);
             if (close != null) close.gameObject.SetActive(true);
             GameEvents.RaiseNotebookOpened();
             UpdateRedDot();
-            CheckAllEntries();
+            if (LinearCase.Active) RefreshLinearJournal();
+            else CheckAllEntries();
             HidePages();
             ShowPage();
         }
 
         void OnCloseClick()
         {
+            CloseLinearDetail();
             AudioDirector.PlayAudio("audio_closeNote");
             boolPanel.SetActive(false);
             RestoreHud();
@@ -450,6 +459,8 @@ namespace EggRescue
         void GoToPage(int page)
         {
             if (pageContents == null || page < 1 || page > pageContents.Length || page == _page) return;
+            if (LinearCase.Active && page == 5 && !_linearSheepVisible) return;
+            CloseLinearDetail();
             AudioDirector.PlayAudio("audio_switchPage");
             _page = page;
             HidePages();
@@ -515,7 +526,7 @@ namespace EggRescue
 
         void UpdatePageDots()
         {
-            for (var page = 1; page <= 4; page++)
+            for (var page = 1; page <= (pageContents == null ? 4 : pageContents.Length); page++)
             {
                 List<GameObject> dots;
                 if (!_pageDots.TryGetValue(page, out dots)) continue;
@@ -549,7 +560,7 @@ namespace EggRescue
         void RefreshOpenInteractable()
         {
             if (open == null) return;
-            var can = !GameEvents.DialogueActive && !GameEvents.Paused;
+            var can = !GameEvents.DialogueActive && !GameEvents.Paused && (!LinearCase.Active || !LinearCase.Busy);
             if (_lastOpenInteractable == can) return;
             _lastOpenInteractable = can;
             open.interactable = can;

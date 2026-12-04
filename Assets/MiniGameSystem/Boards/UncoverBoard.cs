@@ -45,7 +45,7 @@ namespace EggRescue.MiniGame.Boards
         string _parkId;
         int _movedCount;
 
-        protected override string FooterText { get { return "拨开 ｜ 拖动草束 · 点击显露处"; } }
+        protected override string FooterText { get { return Def!=null && Def.Id=="L05"?"拨开 ｜ 拖动薄粉 · 点击显露处":"拨开 ｜ 拖动草束 · 点击显露处"; } }
 
         protected override void BuildBoard()
         {
@@ -93,6 +93,12 @@ namespace EggRescue.MiniGame.Boards
                     MiniGameTheme.Alpha(new Color(0.72f, 0.62f, 0.32f), 0.95f), 14f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, seg.Size);
 
+                if(Def.Id=="L03" || Def.Id=="L05")
+                {
+                    rect.GetComponent<Image>().color=Def.Id=="L05"?new Color(.89f,.84f,.74f):new Color(.73f,.60f,.35f);
+                    var caption=MiniGameUIKit.Label(rect,"遮挡物",25,MiniGameTheme.Deep);
+                    MiniGameUIKit.Stretch(caption.rectTransform);caption.text=seg.Label;
+                }
                 var piece = AddPiece(seg.Id, rect, home);
                 _bundles.Add(new BundleView
                 {
@@ -156,6 +162,17 @@ namespace EggRescue.MiniGame.Boards
         /// 每帧按草束**当前**位置重算：还剩任何一束压在目标上，目标就保持隐藏且不可点。
         /// 好处是「拖走 → 露出 → 再拖回来 → 重新盖住」全都自动成立，不用额外写反悔分支。
         /// </summary>
+        bool NestGrassParked()
+        {
+            if (Def.Id != "Q12") return true;
+            if (_movedCount != _bundles.Count || Content.Slots.Length == 0) return false;
+            var bay=Content.Slots[0];
+            var bounds=new Rect(bay.Pos.x,-bay.Pos.y-bay.Size.y,bay.Size.x,bay.Size.y);
+            foreach (var bundle in _bundles)
+                if (!bundle.Moved || !bounds.Contains(bundle.Rect.anchoredPosition)) return false;
+            return true;
+        }
+
         void RefreshCoverage(float dt)
         {
             var step = dt <= 0f ? 1f : dt / RevealDuration;
@@ -166,7 +183,7 @@ namespace EggRescue.MiniGame.Boards
                 if (target.Confirmed) continue;
 
                 var covered = FindCoveringBundle(target) != null;
-                var want = !covered;
+                var want = !covered && NestGrassParked();
 
                 if (want && !target.Revealed)
                 {
@@ -209,7 +226,7 @@ namespace EggRescue.MiniGame.Boards
             if (bundle == null) return false;
 
             // 进停放区：按挪开顺序在框内竖排，留出实物感（草束留在画面里，不飞出）
-            var slotY = 70f + _movedCount * 130f;
+            var slotY = 70f + (Def.Id=="Q12" ? _bundles.IndexOf(bundle) : _movedCount) * 130f;
             var home = BodyPoint(Content.Slots[0].Pos.x + Content.Slots[0].Size.x * 0.5f,
                 Content.Slots[0].Pos.y + slotY);
             bundle.Piece.HomePos = home;
@@ -312,7 +329,7 @@ namespace EggRescue.MiniGame.Boards
                 {
                     var bundle = FindBundle(moved[i]);
                     if (bundle == null || bundle.Moved) continue;
-                    var slotY = 70f + _movedCount * 130f;
+                    var slotY = 70f + (Def.Id=="Q12" ? _bundles.IndexOf(bundle) : _movedCount) * 130f;
                     var home = BodyPoint(Content.Slots[0].Pos.x + Content.Slots[0].Size.x * 0.5f,
                         Content.Slots[0].Pos.y + slotY);
                     bundle.Piece.HomePos = home;

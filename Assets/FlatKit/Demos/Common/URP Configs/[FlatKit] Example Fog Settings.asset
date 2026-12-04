@@ -134,9 +134,9 @@ Material:
     - _DistanceFogIntensity: 0.208
     - _DistanceHeightBlend: 0.5
     - _Far: 277
-    - _HeightFogIntensity: 0.22
-    - _HighWorldY: 7
-    - _LowWorldY: -1
+    - _HeightFogIntensity: 0.5
+    - _HighWorldY: 35
+    - _LowWorldY: 5
     - _Near: 17.3
     m_Colors: []
   m_BuildTextureStacks: []

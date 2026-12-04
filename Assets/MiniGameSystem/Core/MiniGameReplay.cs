@@ -86,8 +86,14 @@ namespace EggRescue.MiniGame
         }
 
         /// <summary>按 Content 的模块名 + DocTag 前缀取原文并逐句显示。无数据时给出可见提示，不静默。</summary>
-        public void Open(string module, string tag)
+        public void Open(string module, string tag, string currentTestimony=null)
         {
+            if(!string.IsNullOrEmpty(currentTestimony)) {
+                _log.text=currentTestimony; _overlay.SetAsLastSibling(); _overlay.gameObject.SetActive(true);
+                var viewport=_overlay.GetComponentInChildren<ScrollRect>();
+                if(viewport)viewport.verticalNormalizedPosition=1f;
+                return;
+            }
             if (string.IsNullOrEmpty(module) || string.IsNullOrEmpty(tag))
             {
                 _log.text = "（本局无重听记录）";

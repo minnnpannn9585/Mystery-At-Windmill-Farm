@@ -12,6 +12,10 @@ namespace EggRescue
 
         bool _pickedThisSession;
 
+        // Existing farm pickups get one fresh collectible after the reunion;
+        // keep the original claims so loading an earlier checkpoint also works.
+        string ClaimId { get { return LinearCase.Active && LinearCase.Done("caseClosed") && Id.StartsWith("C01_") ? "reunion/" + Id : Id; } }
+
         string Id
         {
             get
@@ -54,7 +58,7 @@ namespace EggRescue
 
         void LateUpdate()
         {
-            if (_pickedThisSession || CheeseRegistry.IsPicked(Id)) return;
+            if (_pickedThisSession || CheeseRegistry.IsPicked(ClaimId)) return;
             var player = PlayerController.Instance;
             if (player == null) return;
             var cc = player.GetComponent<CharacterController>();
@@ -80,20 +84,21 @@ namespace EggRescue
 
         public void TryPickup()
         {
-            if (_pickedThisSession || CheeseRegistry.IsPicked(Id)) return;
+            if (GameEvents.InputLocked || LinearCase.Busy || _pickedThisSession || CheeseRegistry.IsPicked(ClaimId)) return;
             if (requiresNGPlus && !GameState.GetBool("NGPlus")) return;
             _pickedThisSession = true;
             GameState.SetInt("CheeseCount", GameState.GetInt("CheeseCount") + amount);
-            CheeseRegistry.MarkPicked(Id);
+            CheeseRegistry.MarkPicked(ClaimId);
             AudioDirector.PlayAudio("audio_cheese");
             PlayVfx();
             Hide(false);
+            if (LinearCase.Active) SaveService.Save();
         }
 
         public void ApplyVisibility()
         {
             var ngOk = !requiresNGPlus || GameState.GetBool("NGPlus");
-            if (ngOk && !CheeseRegistry.IsPicked(Id))
+            if (ngOk && !CheeseRegistry.IsPicked(ClaimId))
             {
                 _pickedThisSession = false;
                 Show();

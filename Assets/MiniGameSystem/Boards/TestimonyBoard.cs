@@ -433,26 +433,6 @@ namespace EggRescue.MiniGame.Boards
 
         // ---------------- 交互 ----------------
 
-        protected override void OnCarryBegin(Vector2 local)
-        {
-            // 从槽里拿起来 → 释放该槽的容量（否则挪来挪去会把槽占满）
-            var piece = CarryingPiece;
-            if (piece == null) return;
-            string slotId;
-            if (!_slotOf.TryGetValue(piece.Id, out slotId)) return;
-
-            var slot = FindSlot(slotId);
-            if (slot != null)
-            {
-                slot.Cards.Remove(piece.Id);
-                PaintSlot(slot);
-                // 从槽里拿起来了：把「家」从槽位改回拖拽前的真实位置，
-                // 这样放错时（无论走 ReturnHome 还是渐入回位）都回得到起手处。
-                piece.HomePos = piece.DragOrigin;
-            }
-            _slotOf.Remove(piece.Id);
-        }
-
         protected override bool OnDrop(DropTarget target, CarryHandle handle)
         {
             var card = Content.Card(handle != null ? handle.Id : null);
@@ -477,9 +457,9 @@ namespace EggRescue.MiniGame.Boards
             var slot = FindSlot(target.Id);
             if (slot == null) return false;
 
-            // 槽里已经有卡（无论对错）就不许再放：拒绝 + 闪红 + 渐入回原位，杜绝重叠。
-            // 之前只看 slot.Full，一槽多卡或重复拖同一槽时仍会叠加，这里改成「非空即拒」。
-            if (slot.Cards.Count > 0)
+            // A confirmed statement is filed once. Q13 accepts two different
+            // cards for the same event. Single-card slots retain their capacity.
+            if (slot.Full || _slotOf.ContainsKey(card.Id))
             {
                 if (rect != null) FlashHighlight(rect, MiniGameTheme.Orange, 2, restoreOnEnd: true);
                 return false;
@@ -489,22 +469,28 @@ namespace EggRescue.MiniGame.Boards
             _slotOf[card.Id] = slot.Spec.Id;
             PaintSlot(slot);
 
-            // 吸附进槽：多卡时按放入顺序横排（§12.5）
-            var index = slot.Cards.Count - 1;
-            var span = slot.Spec.Size.x / Mathf.Max(1, slot.Spec.Capacity);
-            var cx = slot.Spec.Pos.x + span * (index + 0.5f);
-            var cy = slot.Spec.Pos.y + slot.Spec.Size.y * 0.5f;
-            var piece = FindPiece(card.Id);
-            if (piece != null)
-            {
-                var home = BodyPoint(cx, cy);
-                piece.HomePos = home;
-                piece.Handle.SyncTo(home);
-                piece.Placed = slot.Full;
-                if (slot.Full) SpringReturn.ScaleTo(this, piece.Rect, 1f, 1f, 0.12f);
-            }
-
+            FileCard(FindPiece(card.Id), slot);
             return true;
+        }
+
+        void FileCard(MiniGamePiece piece, SlotView slot)
+        {
+            if (piece == null) return;
+            int seats = Mathf.Max(1, slot.Spec.Capacity);
+            float span = slot.Spec.Size.x / seats;
+            var home = BodyPoint(slot.Spec.Pos.x + span * (slot.Cards.Count - .5f),
+                slot.Spec.Pos.y + slot.Spec.Size.y * .5f);
+            piece.HomePos = home;
+            piece.Handle.SyncTo(home);
+            piece.Placed = true;
+            if (seats == 1) return;
+            // Leave room for both statements without covering their text.
+            float width = Mathf.Min(CardSize.x, span - 10f);
+            piece.Rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            var shadow = piece.Rect.Find("Shadow") as RectTransform;
+            var label = piece.Rect.Find("Text") as RectTransform;
+            if (shadow) shadow.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            if (label) label.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width-20f);
         }
 
         protected override JudgeResult OnJudge()
@@ -584,8 +570,6 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
-
             // 存档形如 "k1>s1;k2>s2"，重进时把卡贴回槽里，玩家看到的和退出前一致
             var pairs = System.Text.Encoding.UTF8.GetString(
                 System.Convert.FromBase64String(progress.MaskBase64)).Split(';');
@@ -596,20 +580,18 @@ namespace EggRescue.MiniGame.Boards
                 if (kv.Length != 2) continue;
                 var slot = FindSlot(kv[1]);
                 var piece = FindPiece(kv[0]);
-                if (slot == null || piece == null) continue;
+                var spec = Content.Card(kv[0]);
+                if (slot == null || piece == null || spec == null || spec.SlotId != kv[1] ||
+                    slot.Full || _slotOf.ContainsKey(kv[0])) continue;
 
                 slot.Cards.Add(kv[0]);
                 _slotOf[kv[0]] = slot.Spec.Id;
                 PaintSlot(slot);
 
-                var index = slot.Cards.Count - 1;
-                var span = slot.Spec.Size.x / Mathf.Max(1, slot.Spec.Capacity);
-                var home = BodyPoint(slot.Spec.Pos.x + span * (index + 0.5f),
-                    slot.Spec.Pos.y + slot.Spec.Size.y * 0.5f);
-                piece.HomePos = home;
-                piece.Handle.SyncTo(home);
-                piece.Placed = slot.Full;
+                FileCard(piece, slot);
             }
+            // Recover the number of distinct filed statements, including older saves.
+            Judge.SetDone(_slotOf.Count);
         }
 
         public override MiniGameProgress CaptureProgress()

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b42e16ec4e5b4da5af103a6657c9b6f3, type: 3}
+  m_Name: CaseIllustrations
+  m_EditorClassIdentifier: 
+  sheep:
+  - fact: windowTracks
+    caption: 停在窗下的鸟脚印
+    sprite: {fileID: 21300000, guid: ab090afc537c4135837a63baf0e52934, type: 3}
+  - fact: eggBoard
+    caption: 产蛋榜上的名次变化
+    sprite: {fileID: 21300000, guid: 9813307760e94985836204909e930cba, type: 3}
+  - fact: greyFeather
+    caption: 藏在干草里的灰羽
+    sprite: {fileID: 21300000, guid: 7a61835b9c954b479971d158911f4a85, type: 3}
+  - fact: pitHoof
+    caption: 擦痕与分瓣蹄印
+    sprite: {fileID: 21300000, guid: ac08051126084e838560368288752eeb, type: 3}
+  - fact: mudFeather
+    caption: 沾泥的白尾羽
+    sprite: {fileID: 21300000, guid: 4013c6b0bc084cc39b7b2163b2623a39, type: 3}
+  - fact: bootsHeard
+    caption: 绵棉听见的桥向
+    sprite: {fileID: 21300000, guid: e63b1fa10a5a4ed7b2c798a0b49a58ab, type: 3}
+  original:
+  - fact: commission
+    caption: 
+    sprite: {fileID: 21300000, guid: 4a9a0585ec8e3b24f9dca44b57e801f0, type: 3}
+  - fact: chickCharcoal
+    caption: 
+    sprite: {fileID: 21300000, guid: 956025e79c518594b993f66a024a713e, type: 3}
+  - fact: chickDown
+    caption: 
+    sprite: {fileID: 21300000, guid: ca71063dad31c1d44ac2518a5aff9ce8, type: 3}
+  - fact: chicksMonster
+    caption: 
+    sprite: {fileID: 21300000, guid: 31616138b4d5e394185ec805d57155c4, type: 3}
+  - fact: frogWords
+    caption: 
+    sprite: {fileID: 21300000, guid: 24e7e180b5a2697499b610f8e8dc360f, type: 3}
+  - fact: pondPrint
+    caption: 
+    sprite: {fileID: 21300000, guid: 9fa017fd837e73141a651eaff06c1764, type: 3}
+  - fact: dogWitness
+    caption: 
+    sprite: {fileID: 21300000, guid: f1c3906b77894864fbbdfcb629c382c4, type: 3}
+  - fact: catDoor
+    caption: 
+    sprite: {fileID: 21300000, guid: 00892dd2b871a7f4598c37e14f94acca, type: 3}
+  - fact: catFur
+    caption: 
+    sprite: {fileID: 21300000, guid: b91e46f961ed20842807e07b2064fe94, type: 3}
+  - fact: bucketFound
+    caption: 
+    resource: MiniGameArt/SP_M07_bucket_Q18
+    sprite: {fileID: 0}
+  - fact: catBowl
+    caption: 
+    resource: MiniGameArt/SP_M06_bowl_Q15
+    sprite: {fileID: 0}
+  - fact: stoneSketch
+    caption: 
+    resource: MiniGameArt/IC_T7_16_fake_stone_Q13
+    sprite: {fileID: 0}

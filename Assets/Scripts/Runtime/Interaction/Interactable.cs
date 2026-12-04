@@ -12,18 +12,22 @@ namespace EggRescue
         [Tooltip("World-space offset above the anchor or automatic object bounds.")]
         [SerializeField] Vector3 promptOffset = new Vector3(0f, 0.25f, 0f);
 
+        [Tooltip("线性版剧情交互标识。留空的旧交互点不参与本案。")]
+        public string linearTarget;
         Renderer[] _promptRenderers;
         Collider[] _promptColliders;
 
-        public string Prompt { get { return prompt; } set { prompt = value; } }
+        public string Prompt { get { return LinearCase.Active ? LinearCase.Prompt(linearTarget) : prompt; } set { prompt = value; } }
         public float MaxDistance { get { return maxDistance; } }
-        public bool InteractionEnabled { get { return enabledInteraction && isActiveAndEnabled; } }
+        public bool InteractionEnabled { get { return isActiveAndEnabled && (LinearCase.Active
+            ? !string.IsNullOrEmpty(linearTarget) && LinearCase.Prompt(linearTarget) != null
+            : enabledInteraction); } }
 
         // Multi-stage interactions may offer a new action after their initial clue was inspected.
         public bool ShowPromptAfterDiscovery { get; set; }
         public bool PromptVisible
         {
-            get { return InteractionEnabled && (ShowPromptAfterDiscovery || !InteractionPointVfx.IsDiscoveredFrom(gameObject)); }
+            get { return InteractionEnabled && (LinearCase.Active || ShowPromptAfterDiscovery || !InteractionPointVfx.IsDiscoveredFrom(gameObject)); }
         }
 
         public Vector3 PromptWorldPosition
@@ -109,6 +113,13 @@ namespace EggRescue
         public void Interact()
         {
             if (!InteractionEnabled) return;
+            if (LinearCase.Active)
+            {
+                if (GameEvents.InputLocked || LinearCase.Busy) return;
+                LinearWorld.BeforeInteract(linearTarget);
+                LinearCase.Interact(linearTarget);
+                return;
+            }
             if (OnInteract != null) OnInteract();
         }
     }

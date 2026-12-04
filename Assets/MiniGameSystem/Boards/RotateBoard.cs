@@ -116,6 +116,13 @@ namespace EggRescue.MiniGame.Boards
                 MiniGameUIKit.Stretch(back);
             }
 
+            if (Def.Id == "Q12B")
+            {
+                // Two different drawings live on the same stone. Each drawing moves with its own face.
+                back.GetComponent<Image>().color=Color.white;
+                StoneSketchDrawing.Draw(front,false);
+                StoneSketchDrawing.Draw(back,true);
+            }
             _faces.Add(new FaceView { Spec = FaceOf(false), Skin = front.GetComponent<Image>() });
             _faces.Add(new FaceView { Spec = FaceOf(true), Skin = back.GetComponent<Image>() });
 
@@ -339,6 +346,19 @@ namespace EggRescue.MiniGame.Boards
             return null;
         }
 
+        bool ReadyToInspect(TargetView target)
+        {
+            if(target.Confirmed) return false;
+            if(UseMulti) return CanConfirmMulti(target);
+            if(!IsFaceUp(target.FaceId)) return false;
+            if(Def.Id=="Q12B" && target.Spec.Id=="ghost")
+            {
+                foreach(var t in _targets) if(t.Spec.Id=="heart")return t.Confirmed;
+                return false;
+            }
+            return true;
+        }
+
         void BuildTargets()
         {
             for (var i = 0; i < Content.Targets.Length; i++)
@@ -350,8 +370,9 @@ namespace EggRescue.MiniGame.Boards
                 var local = BodyPoint(spec.Pos.x, spec.Pos.y)
                             - BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height * 0.5f - 20f);
 
+                if(Def.Id=="Q12B")local=new Vector2(-6f,16f);
                 var rect = MiniGameUIKit.Panel(_object, "Target_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Yellow, 0.9f), 12f, true);
+                    MiniGameTheme.Alpha(MiniGameTheme.Yellow, Def.Id=="Q12B" ? .055f : .9f), 12f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     local, new Vector2(110f, 110f));
 
@@ -586,13 +607,17 @@ namespace EggRescue.MiniGame.Boards
             {
                 var face = _faces[i];
                 var isBack = face.Spec != null && face.Spec.Back;
-                if (face.Skin != null) face.Skin.enabled = isBack == back;
+                if (face.Skin != null)
+                {
+                    face.Skin.enabled=isBack==back;
+                    if(Def.Id=="Q12B")face.Skin.gameObject.SetActive(isBack==back);
+                }
             }
 
             for (var i = 0; i < _targets.Count; i++)
             {
                 var t = _targets[i];
-                var up = !t.Confirmed && IsFaceUp(t.FaceId);
+                var up = ReadyToInspect(t);
                 // 未翻到该面时描边不出现，避免「点了没反应」（§8.5）
                 t.Group.alpha = up ? 1f : 0f;
                 t.Button.interactable = up;
@@ -621,8 +646,8 @@ namespace EggRescue.MiniGame.Boards
             if (index < 0 || index >= _targets.Count) return;
             var target = _targets[index];
             // 多物体：必须面朝前且未被遮挡；单物体：只看面
-            var confirmable = UseMulti ? CanConfirmMulti(target) : IsFaceUp(target.FaceId);
-            if (!confirmable) return;
+            if(!ReadyToInspect(target)) return;
+            target.Button.interactable=false;
 
             target.Confirmed = true;
             FlashHighlight(target.Rect, MiniGameTheme.Yellow, 3);

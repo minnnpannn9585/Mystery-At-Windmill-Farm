@@ -1,0 +1,2006 @@
+{
+  "actions": [
+    {
+      "id": "commission",
+      "target": "NPC_488",
+      "label": "听淑芬说",
+      "objective": "听听淑芬想请我帮什么忙。",
+      "lines": [
+        "淑芬　帮个忙行不行？我找不到孩儿了——",
+        "淑芬　今早发现，我画了爱心标记的那最后一颗蛋，没了。",
+        "淑芬　昨晚之前还动过一下，那种感觉……我不可能认错的。",
+        "芦笛　交给我。我去找。"
+      ],
+      "after": [
+        "淑芬　窝边那四个小的醒得早，你问问他们。"
+      ],
+      "notes": [
+        "寻蛋委托　淑芬今早发现最后一颗蛋不见了。蛋壳上画着爱心，她说昨晚蛋还动过。"
+      ],
+      "puzzle": "Q01"
+    },
+    {
+      "id": "chicksMeet",
+      "target": "NPC_009",
+      "label": "问四只小鸡",
+      "objective": "去鸡舍问问那四只小鸡。",
+      "requires": [
+        "commission"
+      ],
+      "lines": [
+        "芦笛　窝边也没拖过东西的印子。",
+        "芦笛　淑芬的蛋不见了，你们知道吗？",
+        "瓜子　（极小声）弟弟……",
+        "阿满　我们……暗影侦探团……也在查这案子。",
+        "米粒　……我们忙着呢。真的。",
+        "豆豆　对。外勤任务排满了。",
+        "芦笛　他们刚才围着这块地，干什么来着？"
+      ],
+      "notes": [
+        "鸡窝边的稻草平整，没有拖过东西的印子。"
+      ]
+    },
+    {
+      "id": "chicksMonster",
+      "target": "NPC_009",
+      "label": "你们到底在搞什么鬼？",
+      "objective": "拿这些发现问问小鸡。",
+      "requires": [
+        "chicksMeet"
+      ],
+      "lines": [
+        "芦笛　你们到底在搞什么鬼？",
+        "瓜子　（哭腔）水怪……水怪把弟弟叼走了……",
+        "阿满　三个脑袋！浑身绿色！",
+        "米粒　从池塘爬上来！",
+        "芦笛　你亲眼看见的？",
+        "阿满　没、没看见……但肯定是！！",
+        "阿满　昨晚外面那声音……青蛙也说过……",
+        "豆豆　池塘那只青蛙肯定见过！！"
+      ],
+      "notes": [
+        "小鸡的水怪说　小鸡猜是池塘里三头、浑身绿色的水怪叼走了蛋。他们没有亲眼看见，让我去问青蛙。"
+      ],
+      "puzzle": "Q05",
+      "any": [
+        "chickCharcoal",
+        "chickDown",
+        "chickEaves"
+      ],
+      "count": 2
+    },
+    {
+      "id": "chickCharcoal",
+      "target": "E01",
+      "label": "翻看短木炭",
+      "objective": "找出小鸡在窝边做过什么（{chicks}/2）。",
+      "requires": [
+        "chicksMeet"
+      ],
+      "after": [
+        "芦笛　这头磨得好平。",
+        "芦笛　草叶都蹭黑了。谁趴在这儿用过炭？"
+      ],
+      "notes": [
+        "短木炭一端磨平，旁边的草叶上蹭着黑粉。"
+      ],
+      "puzzle": "Q02",
+      "until": [
+        "chicksMonster"
+      ]
+    },
+    {
+      "id": "chickDown",
+      "target": "E02",
+      "label": "看看草里的黄绒",
+      "objective": "找出小鸡在窝边做过什么（{chicks}/2）。",
+      "requires": [
+        "chicksMeet"
+      ],
+      "after": [
+        "芦笛　刚才还以为都是枯草。",
+        "芦笛　三根绒毛，都落在窝边这小块地方。"
+      ],
+      "notes": [
+        "在窝边同一小块草地里夹出了三根蓬松的绒毛。"
+      ],
+      "puzzle": "Q03",
+      "until": [
+        "chicksMonster"
+      ]
+    },
+    {
+      "id": "chickEaves",
+      "target": "E03",
+      "label": "听听他们在说什么",
+      "objective": "找出小鸡在窝边做过什么（{chicks}/2）。",
+      "requires": [
+        "chicksMeet"
+      ],
+      "lines": [
+        "豆豆　（压声）昨晚外面那声音……肯定是水怪干的……",
+        "米粒　（压声）池塘那边青蛙还说，宝珠沉下去了……",
+        "瓜子　（极小声）……可是大前天……明明是我们自己……",
+        "阿满　（压声）瓜子！别说了！",
+        "豆豆　那要是有人来问，咱们怎么说？",
+        "阿满　就说……水怪。从池塘来的。把蛋叼走了……"
+      ],
+      "notes": [
+        "背后的低语　昨晚的声音是猜测，宝珠的事是转述蛙的话。他们打算对外说池塘水怪叼走了蛋。"
+      ],
+      "puzzle": "Q04",
+      "until": [
+        "chicksMonster"
+      ]
+    },
+    {
+      "id": "frogMeet",
+      "target": "NPC_012",
+      "label": "问池边的蛙",
+      "objective": "去池塘问那只青蛙，它亲眼看见了吗？",
+      "requires": [
+        "chicksMonster"
+      ],
+      "lines": [
+        "悲伤蛙　……你来了。",
+        "悲伤蛙　或者……你只是路过这片死水。",
+        "芦笛　我从鸡舍过来。他们说，你昨晚就在这儿。"
+      ]
+    },
+    {
+      "id": "frogWords",
+      "target": "NPC_012",
+      "label": "水怪……这池塘里真的有水怪？",
+      "objective": "听蛙说说昨晚的池塘。",
+      "requires": [
+        "frogMeet"
+      ],
+      "lines": [
+        "芦笛　水怪……这池塘里真的有水怪？",
+        "悲伤蛙　……没有水怪。",
+        "悲伤蛙　纯净，第一个死去。",
+        "悲伤蛙　然后……冰冷的器皿来了。",
+        "悲伤蛙　生命之源……在枯竭。",
+        "悲伤蛙　一个黑色的恶魔……",
+        "悲伤蛙　它带走了宝珠。"
+      ],
+      "after": [
+        "[mouseSound]芦笛　等等。这一拐，我听过。"
+      ],
+      "notes": [
+        "蛙的第一句话　“纯净，第一个死去。”",
+        "蛙的第二句话　“冰冷的器皿来了。生命之源……在枯竭。”",
+        "蛙的第三句话　“一个黑色的恶魔……它带走了宝珠。”"
+      ],
+      "puzzle": "Q07"
+    },
+    {
+      "id": "dogWakeLook",
+      "target": "NPC_005",
+      "label": "叫一声大黄",
+      "objective": "顺着鼾声找过去。",
+      "requires": [
+        "frogWords"
+      ],
+      "lines": [
+        "芦笛　大黄？你的窝在那边呢。",
+        "大黄　嗝——",
+        "大黄　谁……"
+      ]
+    },
+    {
+      "id": "dogWitness",
+      "target": "NPC_005",
+      "label": "昨晚你看见过什么？",
+      "objective": "问问大黄昨晚看到了什么。",
+      "requires": [
+        "dogWakeLook"
+      ],
+      "lines": [
+        "芦笛　淑芬的蛋不见了。你看到过什么吗？",
+        "大黄　蛋……乌鸦……叼走了。",
+        "芦笛　乌鸦？",
+        "大黄　嗯……乌鸦往谷仓屋顶飞了。我追了，跳不上去，就咬到一嘴空气。"
+      ],
+      "after": [
+        "描述　大黄抬起一只爪，指了指屋脊。"
+      ],
+      "notes": [
+        "大黄的目击　它说乌鸦叼着蛋往谷仓屋顶飞。它跳起来，只咬到一嘴空气。",
+        "一架侧倒的短梯压在大黄的肚皮底下。"
+      ],
+      "puzzle": "Q08"
+    },
+    {
+      "id": "roofLook",
+      "target": "roof",
+      "label": "顺着爪尖看向屋脊",
+      "objective": "顺着大黄的爪尖看看屋顶。",
+      "requires": [
+        "dogWitness"
+      ],
+      "lines": [
+        "描述　屋脊传来扑翅声。檐口一道白光晃过。",
+        "芦笛　屋顶看得见。从哪儿能上去呢？"
+      ]
+    },
+    {
+      "id": "wallInspect",
+      "target": "E06",
+      "label": "查看矮墙",
+      "objective": "沿谷仓墙根找上屋顶的路。",
+      "requires": [
+        "roofLook"
+      ],
+      "lines": [
+        "芦笛　这面墙挡住了路。那架梯子的脚，就露在大黄肚皮底下。"
+      ],
+      "notes": [
+        "矮墙与短梯　借到墙根那架短梯，就能翻过这面矮墙。"
+      ]
+    },
+    {
+      "id": "dogCall",
+      "target": "NPC_005",
+      "label": "大黄，醒醒。",
+      "objective": "试着叫醒大黄。",
+      "requires": [
+        "wallInspect"
+      ],
+      "lines": [
+        "芦笛　大黄，醒醒。",
+        "大黄　嗝……别吵……",
+        "芦笛　这样叫不醒。得先让他清醒过来，短梯才借得出来。",
+        "芦笛　谁见过他上回喝醉？鸡舍那边问问去。"
+      ]
+    },
+    {
+      "id": "henRemedy",
+      "target": "NPC_488",
+      "label": "怎么叫醒大黄？",
+      "objective": "去鸡舍问问，平时怎么叫醒大黄？",
+      "requires": [
+        "dogCall"
+      ],
+      "lines": [
+        "淑芬　那条蠢狗又喝多了？",
+        "淑芬　鸡舍水槽边有桶老谷物泡的水，他爱喝那个味儿，",
+        "淑芬　灌下去就醒了。"
+      ],
+      "notes": [
+        "醒酒的办法　鸡舍水槽边的桶里泡着老谷物。大黄爱喝那个味儿。"
+      ],
+      "until": [
+        "remedy"
+      ],
+      "grants": [
+        "remedy"
+      ]
+    },
+    {
+      "id": "chickRemedy",
+      "target": "NPC_009",
+      "label": "你们知道怎么叫醒大黄吗？",
+      "objective": "去鸡舍问问，平时怎么叫醒大黄？",
+      "requires": [
+        "dogCall"
+      ],
+      "lines": [
+        "豆豆　大黄叔叔？他还在那儿躺着？！",
+        "阿满　鸡舍水槽边，有老谷物泡的水。",
+        "阿满　他爱喝。灌下去就醒。",
+        "瓜子　（小声）……这次能帮上忙吗？"
+      ],
+      "notes": [
+        "醒酒的办法　鸡舍水槽边的桶里泡着老谷物。大黄爱喝那个味儿。"
+      ],
+      "until": [
+        "remedy"
+      ],
+      "grants": [
+        "remedy"
+      ]
+    },
+    {
+      "id": "waterTaken",
+      "target": "E05",
+      "label": "看看水桶里的东西",
+      "objective": "看看鸡舍水槽边的水桶。",
+      "requires": [
+        "remedy"
+      ],
+      "after": [
+        "芦笛　这个气味……说不定正是大黄需要的。"
+      ],
+      "notes": [
+        "已取得谷物泡水。胀开的谷粒浮在浑黄的水面上。"
+      ],
+      "puzzle": "Q09"
+    },
+    {
+      "id": "dogSober",
+      "target": "NPC_005",
+      "label": "大黄，先喝点这个。",
+      "objective": "把谷物泡水端给大黄。",
+      "requires": [
+        "waterTaken"
+      ],
+      "lines": [
+        "芦笛　大黄，先喝点这个。",
+        "描述　大黄喝干了泡水，甩掉湿叶，慢慢站起来。短梯终于露了出来。",
+        "大黄　……嗯，清楚多了。"
+      ]
+    },
+    {
+      "id": "ladderBorrow",
+      "target": "NPC_005",
+      "label": "梯子能借我吗？",
+      "objective": "问大黄借梯子。",
+      "requires": [
+        "dogSober"
+      ],
+      "lines": [
+        "芦笛　大黄，梯子能借我吗？入口那道小围墙，我得翻过去。",
+        "大黄　架稳了再翻。别摔着。",
+        "描述　大黄伸爪，把短梯朝你推了过来。"
+      ],
+      "notes": [
+        "大黄借出了短梯，叮嘱我架稳了再翻。"
+      ]
+    },
+    {
+      "id": "ladderSet",
+      "target": "E06",
+      "label": "在矮墙上架稳短梯",
+      "objective": "到矮墙边架好短梯。",
+      "requires": [
+        "ladderBorrow"
+      ],
+      "lines": [
+        "描述　短梯搭稳在墙头。一道扇着翅膀的影子掠过地面。"
+      ]
+    },
+    {
+      "id": "crowMeet",
+      "target": "NPC_014",
+      "label": "问问屋顶的乌鸦",
+      "objective": "爬上谷仓，问问乌鸦。",
+      "requires": [
+        "ladderSet"
+      ],
+      "lines": [
+        "乌鸦　踏入垃圾王国领地的凡人——报上名来。",
+        "芦笛　我是侦探。我来找淑芬的蛋。",
+        "描述　乌鸦张开翅尖，挡住巢里的白东西。",
+        "乌鸦　本王这儿只有神灵宝石。",
+        "乌鸦　看可以。",
+        "乌鸦　拿？想都别想。",
+        "描述　乌鸦让开翅尖，草里露出一角白色。"
+      ]
+    },
+    {
+      "id": "stoneSketch",
+      "target": "E10",
+      "label": "看看巢里的白东西",
+      "objective": "看看巢里的白东西。",
+      "requires": [
+        "crowMeet"
+      ],
+      "after": [
+        "芦笛　这就是块石头。",
+        "乌鸦　放肆！",
+        "乌鸦　看清楚——正面是爱心，那是远古封印！",
+        "乌鸦　翻过来是鬼脸，那是驱邪结界！",
+        "芦笛　有人给它画了张脸。鸡舍那几个小家伙，你们可得看看这个。"
+      ],
+      "notes": [
+        "双面速写　白石头正面是爱心，背面是鬼脸。石头留在乌鸦巢里。",
+        "重看大黄的目击　它追上屋顶的只是一块石头。真蛋在哪儿？"
+      ],
+      "puzzle": "Q12"
+    },
+    {
+      "id": "chicksConfess",
+      "target": "NPC_009",
+      "label": "这玩意儿，你们怎么解释？",
+      "objective": "把这张速写带回去问小鸡。",
+      "requires": [
+        "stoneSketch"
+      ],
+      "lines": [
+        "芦笛　这玩意儿，你们怎么解释？",
+        "[mouseDrawing]芦笛　阿满，账纸背面那个也是你画的？",
+        "瓜子　……是我们画的。",
+        "阿满　大前天下午，我们捡了块白石头，画成蛋的样子，放进窝里假装是蛋。",
+        "米粒　真的弟弟，被我们推出来……踢球。",
+        "阿满　老鼠叔叔说水怪专吃沾了泥土的蛋，我们吓得跑去池塘洗蛋，又被青蛙的话吓着了——",
+        "阿满　赶紧把真蛋推回窝里！",
+        "米粒　假石头嘛……大前天随手扔进草丛了……",
+        "瓜子　后来……被乌鸦叼走了。",
+        "阿满　弟弟是昨晚才不见的！跟那一趟不是一回事！",
+        "豆豆　睡前弟弟还在……半夜一看，窝空了……"
+      ],
+      "after": [
+        "描述　窗沿的草里，露出了一截灰羽。",
+        "芦笛　你们几个身上，有这个颜色吗？"
+      ],
+      "notes": [
+        "小鸡的招供　几天前他们拿真蛋踢球，用假石替换，后来把真蛋洗净推回窝里。乌鸦叼走的是他们扔在草丛里的假石。",
+        "划去“小鸡的水怪说”。昨晚睡前真蛋仍在窝里，旧恶作剧解释不了这次失踪。"
+      ],
+      "puzzle": "Q13"
+    },
+    {
+      "id": "windowTracks",
+      "target": "window_tracks",
+      "label": "查看窗下的小脚印",
+      "objective": "去谷仓对面的空地，看看鸡舍侧窗下昨晚还有谁来过。",
+      "requires": [
+        "chicksConfess"
+      ],
+      "after": [
+        "芦笛　这些脚印到了窗下就断了。窗沿的草里还卡着一根灰毛。"
+      ],
+      "notes": [
+        "鸟脚印停在窗下。窗沿干草里露出了一小截灰毛。"
+      ],
+      "puzzle": "L01"
+    },
+    {
+      "id": "eggBoard",
+      "target": "egg_board",
+      "label": "看看窗边的产蛋榜",
+      "objective": "比一比谷仓对面空地上，窗边产蛋榜前后两期的名次。",
+      "requires": [
+        "chicksConfess"
+      ],
+      "after": [
+        "芦笛　榜上这只叫翠花的，上周在前头，这周倒数过来反而容易找。"
+      ],
+      "notes": [
+        "翠花这几天产蛋少了，在榜上的名次往下掉。"
+      ],
+      "puzzle": "L02"
+    },
+    {
+      "id": "daisyGuess",
+      "target": "daisy",
+      "label": "问问榜旁照镜子的母鸡",
+      "objective": "问问张阿菊怎么看这张榜。",
+      "requires": [
+        "windowTracks",
+        "eggBoard"
+      ],
+      "lines": [
+        "张阿菊　看见榜上翠花的名字没有？她往下掉，淑芬往前排。要是淑芬也少一颗蛋，你说谁高兴？",
+        "芦笛　我先问她认不认得这根毛。"
+      ],
+      "notes": [
+        "张阿菊猜，翠花掉榜后嫉妒淑芬。这只是她的猜测。"
+      ]
+    },
+    {
+      "id": "greyFeather",
+      "target": "gray_feather",
+      "label": "拨开窗沿干草",
+      "objective": "拨开窗沿的草，看看露出来的一角。",
+      "requires": [
+        "daisyGuess"
+      ],
+      "after": [
+        "芦笛　是一根灰羽。有人把它压在干草底下。"
+      ],
+      "notes": [
+        "灰羽　从窗沿干草底下取出了一根灰色的羽毛。"
+      ],
+      "puzzle": "L03"
+    },
+    {
+      "id": "cuihuaFeather",
+      "target": "cuihua",
+      "label": "把灰羽给翠花看",
+      "objective": "问翠花认不认识这根羽毛。",
+      "requires": [
+        "greyFeather"
+      ],
+      "lines": [
+        "芦笛　外头有陌生鸟的脚印，窝里又藏着它的羽毛。翠花，昨晚是谁来了？",
+        "李翠花　你小声点。是城里送信的那个。他给我的，主人瞧见了要赶他走的。",
+        "芦笛　他也这么说吗？",
+        "李翠花　你就在这儿听。他一听我咕咕就会答。",
+        "信鸽　咕？"
+      ],
+      "notes": [
+        "翠花认出灰羽是城里送信的鸟给她的定情物。她怕主人瞧见，把它藏在草底下。"
+      ]
+    },
+    {
+      "id": "pigeonTalk",
+      "target": "pigeon",
+      "label": "在檐角旁听",
+      "objective": "走到檐下，听清它们在说什么。",
+      "requires": [
+        "cuihuaFeather"
+      ],
+      "lines": [
+        "信鸽　昨晚我在这窗下站到腿都麻了。送你的灰羽可收好了？",
+        "李翠花　好好藏着呢。你是飞回城睡觉了，我却得起来下蛋。这两天我在榜前站着都能睡着。",
+        "李翠花　对了，昨晚桥那头亮着黄灯。你知道那是做什么的吗？",
+        "信鸽　城里人管那叫美黑。黄一点，晒得才匀。"
+      ],
+      "after": [
+        "张阿菊　走外边。拖拉机旁那团白的，你再踩一脚，粉都要扬到我脸上了。",
+        "芦笛　中间怎么凹下去这么一大块？我过去瞧瞧。"
+      ],
+      "notes": [
+        "灰羽与鸟脚印来自翠花和信鸽的夜会。翠花熬夜才掉了名次。划去“翠花伙同外来鸟偷蛋”。",
+        "翠花昨晚见桥那头亮黄灯，用途未知。“美黑”是信鸽的猜测。"
+      ]
+    },
+    {
+      "id": "pitHoof",
+      "target": "powder_pit",
+      "label": "观察白粉中央",
+      "objective": "看看拖拉机旁的白粉里有什么痕迹。",
+      "requires": [
+        "pigeonTalk"
+      ],
+      "after": [
+        "芦笛　这一溜像是有什么滚出去。中间凹得最深，两瓣，是羊蹄子。",
+        "芦笛　绵棉，你跳舞的时候，是用这只脚落地吗？"
+      ],
+      "notes": [
+        "白粉坑　外围有滚动的擦痕，中央是一枚两瓣的羊蹄印。粉和被踩的东西是什么，还说不准。"
+      ],
+      "puzzle": "L04"
+    },
+    {
+      "id": "sheepStep",
+      "target": "mianmian",
+      "label": "昨晚你在拖拉机旁练舞？",
+      "objective": "把蹄印拿给绵棉看。",
+      "requires": [
+        "pitHoof"
+      ],
+      "lines": [
+        "绵棉　我闭着眼转了一个大圈。最后一拍落下去，蹄子底下软了一下，有东西尖叫着滚开了。",
+        "绵棉　我睁眼的时候，地上全是白粉。是不是……我把淑芬的蛋踩碎了？",
+        "芦笛　你睁眼以前它就滚开了。你还记得往哪边滚吗？",
+        "绵棉　那边，车轮旁边。你能替我看一眼吗？"
+      ],
+      "notes": [
+        "绵棉闭着眼落蹄，听见惨叫。她睁眼前，软软的一团已经滚到了车轮边。她担心自己踩碎了蛋。"
+      ]
+    },
+    {
+      "id": "mudFeather",
+      "target": "powder_pit",
+      "label": "沿擦痕拨开干粉",
+      "objective": "再看一次粉坑，按绵棉说的方向找。",
+      "requires": [
+        "sheepStep"
+      ],
+      "after": [
+        "芦笛　这一撮有羽轴。是根白尾羽，粉粘在上面，一层都干透了。",
+        "芦笛　张阿菊刚才特意叫我别踩这堆粉。把尾羽带给她认认。"
+      ],
+      "notes": [
+        "沾泥白色母鸡羽毛　擦痕尽头有一根白色尾羽，羽枝两侧黏着干泥。"
+      ],
+      "puzzle": "L05"
+    },
+    {
+      "id": "daisyAdmits",
+      "target": "daisy",
+      "label": "请张阿菊认一认尾羽",
+      "objective": "把沾泥的白羽拿给张阿菊认认。",
+      "requires": [
+        "mudFeather"
+      ],
+      "lines": [
+        "芦笛　张阿菊，这根羽毛是在拖拉机旁捡的。",
+        "张阿菊　黛西。说了多少回了，叫我黛西。",
+        "芦笛　绵棉说昨晚有人惨叫。她怕自己把蛋踩碎了。",
+        "张阿菊　什么踩碎蛋？你让那头蠢羊睁开眼睛！被踩到打滚的白球是本小姐！极品白泥 SPA！白粉是泥！羊踩的是我尾羽！"
+      ],
+      "notes": [
+        "黛西认出了自己的尾羽。她裹着美容泥，被绵棉踩住尾羽才惨叫着打滚。划去“蛋被绵棉踩碎”。"
+      ]
+    },
+    {
+      "id": "bootsHeard",
+      "target": "mianmian",
+      "label": "告诉绵棉白球的来历",
+      "objective": "回去告诉绵棉，她踩到的是谁。",
+      "requires": [
+        "daisyAdmits"
+      ],
+      "lines": [
+        "芦笛　那个白球是黛西。她裹了一身美容泥，尾羽正好让你踩住了。",
+        "绵棉　是她呀！我得去赔个不是。谢谢你肯回来告诉我。",
+        "绵棉　对了，夜深以后我听见人的雨靴声，啪嗒、啪嗒，往桥那边去了。后来声音轻了，我就听不见了。",
+        "芦笛　你只能听出桥的方向。那颗真蛋走没走这条路，我得请大黄用鼻子辨辨。"
+      ],
+      "notes": [
+        "绵棉夜深后听见人的雨靴声往桥边去。她不知道真蛋是否也走了那条路。"
+      ]
+    },
+    {
+      "id": "dogTrail",
+      "target": "NPC_005",
+      "label": "这是你追的蛋吗？",
+      "objective": "带白石速写去谷仓找大黄。",
+      "requires": [
+        "bootsHeard"
+      ],
+      "lines": [
+        "芦笛　大黄，你看这个——是不是你那天追的蛋？",
+        "大黄　就是这个样子！可它不是蛋……",
+        "大黄　那我不是废柴保安！",
+        "描述　大黄抬起鼻子，朝风里闻了闻。",
+        "大黄　蛋的气味在那边——红顶屋那一片。主人住的那栋，过了桥就到。",
+        "大黄　我先走一步，桥那边见！"
+      ],
+      "notes": [
+        "大黄亲自辨出蛋味在桥那边的红顶屋一带。"
+      ]
+    },
+    {
+      "id": "bridgeStep",
+      "target": "bridge",
+      "label": "踏上近岸的桥板",
+      "objective": "跟着大黄，走到近岸第一块桥板。",
+      "requires": [
+        "dogTrail"
+      ],
+      "lines": [
+        "芦笛　画鬼脸的是他们。昨晚到窝边去的，又是谁？",
+        "芦笛　大黄，桥那头等我。"
+      ]
+    },
+    {
+      "id": "dogDoor",
+      "target": "NPC_005",
+      "label": "和大黄会合",
+      "objective": "过桥，到红顶屋门前找大黄。",
+      "requires": [
+        "bridgeStep"
+      ],
+      "lines": [
+        "大黄　就是这儿。",
+        "大黄　蛋的气味就到了这扇门前。"
+      ]
+    },
+    {
+      "id": "doorTried",
+      "target": "E13",
+      "label": "试试正门",
+      "objective": "看看红顶屋的正门。",
+      "requires": [
+        "dogDoor"
+      ],
+      "lines": [
+        "芦笛　正门进不去。",
+        "大黄　门把手都够不着。你说，住这儿的小个子平时怎么回家？"
+      ],
+      "notes": [
+        "大黄确认蛋味到了红顶屋正门前。门锁着，门把手也够不着。"
+      ]
+    },
+    {
+      "id": "catReveal",
+      "target": "NPC_005",
+      "label": "红屋顶里还住着别的动物？",
+      "objective": "问大黄，屋里还住着谁？",
+      "requires": [
+        "doorTried"
+      ],
+      "lines": [
+        "芦笛　这家好像还住着谁，你认识吗？",
+        "大黄　来，大橡树这边。",
+        "大树　咳……是本树在说话。",
+        "大黄　猫大爷！下来！这事儿得你出马！",
+        "描述　大黄抵住树干摇了两下。一只黑猫从树上掉下来。",
+        "芦笛　你就是那棵大树！！",
+        "黑猫　……是猫。"
+      ],
+      "any": [
+        "catDoor",
+        "catBowl",
+        "catFur",
+        "catMarks"
+      ],
+      "count": 2
+    },
+    {
+      "id": "catDoor",
+      "target": "E14",
+      "label": "看门板下的小门",
+      "objective": "在门边和树根找找，还有谁住在这儿（{residents}/2）。",
+      "requires": [
+        "doorTried"
+      ],
+      "after": [
+        "芦笛　这锁扣这么小，我得拿喙尖才能拨动。"
+      ],
+      "notes": [
+        "门板下另有一扇小门，锁扣很小，下沿被磨亮了。"
+      ],
+      "puzzle": "Q14",
+      "until": [
+        "catReveal"
+      ]
+    },
+    {
+      "id": "catBowl",
+      "target": "E15",
+      "label": "翻看门廊的碗",
+      "objective": "在门边和树根找找，还有谁住在这儿（{residents}/2）。",
+      "requires": [
+        "doorTried"
+      ],
+      "after": [
+        "芦笛　碗沿画了爪印，碗底还有几粒碎屑。"
+      ],
+      "notes": [
+        "门边的食碗画着爪印，碗底还有几粒食渣。"
+      ],
+      "puzzle": "Q15",
+      "until": [
+        "catReveal"
+      ]
+    },
+    {
+      "id": "catFur",
+      "target": "E16",
+      "label": "夹起草里的细毛",
+      "objective": "在门边和树根找找，还有谁住在这儿（{residents}/2）。",
+      "requires": [
+        "doorTried"
+      ],
+      "after": [
+        "芦笛　这撮毛真软，跟旁边那根硬草一捏就能分出来。",
+        "[nestBlackFur]芦笛　跟巢边那撮毛一个颜色。乌鸦什么时候长毛了？"
+      ],
+      "notes": [
+        "门廊有一撮柔软的深色细毛。"
+      ],
+      "puzzle": "Q16",
+      "until": [
+        "catReveal"
+      ]
+    },
+    {
+      "id": "catMarks",
+      "target": "E28",
+      "label": "拓下树根上的痕迹",
+      "objective": "在门边和树根找找，还有谁住在这儿（{residents}/2）。",
+      "requires": [
+        "doorTried"
+      ],
+      "after": [
+        "芦笛　三道爪痕一直往上。它常走这条路。"
+      ],
+      "notes": [
+        "树根上三道抓痕向上延伸。常有住客从这里上树。"
+      ],
+      "puzzle": "Q17",
+      "until": [
+        "catReveal"
+      ]
+    },
+    {
+      "id": "catTasks",
+      "target": "NPC_010",
+      "label": "听听它肯不肯帮忙",
+      "objective": "听听树下的黑猫肯不肯帮忙。",
+      "requires": [
+        "catReveal"
+      ],
+      "lines": [
+        "芦笛　你知道怎么进屋吗？",
+        "黑猫　昨晚那家伙，趁本喵躺得好好的——",
+        "黑猫　抢走本喵的御用软垫！",
+        "黑猫　你说蛋的气味到门口了。昨晚有什么人来过？你去门边看看，回来讲给本喵听。",
+        "黑猫　还有，那两只老鼠顺走了本喵一样东西。闻起来甜甜的，像揉碎的草叶。替本喵找回来。",
+        "芦笛　说起来，池塘边那只蛙一直没挪过窝。它身下好像有一点绿……我想去瞧瞧。"
+      ],
+      "notes": [
+        "黑猫想知道昨晚谁来过红屋。它说主人抽走了它的软垫。",
+        "黑猫另托我找回一件被老鼠顺走的东西。气味甜甜的，像揉碎的草叶。"
+      ]
+    },
+    {
+      "id": "caseTold",
+      "target": "AUTO",
+      "label": "",
+      "objective": "",
+      "requires": [
+        "bucketTold",
+        "bootsTold"
+      ],
+      "lines": [
+        "芦笛　像是有人用这只桶取过水，夜里又有人往鸡舍走。大黄闻见的蛋味却停在这儿。屋里究竟发生了什么？",
+        "[!fishGiven]黑猫　这就值得进去看一眼。可你答应带给本喵的东西呢？"
+      ],
+      "notes": [
+        "案情已讲清　蛙所说的器皿可能是取水的桶，穿雨靴的人从红屋朝鸡舍去过。大黄闻见的蛋味却停在红屋。"
+      ],
+      "track": "case"
+    },
+    {
+      "id": "windowOpen",
+      "target": "AUTO",
+      "label": "",
+      "objective": "",
+      "requires": [
+        "caseTold",
+        "fishGiven"
+      ],
+      "lines": [
+        "大黄　猫大爷，昨晚的事你清楚吗？",
+        "黑猫　本喵要进屋查清——软垫被弄哪儿去了，那家伙昨晚又拿它做过什么。",
+        "黑猫　猫门是本喵的，你不许走。本喵钻进去，从里面给你推开。",
+        "黑猫　看见了吗？阁楼那个窗子——要进来，你走那边。",
+        "描述　黑猫叼着鱼消失在小门里。楼上一声轻响，阁楼的窗子开了。"
+      ],
+      "notes": [
+        "黑猫从里面打开了二层窗。正门仍锁着。"
+      ]
+    },
+    {
+      "id": "bucketTold",
+      "target": "NPC_010",
+      "label": "给黑猫看空桶的记录",
+      "objective": "把刚找到的东西拿给黑猫看。",
+      "requires": [
+        "bucketFound"
+      ],
+      "lines": [
+        "[!bootsTold]芦笛　清早我到鸡舍，窝已经空了。窝边的草平平的，也没有拖走东西的印子。",
+        "[!bootsTold]芦笛　大黄追着蛋味到了你家门口。池塘的蛙还说，夜里来了个“冰冷的器皿”。",
+        "芦笛　我翻过门旁的空桶。桶底沾着湿泥和细沙。",
+        "黑猫　这么大一个空桶，底下沾着泥。蛙说的器皿，会不会就是它？",
+        "[!bootsFound]黑猫　再看看门边，还有别的痕迹吗？"
+      ],
+      "notes": [
+        "已向黑猫出示门旁空桶的记录。"
+      ],
+      "track": "case"
+    },
+    {
+      "id": "bootsTold",
+      "target": "NPC_010",
+      "label": "给黑猫看靴印的观察图",
+      "objective": "把刚找到的东西拿给黑猫看。",
+      "requires": [
+        "bootsFound"
+      ],
+      "lines": [
+        "[!bucketTold]芦笛　清早我到鸡舍，窝已经空了。窝边的草平平的，也没有拖走东西的印子。",
+        "[!bucketTold]芦笛　大黄追着蛋味到了你家门口。池塘的蛙还说，夜里来了个“冰冷的器皿”。",
+        "芦笛　门口有雨靴印。你看鞋尖，是从这儿朝鸡舍去的。",
+        "黑猫　夜里有人穿着雨靴，从这里走到了鸡舍。",
+        "[!bucketFound]黑猫　再看看门边，还有别的痕迹吗？"
+      ],
+      "notes": [
+        "已向黑猫出示门前雨靴印的观察图。"
+      ],
+      "track": "case"
+    },
+    {
+      "id": "bucketFound",
+      "target": "E17",
+      "label": "翻看倒扣的桶",
+      "objective": "查查门边昨晚留下了什么。",
+      "requires": [
+        "catTasks"
+      ],
+      "after": [
+        "芦笛　桶里是空的。翻过来看，底下还黏着湿泥和细沙。",
+        "[pondPrint]芦笛　这股水草味我在池边的泥印里闻过。"
+      ],
+      "notes": [
+        "倒扣的桶里是空的，桶底沾有湿泥和细沙。"
+      ],
+      "puzzle": "Q18",
+      "track": "case"
+    },
+    {
+      "id": "bootsFound",
+      "target": "E18",
+      "label": "拼合地上的印子",
+      "objective": "看看门旁的靴印通向哪里。",
+      "requires": [
+        "catTasks"
+      ],
+      "after": [
+        "芦笛　鞋尖朝那边。昨晚，这个人从红屋走向了鸡舍。"
+      ],
+      "notes": [
+        "拼合地面的鞋纹，鞋尖从红屋朝向鸡舍。"
+      ],
+      "puzzle": "Q19",
+      "track": "case"
+    },
+    {
+      "id": "fishGiven",
+      "target": "NPC_010",
+      "label": "找回来了。",
+      "objective": "把找回的东西交给黑猫。",
+      "requires": [
+        "fishTaken"
+      ],
+      "lines": [
+        "芦笛　找回来了。",
+        "黑猫　喵……就是这个——不对！",
+        "黑猫　一条臭鱼，买不走本喵！",
+        "大黄　（小声）你刚才呼噜了……",
+        "黑猫　你耳朵出问题了。",
+        "[!caseTold]黑猫　东西是回来了。门口那桩事，你查得怎么样？"
+      ],
+      "notes": [
+        "猫薄荷鱼已交还。黑猫说它沾着蛙味。"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "fishTaken",
+      "target": "E12",
+      "label": "拿起那件东西",
+      "objective": "拿起蛙让出来的那件东西。",
+      "requires": [
+        "frogYield"
+      ],
+      "after": [
+        "描述　芦笛把湿漉漉的东西翻过来。一条布做的小鱼，甜甜的猫薄荷气味里裹着蛙味。"
+      ],
+      "notes": [
+        "拾到猫薄荷鱼　蛙身下的绿垫原来是黑猫丢的布鱼。"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "frogStart",
+      "target": "NPC_012",
+      "label": "你身下那块绿垫子……能给我吗？",
+      "objective": "问问蛙，肯不肯让出绿垫子。",
+      "requires": [
+        "catTasks"
+      ],
+      "lines": [
+        "芦笛　你身下那块绿垫子……能给我吗？"
+      ],
+      "any": [
+        "greenSeen",
+        "paidFrog"
+      ],
+      "until": [
+        "frogYield"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "frogRound1",
+      "target": "NPC_012",
+      "label": "听蛙把话说完",
+      "objective": "听清蛙的话，试着回答它。",
+      "requires": [
+        "frogStart"
+      ],
+      "after": [
+        "悲伤蛙　……那就先别急着走。"
+      ],
+      "question": "……你来这里，是因为什么？",
+      "answers": [
+        "我来拿你身下那块绿垫子。",
+        "因为我在找丢失的蛋。",
+        "……不知道。感觉到了，就来了。"
+      ],
+      "correct": 2,
+      "wrong": [
+        "悲伤蛙　……你还没懂。",
+        "悲伤蛙　……你还没懂。"
+      ],
+      "until": [
+        "frogYield"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "frogRound2",
+      "target": "NPC_012",
+      "label": "听蛙把话说完",
+      "objective": "听清蛙的话，试着回答它。",
+      "requires": [
+        "frogRound1"
+      ],
+      "after": [
+        "描述　蛙终于把目光从水面移到绿垫上。"
+      ],
+      "question": "你懂什么叫失去吗？",
+      "answers": [
+        "懂。丢了还能找回来。",
+        "懂。我丢过重要的东西。",
+        "……不懂。或者说，懂了又怎样。"
+      ],
+      "correct": 2,
+      "wrong": [
+        "悲伤蛙　……你还没懂。",
+        "悲伤蛙　……你还没懂。"
+      ],
+      "until": [
+        "frogYield"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "frogRound3",
+      "target": "NPC_012",
+      "label": "听蛙把话说完",
+      "objective": "听清蛙的话，试着回答它。",
+      "requires": [
+        "frogRound2"
+      ],
+      "after": [
+        "悲伤蛙　……拿去吧。"
+      ],
+      "question": "它一直陪着我……直到现在。",
+      "answers": [
+        "那你留着吧。我不拿了。",
+        "但它现在该让人带走了。",
+        "……陪着，也是一种消耗。"
+      ],
+      "correct": 2,
+      "wrong": [
+        "悲伤蛙　……你还没懂。",
+        "悲伤蛙　……你还没懂。"
+      ],
+      "until": [
+        "frogYield"
+      ],
+      "track": "fish",
+      "grants": [
+        "frogYield"
+      ]
+    },
+    {
+      "id": "frogShortcut",
+      "target": "NPC_012",
+      "label": "换个说法，用鼠哥的口诀",
+      "objective": "去池塘找蛙，自试或用口诀。",
+      "requires": [
+        "paidFrog"
+      ],
+      "lines": [
+        "芦笛　跟你一样悲伤的蛙，附近还有好些呢。",
+        "芦笛　你是这个地区的第七名。",
+        "悲伤蛙　……第七？",
+        "描述　蛙惊得挪开了。"
+      ],
+      "until": [
+        "frogYield"
+      ],
+      "track": "fish",
+      "grants": [
+        "frogYield"
+      ]
+    },
+    {
+      "id": "greenSeen",
+      "target": "E12",
+      "label": "仔细看看荷叶上的绿边",
+      "objective": "去池塘看看那只蛙。",
+      "requires": [
+        "catTasks"
+      ],
+      "after": [
+        "芦笛　就是这股味道。蛙身下垫着的，会不会就是黑猫丢的东西？"
+      ],
+      "notes": [
+        "荷叶上方还有一层绿边，材质和荷叶不同。那股草本甜气像极了黑猫形容的失物。"
+      ],
+      "puzzle": "Q06",
+      "until": [
+        "paidFrog",
+        "frogYield"
+      ],
+      "track": "fish"
+    },
+    {
+      "id": "comicDone",
+      "target": "E20",
+      "label": "跳进打开的窗",
+      "objective": "沿屋檐，跳进打开的窗。",
+      "requires": [
+        "windowOpen"
+      ],
+      "after": [
+        "芦笛　淑芬还在等我呢。"
+      ],
+      "notes": [
+        "翻完卧室手帐　破口朝外的爱心蛋壳留在软垫上，一串小脚印一直通到猫门外。"
+      ]
+    },
+    {
+      "id": "caseClosed",
+      "target": "NPC_488",
+      "label": "走近淑芬",
+      "objective": "回鸡舍看看淑芬。",
+      "requires": [
+        "comicDone"
+      ],
+      "lines": [
+        "描述　一声细细的鸡叫。淑芬抬起翅膀，刚出壳的小鸡从窝边往里拱。",
+        "淑芬　……你来了。",
+        "淑芬　你都不敢相信——他居然自己回来了。",
+        "芦笛　他自己回来的？",
+        "淑芬　自己走进来的。站在门口叫我。",
+        "淑芬　窝空了那么久，我以为……",
+        "芦笛　那就好。",
+        "淑芬　……谢谢你。真的。"
+      ],
+      "notes": [
+        "已回窝　小鸡自己走回鸡舍了。淑芬终于收拢翅膀，向芦笛道了谢。"
+      ]
+    },
+    {
+      "id": "mouseHail",
+      "target": "E39",
+      "label": "墙缝里传来吆喝",
+      "objective": "",
+      "lines": [
+        "鼠弟　情报贩卖！"
+      ],
+      "optional": true
+    },
+    {
+      "id": "pondPrint",
+      "target": "E23",
+      "label": "看看岸边的圆底压印",
+      "objective": "",
+      "requires": [
+        "frogWords"
+      ],
+      "lines": [
+        "芦笛　有东西在这里搁过。泥里还有一股水草味。"
+      ],
+      "notes": [
+        "池边的湿泥留着一个圆底压印，能闻见水草味。"
+      ],
+      "optional": true,
+      "until": [
+        "roofLook"
+      ]
+    },
+    {
+      "id": "emptyKennel",
+      "target": "E22",
+      "label": "看一眼空狗窝",
+      "objective": "",
+      "requires": [
+        "frogWords"
+      ],
+      "lines": [
+        "芦笛　窝是空的。可那边分明有人在打鼾……"
+      ],
+      "optional": true,
+      "until": [
+        "dogWakeLook"
+      ]
+    },
+    {
+      "id": "applePulp",
+      "target": "E26",
+      "label": "看看墙根的果渣",
+      "objective": "",
+      "requires": [
+        "dogSober"
+      ],
+      "lines": [
+        "芦笛　一股发酵的苹果味。难怪大黄刚才打嗝。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "crowCall1",
+      "target": "E35",
+      "label": "屋脊上的喊声",
+      "objective": "",
+      "requires": [
+        "ladderSet"
+      ],
+      "lines": [
+        "乌鸦　谁？！谁在本王阵法边缘乱踩！",
+        "乌鸦　滚远点！凡人免进！"
+      ],
+      "optional": true,
+      "until": [
+        "crowMeet"
+      ]
+    },
+    {
+      "id": "crowCall2",
+      "target": "E36",
+      "label": "高处传来喊声",
+      "objective": "",
+      "requires": [
+        "ladderSet"
+      ],
+      "lines": [
+        "乌鸦　往上爬啊！往上爬！",
+        "乌鸦　本王倒要看看你怎么上来！"
+      ],
+      "optional": true,
+      "until": [
+        "crowMeet"
+      ]
+    },
+    {
+      "id": "roofGlint",
+      "target": "E27",
+      "label": "看一眼彩色反光",
+      "objective": "",
+      "requires": [
+        "ladderSet"
+      ],
+      "lines": [
+        "芦笛　上面有什么东西在闪，隔着梁看不清。"
+      ],
+      "optional": true,
+      "until": [
+        "nestBead",
+        "comicDone"
+      ]
+    },
+    {
+      "id": "napSpot",
+      "target": "E07",
+      "label": "拨开梁边的草",
+      "objective": "",
+      "requires": [
+        "ladderSet"
+      ],
+      "after": [
+        "芦笛　这里窝过谁，连根毛都睡扁了。"
+      ],
+      "notes": [
+        "两束草下有一道凹痕和压扁的细毛，像有谁常在这里打盹。"
+      ],
+      "puzzle": "Q10",
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "burnSpot",
+      "target": "E08",
+      "label": "近看卷起的草尖",
+      "objective": "",
+      "requires": [
+        "ladderSet"
+      ],
+      "after": [
+        "芦笛　这根毛，只有尖上烧卷了。"
+      ],
+      "notes": [
+        "谷仓里的稻草焦黑，毛尖也烧卷了。"
+      ],
+      "puzzle": "Q11",
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "nestPrint",
+      "target": "E09",
+      "label": "观察巢前的浅印",
+      "objective": "",
+      "requires": [
+        "crowMeet"
+      ],
+      "lines": [
+        "芦笛　这里有浅浅的爪印。爪子踩进了巢草。"
+      ],
+      "notes": [
+        "巢前有浅爪印。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "nestBead",
+      "target": "E34",
+      "label": "查看巢边闪亮的东西",
+      "objective": "",
+      "requires": [
+        "crowMeet"
+      ],
+      "lines": [
+        "芦笛　是玻璃珠。太阳刚好照在这一排上。",
+        "[roofGlint]芦笛　从梁下看到的那道彩光，原来是从这儿照下去的。"
+      ],
+      "notes": [
+        "乌鸦把玻璃珠排在了巢边。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "nestOtherFur",
+      "target": "E30",
+      "label": "看夹在草里的杂毛",
+      "objective": "",
+      "requires": [
+        "crowMeet"
+      ],
+      "lines": [
+        "芦笛　这儿有短短的鸡羽，还有长短不一的几根毛。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "nestBlackFur",
+      "target": "E30_black",
+      "label": "辨一辨巢边那撮深色细毛",
+      "objective": "",
+      "requires": [
+        "crowMeet"
+      ],
+      "lines": [
+        "芦笛　好细，摸上去软软的。这撮毛是黑的。"
+      ],
+      "notes": [
+        "巢边杂毛中有一撮黑色细毛。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "crowBurn",
+      "target": "NPC_014",
+      "label": "问问烧焦的痕迹",
+      "objective": "",
+      "requires": [
+        "stoneSketch",
+        "burnSpot"
+      ],
+      "lines": [
+        "芦笛　谷仓下面那些烧焦的痕迹，是你干的？",
+        "乌鸦　那是本王布的玻璃珠法阵。",
+        "乌鸦　阳光一照，珠子聚成火点——防贼、防盗、防黑毛。",
+        "芦笛　所以下面稻草是被聚光点着的？",
+        "乌鸦　烧着稻草……那是阵法余波。"
+      ],
+      "notes": [
+        "乌鸦说是玻璃珠聚光引燃了草。它没有说出闯进来的是谁。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "henSketch",
+      "target": "NPC_488",
+      "label": "把白石速写给淑芬看",
+      "objective": "",
+      "requires": [
+        "chicksConfess"
+      ],
+      "lines": [
+        "芦笛　谷仓顶上有颗石头，上面画着爱心和鬼脸——你看，长这样。",
+        "淑芬　……这是石头？",
+        "淑芬　前几天我出去沙浴，",
+        "淑芬　回来一摸，蛋是冰冰凉的。",
+        "淑芬　跑累了回窝，蛋居然又热了。",
+        "淑芬　我还以为是自己把孩儿焐热的。"
+      ],
+      "notes": [
+        "淑芬记得沙浴回来时，窝里那颗蛋曾经冰凉。她跑了一圈回来，又摸到了热乎乎的蛋。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "catNap",
+      "target": "NPC_010",
+      "label": "问问谷仓角落的草窝",
+      "objective": "",
+      "requires": [
+        "catTasks",
+        "napSpot",
+        "burnSpot"
+      ],
+      "lines": [
+        "芦笛　谷仓角落那里……那个草窝，是你的吧？",
+        "芦笛　旁边还有烧焦的稻草和皮毛。",
+        "黑猫　……你怎么知道那个。",
+        "黑猫　本喵都被燎了毛，当然要上屋顶找它算账！"
+      ],
+      "notes": [
+        "黑猫认出谷仓草窝，也承认毛尖被燎过，曾上屋顶找乌鸦算账。"
+      ],
+      "optional": true,
+      "until": [
+        "windowOpen"
+      ]
+    },
+    {
+      "id": "catStone",
+      "target": "NPC_010",
+      "label": "你早就知道是假蛋？",
+      "objective": "",
+      "requires": [
+        "catNap",
+        "fishGiven"
+      ],
+      "lines": [
+        "芦笛　你之前上谷仓屋顶——那时候就知道是块石头，对不对？",
+        "黑猫　……这才反应过来？",
+        "黑猫　就那张鬼脸，只有那只乌鸦才肯当宝贝供着。"
+      ],
+      "optional": true,
+      "until": [
+        "windowOpen"
+      ]
+    },
+    {
+      "id": "mouseFishTease",
+      "target": "NPC_015",
+      "label": "把从池塘找回的东西亮给鼠哥",
+      "objective": "",
+      "requires": [
+        "fishTaken"
+      ],
+      "lines": [
+        "[!feeOffered]鼠哥　保管费，八块！",
+        "芦笛　你看看这是什么。",
+        "鼠哥　行，保管费这个牌子，今天就摘了。"
+      ],
+      "optional": true,
+      "until": [
+        "paidFrog",
+        "comicDone"
+      ]
+    },
+    {
+      "id": "dogGoodLuck",
+      "target": "NPC_005",
+      "label": "听听大黄怎么说",
+      "objective": "",
+      "requires": [
+        "windowOpen"
+      ],
+      "lines": [
+        "大黄　加油。我守在这儿等着。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "catCall1",
+      "target": "E37",
+      "label": "屋檐后面的声音",
+      "objective": "",
+      "requires": [
+        "windowOpen"
+      ],
+      "lines": [
+        "黑猫　别刮花屋檐。",
+        "黑猫　那是本喵晒太阳的位置。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "catCall2",
+      "target": "E38",
+      "label": "窗台那边的声音",
+      "objective": "",
+      "requires": [
+        "windowOpen"
+      ],
+      "lines": [
+        "黑猫　阁楼的窗子开着。",
+        "黑猫　还在屋檐上磨蹭什么。"
+      ],
+      "optional": true,
+      "until": [
+        "comicDone"
+      ]
+    },
+    {
+      "id": "snailHello",
+      "target": "NPC_013",
+      "label": "和宽叶上的蜗牛打个招呼",
+      "objective": "",
+      "lines": [
+        "闪电蜗牛　慢……慢……来……"
+      ],
+      "optional": true,
+      "until": [
+        "caseClosed"
+      ]
+    },
+    {
+      "id": "chicksEnd",
+      "target": "NPC_009",
+      "label": "告诉它们好消息",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "芦笛　告诉你们一个好消息——弟弟出壳了。",
+        "瓜子　……真的出来了？",
+        "芦笛　出来了。自己在窝里叫呢。",
+        "豆豆　我没哭。",
+        "阿满　……那段日子，我们天天盼他没事。",
+        "豆豆　对了！编水怪故事的那两个老鼠叔叔，我还要找他们算账呢！"
+      ],
+      "optional": true
+    },
+    {
+      "id": "dogEnd",
+      "target": "NPC_005",
+      "label": "问问保安的打算",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "大黄　我想……下次再碰见苹果渣，不喝了。",
+        "大黄　我是保安。不是酒鬼。"
+      ],
+      "optional": true
+    },
+    {
+      "id": "catEndSecret",
+      "target": "NPC_010",
+      "label": "聊聊谷仓和软垫",
+      "objective": "",
+      "requires": [
+        "caseClosed",
+        "catNap"
+      ],
+      "lines": [
+        "芦笛　你之前上谷仓屋顶——那时候就知道是块石头，对不对？",
+        "黑猫　……这才反应过来？",
+        "黑猫　软垫回来了。",
+        "黑猫　本喵勉强同意把那间屋子继续租给那家伙住。"
+      ],
+      "optional": true,
+      "until": [
+        "catStone",
+        "catEnd"
+      ],
+      "grants": [
+        "catEnd"
+      ]
+    },
+    {
+      "id": "catEndDirect",
+      "target": "NPC_010",
+      "label": "聊聊找回的软垫",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "黑猫　软垫回来了。",
+        "黑猫　本喵勉强同意把那间屋子继续租给那家伙住。"
+      ],
+      "optional": true,
+      "until": [
+        "catEnd"
+      ],
+      "grants": [
+        "catEnd"
+      ],
+      "unlessAny": [
+        "catNap"
+      ],
+      "unlessCount": 1
+    },
+    {
+      "id": "catEndKnown",
+      "target": "NPC_010",
+      "label": "聊聊找回的软垫",
+      "objective": "",
+      "requires": [
+        "caseClosed",
+        "catStone"
+      ],
+      "lines": [
+        "黑猫　软垫回来了。",
+        "黑猫　本喵勉强同意把那间屋子继续租给那家伙住。"
+      ],
+      "optional": true,
+      "until": [
+        "catEnd"
+      ],
+      "grants": [
+        "catEnd"
+      ]
+    },
+    {
+      "id": "frogEnd",
+      "target": "NPC_012",
+      "label": "再坐一会儿",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "悲伤蛙　那块腐朽浮木走了……",
+        "悲伤蛙　身下空了，冰凉。",
+        "悲伤蛙　……倒也契合。"
+      ],
+      "optional": true
+    },
+    {
+      "id": "crowEnd",
+      "target": "NPC_014",
+      "label": "听听乌鸦怎么说",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "乌鸦　都是本王亲自设计的考题！",
+        "芦笛　鬼脸是小鸡画的。",
+        "乌鸦　……考题的一部分。"
+      ],
+      "optional": true
+    },
+    {
+      "id": "snailEnd",
+      "target": "NPC_013",
+      "label": "坐下来听蜗牛说完",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "闪电蜗牛　真……蛋……被……主……人……",
+        "闪电蜗牛　抱……进……了……屋……子……",
+        "[snailHello]芦笛　跑遍整个农场……你倒好，永远说到一半……",
+        "[!snailHello]芦笛　你一直在这儿？从头到尾都看见了？",
+        "闪电蜗牛　大……侦……探……，",
+        "闪电蜗牛　案……子……破……了……吗……？"
+      ],
+      "notes": [
+        "闪电蜗牛亲眼见到，真蛋是主人抱进屋子的。"
+      ],
+      "optional": true
+    },
+    {
+      "id": "mouseChicks",
+      "target": "NPC_015",
+      "label": "昨晚小鸡在哪儿？",
+      "objective": "",
+      "requires": [
+        "chicksMeet"
+      ],
+      "lines": [
+        "鼠弟　昨晚集体缩在鸡舍里，一步都不出来！"
+      ],
+      "notes": [
+        "鼠弟昨晚看见小鸡挤在鸡舍里，一步都没出来。",
+        "鼠弟　昨晚集体缩在鸡舍里，一步都不出来！"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "frogWords"
+      ]
+    },
+    {
+      "id": "mouseEaves",
+      "target": "NPC_015",
+      "label": "小鸡背着我说什么？",
+      "objective": "",
+      "requires": [
+        "chicksMeet"
+      ],
+      "lines": [
+        "鼠哥　你一走开，他们就把脑袋凑一块儿。绕过去，站他们背后等一等。"
+      ],
+      "notes": [
+        "鼠哥指的站位　在小鸡身后等一等，能听见他们低声说话。",
+        "鼠哥　你一走开，他们就把脑袋凑一块儿。绕过去，站他们背后等一等。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "chickEaves",
+        "chicksMonster"
+      ],
+      "unlessAny": [
+        "chickCharcoal",
+        "chickDown",
+        "chickEaves"
+      ],
+      "unlessCount": 2
+    },
+    {
+      "id": "mouseSound",
+      "target": "NPC_015",
+      "label": "那声怪叫究竟什么样？",
+      "objective": "",
+      "requires": [
+        "chicksMonster"
+      ],
+      "lines": [
+        "鼠弟　呼噜噜——咕呱——嗝！我贴墙听了两遍，次次到这儿都拐个弯儿。"
+      ],
+      "notes": [
+        "鼠弟模仿的响动　“呼噜噜——咕呱——嗝！”拖长声，末尾带嗝。",
+        "鼠弟　呼噜噜——咕呱——嗝！我贴墙听了两遍，次次到这儿都拐个弯儿。"
+      ],
+      "optional": true,
+      "price": 5,
+      "until": [
+        "frogWords"
+      ]
+    },
+    {
+      "id": "mouseRemedy",
+      "target": "NPC_015",
+      "label": "大黄怎么才肯醒？",
+      "objective": "",
+      "requires": [
+        "dogCall"
+      ],
+      "lines": [
+        "鼠哥　要弄醒他，就端鸡舍水槽边那桶泡软的谷物过去。"
+      ],
+      "notes": [
+        "鼠哥说鸡舍水槽边有桶泡软的谷物，端去就能叫醒大黄。",
+        "鼠哥　要弄醒他，就端鸡舍水槽边那桶泡软的谷物过去。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "remedy"
+      ],
+      "grants": [
+        "remedy"
+      ]
+    },
+    {
+      "id": "mouseLaunch",
+      "target": "NPC_015",
+      "label": "乌鸦从哪儿起飞？",
+      "objective": "",
+      "requires": [
+        "roofLook"
+      ],
+      "lines": [
+        "鼠哥　谷仓顶的乌鸦，前天早上从鸡舍门口草丛边捡了个东西。"
+      ],
+      "notes": [
+        "鼠哥见乌鸦前天早上从鸡舍门口草丛边捡了个东西，飞上了谷仓顶。",
+        "鼠哥　谷仓顶的乌鸦，前天早上从鸡舍门口草丛边捡了个东西。"
+      ],
+      "optional": true,
+      "price": 5,
+      "until": [
+        "stoneSketch"
+      ]
+    },
+    {
+      "id": "mouseDrawing",
+      "target": "NPC_015",
+      "label": "老鼠见过这样的鬼脸吗？",
+      "objective": "",
+      "requires": [
+        "stoneSketch"
+      ],
+      "lines": [
+        "鼠弟　等等，这半边嘴怎么短一截？阿满上次在我们账纸背面画过一张，也是这么歪的。"
+      ],
+      "notes": [
+        "鼠弟记得阿满在账纸上画过同样的歪嘴。",
+        "鼠弟　等等，这半边嘴怎么短一截？阿满上次在我们账纸背面画过一张，也是这么歪的。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "chicksConfess"
+      ]
+    },
+    {
+      "id": "mouseEavesCorner",
+      "target": "NPC_015",
+      "label": "檐下的话，在哪儿听得清？",
+      "objective": "",
+      "requires": [
+        "cuihuaFeather"
+      ],
+      "lines": [
+        "鼠弟　别站院子当中，风一吹就只剩咕咕声。靠着鸡舍墙往檐角去，听得清字儿了，就停在那儿。"
+      ],
+      "notes": [
+        "鼠弟说院子当中风大。靠着鸡舍墙往檐角走，听得清字儿了就停。",
+        "鼠弟　别站院子当中，风一吹就只剩咕咕声。靠着鸡舍墙往檐角去，听得清字儿了，就停在那儿。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "pigeonTalk",
+        "bridgeStep"
+      ]
+    },
+    {
+      "id": "mousePit",
+      "target": "NPC_015",
+      "label": "粉坑已经看过，还有哪儿没查？",
+      "objective": "",
+      "requires": [
+        "sheepStep"
+      ],
+      "lines": [
+        "鼠哥　蹄印你看过了？那就沿那道擦痕往外找。到了印子断掉的地方，拨拨边上那层薄粉。"
+      ],
+      "notes": [
+        "鼠哥说沿擦痕往外找，印子断掉的地方有层薄粉，可以拨开看看。",
+        "鼠哥　蹄印你看过了？那就沿那道擦痕往外找。到了印子断掉的地方，拨拨边上那层薄粉。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "mudFeather",
+        "bridgeStep"
+      ]
+    },
+    {
+      "id": "mouseDoor",
+      "target": "NPC_015",
+      "label": "门推不开，还能往哪儿看？",
+      "objective": "",
+      "requires": [
+        "doorTried"
+      ],
+      "lines": [
+        "[!catDoor]鼠弟　你蹲到跟我一样高，再看大门下沿。那儿有扇给小个子留的门。",
+        "[catDoor]鼠弟　那去看树根，什么东西老从那儿往上蹿？"
+      ],
+      "notes": [
+        "[!catDoor]鼠弟让我蹲低看门下沿，那里有扇留给小个子的门。",
+        "[catDoor]鼠弟让我去看看树根，有东西老从那儿往上蹿。",
+        "[!catDoor]鼠弟　你蹲到跟我一样高，再看大门下沿。那儿有扇给小个子留的门。",
+        "[catDoor]鼠弟　那去看树根，什么东西老从那儿往上蹿？"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "catReveal"
+      ],
+      "unlessAny": [
+        "catDoor",
+        "catBowl",
+        "catFur",
+        "catMarks"
+      ],
+      "unlessCount": 2
+    },
+    {
+      "id": "mouseBoots",
+      "target": "NPC_015",
+      "label": "昨夜，墙里听见了什么？",
+      "objective": "",
+      "requires": [
+        "catTasks"
+      ],
+      "lines": [
+        "鼠哥　昨晚深夜，红顶屋的雨靴来回走了两趟。",
+        "鼠弟　一趟回来，带着湿泥水气！",
+        "鼠哥　另一趟，脚步朝鸡舍方向走远，又回来。"
+      ],
+      "notes": [
+        "鼠兄弟隔墙听见雨靴来回两趟。一趟带湿泥水气，一趟走向鸡舍后又回来。这是他们的见闻。",
+        "鼠哥　昨晚深夜，红顶屋的雨靴来回走了两趟。",
+        "鼠弟　一趟回来，带着湿泥水气！",
+        "鼠哥　另一趟，脚步朝鸡舍方向走远，又回来。"
+      ],
+      "optional": true,
+      "price": 5,
+      "until": [
+        "bucketFound",
+        "bootsFound",
+        "caseTold"
+      ]
+    },
+    {
+      "id": "paidFrog",
+      "target": "NPC_015",
+      "label": "猫托我找的东西",
+      "objective": "",
+      "requires": [
+        "catTasks"
+      ],
+      "lines": [
+        "鼠哥　手滑了。掉在池塘边一带了。",
+        "芦笛　掉了？！你刚说还在你这里？",
+        "鼠哥　它在这一带顶多排第七。",
+        "鼠弟　哥……你真的去排过名？"
+      ],
+      "notes": [
+        "保管费收条　鼠哥说东西掉在池塘边，对付那只蛙可以说“它在这一带顶多排第七”。去池边可自行试答，也可以用口诀。",
+        "鼠哥　手滑了。掉在池塘边一带了。",
+        "芦笛　掉了？！你刚说还在你这里？",
+        "鼠哥　它在这一带顶多排第七。",
+        "鼠弟　哥……你真的去排过名？"
+      ],
+      "optional": true,
+      "price": 8,
+      "until": [
+        "fishTaken"
+      ]
+    },
+    {
+      "id": "mouseLeaf",
+      "target": "NPC_015",
+      "label": "鸡舍外还有谁可以拜访？",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "鼠弟　鸡舍外那片宽叶上，有个家伙开口老半天了。我回来算完一笔账，他还在说第一句。"
+      ],
+      "notes": [
+        "鼠弟指我去鸡舍外的宽叶边坐坐，那里有个说话很慢的家伙。",
+        "鼠弟　鸡舍外那片宽叶上，有个家伙开口老半天了。我回来算完一笔账，他还在说第一句。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "snailEnd"
+      ]
+    },
+    {
+      "id": "mouseAfterCrow",
+      "target": "NPC_015",
+      "label": "现在上屋顶还能听到什么？",
+      "objective": "",
+      "requires": [
+        "caseClosed"
+      ],
+      "lines": [
+        "鼠哥　谷仓上头今天改口了，满嘴都是“考题”。你当面问问，看他又能编出什么。"
+      ],
+      "notes": [
+        "鼠哥说乌鸦如今满嘴“考题”，可以回谷仓找它听听。",
+        "鼠哥　谷仓上头今天改口了，满嘴都是“考题”。你当面问问，看他又能编出什么。"
+      ],
+      "optional": true,
+      "price": 1,
+      "until": [
+        "crowEnd"
+      ]
+    }
+  ]
+}

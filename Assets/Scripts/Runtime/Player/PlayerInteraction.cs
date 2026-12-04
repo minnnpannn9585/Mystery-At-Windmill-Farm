@@ -42,7 +42,13 @@ namespace EggRescue
 
             var camera = Camera.main;
             var hit = RaycastInteractable(camera);
-            if (hit == null) hit = ProximityInteractable(camera);
+            // When a witness stands on their own evidence (the frog and E12),
+            // an incidental greeting must not absorb every press aimed at the clue.
+            if (hit == null || (LinearCase.Active && !LinearCase.HasAction(hit.linearTarget)))
+            {
+                var nearby = ProximityInteractable(camera);
+                if (hit == null || (nearby != null && LinearCase.HasAction(nearby.linearTarget))) hit = nearby;
+            }
             SetCurrent(hit);
 
             if (_current != null && Input.GetKeyDown(KeyCode.E))
@@ -57,6 +63,7 @@ namespace EggRescue
             var hits = Physics.RaycastAll(ray, rayDistance, mask, QueryTriggerInteraction.Collide);
             Interactable best = null;
             var bestDist = float.MaxValue;
+            bool bestAction = false;
             for (var i = 0; i < hits.Length; i++)
             {
                 var col = hits[i].collider;
@@ -65,7 +72,9 @@ namespace EggRescue
                 var interactable = col.GetComponentInParent<Interactable>();
                 if (interactable == null || !interactable.InteractionEnabled) continue;
                 if (Vector3.Distance(transform.position, hits[i].point) > interactable.MaxDistance) continue;
-                if (hits[i].distance >= bestDist) continue;
+                bool action = LinearCase.Active && LinearCase.HasAction(interactable.linearTarget);
+                if ((bestAction && !action) || (bestAction == action && hits[i].distance >= bestDist)) continue;
+                bestAction = action;
                 bestDist = hits[i].distance;
                 best = interactable;
             }
@@ -78,6 +87,7 @@ namespace EggRescue
             var cols = Physics.OverlapSphere(origin, rayDistance, mask, QueryTriggerInteraction.Collide);
             Interactable best = null;
             var bestScore = float.MaxValue;
+            bool bestAction = false;
             var cam = camera != null ? camera.transform : transform;
             for (var i = 0; i < cols.Length; i++)
             {
@@ -91,7 +101,9 @@ namespace EggRescue
                 if (dist > interactable.MaxDistance) continue;
                 var dir = dist > 0.01f ? to / dist : cam.forward;
                 if (Vector3.Dot(cam.forward, dir) < 0.25f) continue;
-                if (dist >= bestScore) continue;
+                bool action = LinearCase.Active && LinearCase.HasAction(interactable.linearTarget);
+                if ((bestAction && !action) || (bestAction == action && dist >= bestScore)) continue;
+                bestAction = action;
                 bestScore = dist;
                 best = interactable;
             }

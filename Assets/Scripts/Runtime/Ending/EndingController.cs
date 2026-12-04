@@ -26,6 +26,13 @@ namespace EggRescue
         struct HudState { public GameObject Go; public bool WasActive; }
         HudState[] _hidden;
 
+        System.Action _linearFinished;
+        public void StartLinearEnding(System.Action onFinished)
+        {
+            _linearFinished = onFinished;
+            StartEnding();
+        }
+
         const float PreFallback = 2f;
 
         void Start()
@@ -65,6 +72,8 @@ namespace EggRescue
 
         void Update()
         {
+            if (_phase == "waitClick" && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
+                OnAdvance();
             var dt = Time.deltaTime;
             if ((_phase == "fadeBg" || _phase == "waitPreEnding") && _preRemain > 0f)
             {
@@ -160,12 +169,17 @@ namespace EggRescue
         {
             _phase = "holdBlack";
             LockBg();
-            GameState.SetBool("NGPlus", true);
-            if (LevelTeleport.Instance != null) LevelTeleport.Instance.ResetPosition();
+            if (LinearCase.Active)
+                LinearWorld.ReturnFromWindow();
             else
             {
-                var spawn = GameObject.Find("PlayerSpawn");
-                if (spawn != null) LevelTeleport.TeleportTo(spawn.transform);
+                GameState.SetBool("NGPlus", true);
+                if (LevelTeleport.Instance != null) LevelTeleport.Instance.ResetPosition();
+                else
+                {
+                    var spawn = GameObject.Find("PlayerSpawn");
+                    if (spawn != null) LevelTeleport.TeleportTo(spawn.transform);
+                }
             }
             _phase = "fadeOutBg";
             _bgLocked = false;
@@ -186,6 +200,9 @@ namespace EggRescue
             AudioDirector.PlayBGM();
             RestoreHud();
             gameObject.SetActive(false);
+            var callback = _linearFinished;
+            _linearFinished = null;
+            callback?.Invoke();
         }
 
         void OnAdvance()

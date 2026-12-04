@@ -75,6 +75,18 @@ namespace EggRescue.MiniGame
             return MiniGameHostRunner.IsSubmitted(MiniGameRegistry.Get(defId));
         }
 
+        // A lead-in can be complete before its investigation has any submitted
+        // evidence. Keeping the checkpoint in miniGames also survives quitting in Q12B.
+        public static bool ReadyForContinuation(string leadId)
+        {
+            var def = MiniGameRegistry.Get(leadId);
+            if (def == null || string.IsNullOrEmpty(def.ContinuationId)) return false;
+            var stage = MiniGameSave.Get(leadId);
+            if (!stage.InProgress && stage.Done > 0 && stage.Done == stage.Total) return true;
+            // First linear builds used a global boolean. Keep those saves resumable.
+            return leadId == "Q12" && GameState.GetBool("LinearNestUncovered");
+        }
+
         /// <summary>强制关闭（读档 / 切场景 / 回主菜单）。正常流程不要调。</summary>
         public static void Close()
         {
@@ -211,7 +223,10 @@ namespace EggRescue.MiniGame
         {
             var def = board.Definition;
             WriteSubmit(def);
-            MiniGameSave.Clear(def.Id);
+            if (string.IsNullOrEmpty(def.ContinuationId))
+                MiniGameSave.Clear(def.Id);
+            else
+                MiniGameSave.Capture(new MiniGameProgress { DefId = def.Id, Done = 1, Total = 1, InProgress = false });
             SaveService.Save();
 
             // §7.8 Q12「拨开 + 翻面同一局」：拨草段完成先记住续段，等入册演出 + 拆板子后再开。

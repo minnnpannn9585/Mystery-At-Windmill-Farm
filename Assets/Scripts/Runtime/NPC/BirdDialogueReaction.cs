@@ -36,6 +36,15 @@ namespace EggRescue
         void OnLine(string module, DialogueNode line, bool firstLine)
         {
             if (firstLine) ReturnToIdle();
+            if(module=="linear_case") {
+                if(line==null)return;
+                var speaker=line.NpcName;
+                if(role==Role.Detective) {
+                    if(speaker=="豆豆" || speaker=="阿满" || speaker=="米粒" || speaker=="瓜子")PlayOnce(Scared);
+                } else if(speaker=="淑芬")
+                    PlayOnce(role==Role.Hatchling?Cute:LinearCase.Done("comicDone")?Grateful:Sad);
+                return;
+            }
             if (role == Role.Detective)
             {
                 if (module == "xiaojiZTT_01_FROM_DOC") PlayOnce(Scared);

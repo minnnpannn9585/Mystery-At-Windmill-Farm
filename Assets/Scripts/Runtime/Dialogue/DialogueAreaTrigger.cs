@@ -37,7 +37,7 @@ namespace EggRescue
 
         void TryFire()
         {
-            if (_fired) return;
+            if (_fired || LinearCase.Active) return;
             if (skipIfDialogueActive && GameEvents.DialogueActive) return;
             if (!ConditionsMet()) return;
             _fired = true;
