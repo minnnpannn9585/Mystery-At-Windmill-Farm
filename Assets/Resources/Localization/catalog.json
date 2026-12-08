@@ -265,6 +265,30 @@
     {
       "zh": "农场主",
       "en": "Walter"
+    },
+    {
+      "zh": "绵棉",
+      "en": "Tilly"
+    },
+    {
+      "zh": "李翠花",
+      "en": "Clover"
+    },
+    {
+      "zh": "翠花",
+      "en": "Clover"
+    },
+    {
+      "zh": "张阿菊",
+      "en": "Daisy"
+    },
+    {
+      "zh": "黛西",
+      "en": "Daisy"
+    },
+    {
+      "zh": "阿飞",
+      "en": "Quill"
     }
   ],
   "lines": [
@@ -4855,6 +4879,66 @@
     {
       "zh": "Flash 昨晚从宽叶上飞起来盘旋了一圈。",
       "en": "Last night Flash lifted off a broad leaf, circled once, and landed."
+    },
+    {
+      "zh": "榜上这只叫翠花的，上周在前头，这周倒数过来反而容易找。",
+      "en": "This hen, Clover, was near the top last week. This week I'd find her faster if I started at the bottom."
+    },
+    {
+      "zh": "看见榜上翠花的名字没有？她往下掉，淑芬往前排。要是淑芬也少一颗蛋，你说谁高兴？",
+      "en": "See Clover's name on the board? She's slipping down and Mabel's moving up. Who'd be pleased if Mabel were an egg short, too?"
+    },
+    {
+      "zh": "外头有陌生鸟的脚印，窝里又藏着它的羽毛。翠花，昨晚是谁来了？",
+      "en": "A strange bird left tracks outside, and someone's hidden its feather in the nest. Clover, who came by last night?"
+    },
+    {
+      "zh": "嘘。是阿飞，那只城里来的信鸽。羽毛是他送我的，主人瞧见了要赶他走的。",
+      "en": "Shh. It was Quill, the carrier pigeon from town. He gave me the feather. If the owner saw him here, he'd chase him off."
+    },
+    {
+      "zh": "绵棉，你跳舞的时候，是用这只脚落地吗？",
+      "en": "Tilly, is this the hoof you land on when you dance?"
+    },
+    {
+      "zh": "黛西刚才特意叫我别踩这堆粉。把尾羽带给她认认。",
+      "en": "Daisy made a point of telling me to keep off that powder. Let's see if she recognizes this tail feather."
+    },
+    {
+      "zh": "黛西，我在拖拉机旁捡到这根尾羽。你认得吗？",
+      "en": "Daisy, I found this tail feather by the tractor. Do you recognize it?"
+    },
+    {
+      "zh": "给我看看羽尖。哎呀，这白泥，我今早梳了半天才梳干净！",
+      "en": "Let me see the tip. Oh, that white mud took me all morning to comb out!"
+    },
+    {
+      "zh": "绵棉说昨晚有人惨叫。她怕自己把蛋踩碎了。",
+      "en": "Tilly heard someone scream last night. She's afraid she stepped on the egg and broke it."
+    },
+    {
+      "zh": "那个白球是黛西。她裹了一身美容泥，尾羽正好让你踩住了。",
+      "en": "That white ball was Daisy. She was covered in beauty mud, and your hoof landed right on her tail feathers."
+    },
+    {
+      "zh": "我是张阿菊，朋友都喊我黛西。你也来看产蛋榜？",
+      "en": "I'm Daisy. Here to check the egg rankings too?"
+    },
+    {
+      "zh": "借过一点，你挡着我的镜子了。",
+      "en": "Excuse me, you're blocking my mirror."
+    },
+    {
+      "zh": "咕？",
+      "en": "Coo?"
+    },
+    {
+      "zh": "我先问她认不认得这根毛。",
+      "en": "I'll ask Clover if she recognizes this feather."
+    },
+    {
+      "zh": "什么踩碎蛋？你让那头蠢羊睁开眼睛！被踩到打滚的白球是本小姐！极品白泥 SPA！白粉是泥！羊踩的是我尾羽！",
+      "en": "Crushed an egg? Tell that silly sheep to open her eyes! That white ball she sent tumbling was me! I was having a perfectly lovely mud bath. That powder was dried clay, and what she trod on was my tail!"
     }
   ]
 }

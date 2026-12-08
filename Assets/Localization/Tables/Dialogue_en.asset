@@ -4757,6 +4757,66 @@ MonoBehaviour:
     m_Localized: Last night Flash lifted off a broad leaf, circled once, and landed.
     m_Metadata:
       m_Items: []
+  - m_Id: 288350653
+    m_Localized: "This hen, Clover, was near the top last week. This week I'd find her faster if I started at the bottom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350654
+    m_Localized: "See Clover's name on the board? She's slipping down and Mabel's moving up. Who'd be pleased if Mabel were an egg short, too?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350655
+    m_Localized: "A strange bird left tracks outside, and someone's hidden its feather in the nest. Clover, who came by last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350656
+    m_Localized: "Shh. It was Quill, the carrier pigeon from town. He gave me the feather. If the owner saw him here, he'd chase him off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350657
+    m_Localized: "Tilly, is this the hoof you land on when you dance?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350658
+    m_Localized: "Daisy made a point of telling me to keep off that powder. Let's see if she recognizes this tail feather."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350659
+    m_Localized: "Daisy, I found this tail feather by the tractor. Do you recognize it?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350660
+    m_Localized: "Let me see the tip. Oh, that white mud took me all morning to comb out!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350661
+    m_Localized: "Tilly heard someone scream last night. She's afraid she stepped on the egg and broke it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350662
+    m_Localized: "That white ball was Daisy. She was covered in beauty mud, and your hoof landed right on her tail feathers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350663
+    m_Localized: "I'm Daisy. Here to check the egg rankings too?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350664
+    m_Localized: "Excuse me, you're blocking my mirror."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350665
+    m_Localized: "Coo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350666
+    m_Localized: "I'll ask Clover if she recognizes this feather."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350667
+    m_Localized: "Crushed an egg? Tell that silly sheep to open her eyes! That white ball she sent tumbling was me! I was having a perfectly lovely mud bath. That powder was dried clay, and what she trod on was my tail!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

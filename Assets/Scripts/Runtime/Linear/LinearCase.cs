@@ -99,7 +99,7 @@ namespace EggRescue
                 case "NPC_010": return Done("catReveal") ? "黑猫　喵。" : null;
                 case "NPC_015": return "鼠哥　今儿这会儿没什么新鲜的。回头路过，来喊一声。";
                 case "cuihua": return "李翠花　这花戴歪了吗？";
-                case "daisy": return "张阿菊　离我的镜子远点。";
+                case "daisy": return (Done("daisyGuess") ? "黛西" : "张阿菊") + "　借过一点，你挡着我的镜子了。";
                 case "mianmian": return "绵棉　一、二、三……别打乱我的拍子。";
                 default: return null;
             }
