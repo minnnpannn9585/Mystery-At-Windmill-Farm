@@ -90,8 +90,8 @@ namespace EggRescue.MiniGame.Boards
                     MiniGameTheme.Alpha(new Color(0.86f, 0.72f, 0.42f), 1f), 36f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, ItemSize);
 
-                // 任务表单第 3 项 / 19 文档 §11.2「被夹起的图形放大，便于辨认轮廓」：
-                // 有目标贴图就铺一张，夹起后放大显示；无贴图仍用色块 + 文字占位。
+                // 19 文档 §11.2「便于辨认轮廓」：有目标贴图就铺一张，
+                // 只有放入观察区并松手后才放大（用户 2026-12-09 反馈）；无贴图用色块 + 文字占位。
                 if (!string.IsNullOrEmpty(spec.SpritePath) && Resources.Load<Sprite>(spec.SpritePath) != null)
                 {
                     var art = MiniGameUIKit.SpriteArt(rect, "Art", spec.SpritePath, Color.white);
@@ -137,7 +137,7 @@ namespace EggRescue.MiniGame.Boards
 
         // ---------------- 手势 ----------------
 
-        /// <summary>夹起 / 放入观察区后的检视放大倍数（19 文档 §11.2：便于辨认轮廓）。</summary>
+        /// <summary>放入观察区松手后的检视放大倍数（19 文档 §11.2：便于辨认轮廓）。</summary>
         const float InspectScale = 1.9f;
 
         protected override void OnCarryBegin(Vector2 local)
@@ -146,10 +146,7 @@ namespace EggRescue.MiniGame.Boards
             _tweezer.anchoredPosition = local;
             _lastPointerX = Input.mousePosition.x;
 
-            // 夹起的图形放大：盖过基类 BeginCarry 的 PickScale(1.04)。
-            if (CarryingPiece != null && CarryingPiece.Rect != null)
-                SpringReturn.ScaleTo(this, CarryingPiece.Rect, 1f, InspectScale,
-                    MiniGameMotion.PickDuration);
+            // 夹着的时候保持原尺寸（只保留基类 1.04 的起手反馈）；放大必须等松手落入观察区。
 
             // Step 模式：夹起就是 1/2
             if (Mode == JudgeMode.Step) Judge.SetDone(1);
@@ -179,8 +176,8 @@ namespace EggRescue.MiniGame.Boards
             // 现在 Count 模式只认基类那唯一一次推进；Step 模式（Q16）走两阶段 SetDone，不受影响。
             if (Mode == JudgeMode.Step) Judge.SetDone(2);
 
-            // 落入观察盘后维持放大检视：基类紧接着会把 scale 补间回 1f，
-            // 这里起一个协程在补间结束后再放大回去，保证「盘里的绒毛是放大的」。
+            // 落入观察盘并松手后才放大检视：基类紧接着会把 scale 补间回 1f，
+            // 这里起一个协程在补间结束后再放大，保证「夹着时不放大、入盘后才放大」。
             StartCoroutine(KeepInspectScale(item.Rect));
 
             PaintRail(item, true);

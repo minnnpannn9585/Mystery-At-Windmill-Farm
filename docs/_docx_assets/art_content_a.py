@@ -43,7 +43,7 @@ def build(doc):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(30)
-    r = p.add_run("资源清单 · 复用筛查 · 逐项规格　v1.4（第二批任务表单 · T7 低多边形化 / Q09 配图纠正 / 41 张素材投入 Unity / 19 局全量接入 / 除交互目标外皆底图）")
+    r = p.add_run("资源清单 · 复用筛查 · 逐项规格　v1.5（T7 证词槽半透明黑底白字 / 进局仅叠 20% 压暗不动后景 / 41 张素材投入 Unity / 19 局全量接入 / 除交互目标外皆底图）")
     set_run_font(r, size=12, color=MID)
 
     figure(doc, img("01-magnifier-flat.png"), 13.6,

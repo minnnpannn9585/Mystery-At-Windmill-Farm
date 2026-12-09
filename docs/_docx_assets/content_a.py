@@ -44,7 +44,7 @@ def build(doc):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(30)
-    r = p.add_run("v2.19　｜　T1–T7 全量定稿 · 19 局全量接入 · 第二批任务表单修复（进局隐藏对白 / 移出可拾回 / 真实游玩底图 / T6 夹取放大 / T1 镜片覆盖 / Q1–Q19 Debug / Q09 配图 / T7 低多边形） · 41 张素材投入 · M4 美术替换中　｜　Unity 2022.3.62t13 · URP 14.2.0-t1")
+    r = p.add_run("v2.21　｜　T1–T7 全量定稿 · 19 局全量接入 · 背景改为对话式纯 UI 遮罩 / T7 半透明黑底白字槽 / T6 放入观察区后放大 · 41 张素材投入 · M4 美术替换中　｜　Unity 2022.3.62t13 · URP 14.2.0-t1")
     set_run_font(r, size=9.5, color=GREY)
 
     # 封面概念图

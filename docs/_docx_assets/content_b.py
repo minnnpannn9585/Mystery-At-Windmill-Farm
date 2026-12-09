@@ -1929,12 +1929,38 @@ def build(doc):
 
     h(doc, "20.7.3　Debug 与自检", 3)
     bullet(doc, "**Q1–Q19 Debug 菜单**：`MiniGameDebugMenu` 重写为常驻左侧可折叠面板，Q01–Q19 跳局按钮网格（`JumpRoutine` 先 Close 等退出再 Open），保留 T7 加减卡；实机截图确认显示正常。")
-    bullet(doc, "**回归测试**：新增 `Assets/Tests/PlayMode/TaskForm2FixTests.cs`（5 例：模糊除数温和 / 对白隐藏 API / T6 目标 sprite / Debug 全 Q 覆盖 / T1 覆盖判定）。全套曾偶发 `CanvasGroup MissingReferenceException`，根因不在测试而在产品代码——`MiniGameBackdrop.BeginRoutine` 快速开局→退出时协程访问已销毁的 `_group`（第 135 行），加 `_group == null` 提前退出后全套 PlayMode 28/28 通过。存档退出 Play 后清理、编辑器保持打开。")
+    bullet(doc, "**回归测试**：`Assets/Tests/PlayMode/TaskForm2FixTests.cs` 覆盖对白隐藏 API / T6 目标 sprite / Debug 全 Q 覆盖 / T1 覆盖判定 / 压暗层形态 / T7 槽位配色 / 镊取放大时机。全套曾偶发 `CanvasGroup MissingReferenceException`，根因不在测试而在产品代码——`MiniGameBackdrop.BeginRoutine` 快速开局→退出时协程访问已销毁的 `_group`，加 `_group == null` 提前退出后全套通过。存档退出 Play 后清理、编辑器保持打开。")
+
+    h(doc, "20.8　交付后复测三项调整（v2.21）", 2)
+    body(doc, "用户复测反馈三点，均按最终口径实现并经 MCP 实机 + 回归测试验证。", size=9)
+
+    h(doc, "20.8.1　进局背景改为对话式纯 UI 遮罩", 3)
+    bullet(doc, "**用户口径**：参考人物对话系统——不要管后景，直接加 UI。交互前是什么样，进局后就是什么样，只叠一层压暗。")
+    bullet(doc, "**实现**：`MiniGameBackdrop` 彻底移除 `ScreenCapture.CaptureScreenshotIntoRenderTexture`、两级 RenderTexture、模糊 RawImage 与 vignette，只剩一张负排序值画布 + 一张 `Dim` Image（alpha 0.20），淡入淡出仍共用同一层。相机、场景、后景一概不碰。")
+    bullet(doc, "**验证**：进局前后 `Camera.main` position/euler 完全一致；实机截图确认纸张外就是交互前的树、草地、鸡舍与石板路，没有任何抓帧错位或翻转。回归测试 `Backdrop_IsPlainDimOverlay` 断言背景层无 RawImage、仅一张 20% Dim、排序值小于 0。")
+
+    h(doc, "20.8.2　T7 待放置框改半透明黑底白字", 3)
+    bullet(doc, "**实现**：`TestimonyBoard` 槽位底色改为 `EmptySlotColor=(0,0,0,0.66)`，填充态 `FilledSlotColor=(0.14,0.11,0.02,0.68)`、完成态 `DoneSlotColor=(0.02,0.16,0.08,0.68)`；槽名一律 `Color.white`，勾号用绿/黄。右栏仍沿用便签色系，只有主区待放置框改黑透明白字。")
+    bullet(doc, "**目的**：不再用奶白底盖住背景图；黑底仍保留约三分之一透明度，玩家能看到底图，白字在黑底上保持可读。Q08 实机截图确认三个待放置框透出背景且文字清晰。")
+
+    h(doc, "20.8.3　T6 镊取物放入后才放大", 3)
+    bullet(doc, "**实现**：`TweezerBoard.OnCarryBegin()` 不再调用 `SpringReturn.ScaleTo(..., InspectScale)`，夹着时只保留基类 1.04 的起手反馈；`OnDrop()` 落入观察盘后由 `KeepInspectScale()` 在基类补间结束前把物体放大到 `InspectScale=1.9`。")
+    bullet(doc, "**验证**：MCP 反射调用模板钩子实测 `OnCarryBegin` 后 scale=1.00、`OnDrop` 后 scale=1.90；Q03/Q16 共用同一模板。")
+
+    h(doc, "20.8.4　Debug 菜单与回归测试", 3)
+    bullet(doc, "**Debug 菜单**：4 列网格首列 x 由 `-1.5f*(cols-1)*step` 改为 `-(cols-1)*0.5f*step + col*step`，实测 Q01 屏幕 x=-64..-38 → 17..42，Q01–Q19 全列可见可点。")
+    bullet(doc, "**回归测试**：`Assets/Tests/PlayMode/TaskForm2FixTests.cs` 当前的断言覆盖压暗层形态、T7 黑底白字槽、镊取放大时机、Debug 首列可见、对白隐藏 API、T6 sprite、Q1–Q19 跳局、T1 覆盖判定。全套 PlayMode 31/31 通过；编辑器保持打开、未被私自关闭。")
 
     h(doc, "附录 C　修订记录", 1, rule=True)
     table(doc,
           ["版本", "日期", "内容"],
           [
+              ["**v2.21**", "2026-12-09", "**交付后复测三项调整**：\n"
+                            "① 进局背景按用户口径改为与人物对话系统同构的纯 UI：删除 `MiniGameBackdrop` 的抓帧 / RenderTexture / 两级模糊 RawImage / vignette，只留一张 alpha 0.20 的 `Dim` 负排序画布；相机与后景一概不碰，交互前画面原样保留，只多一层压暗。MCP 实机截图与相机 transform 前后比对确认\n"
+                            "② T7 待放置框改半透明黑底白字：`TestimonyBoard` 空槽 `(0,0,0,0.66)`、填充 `(0.14,0.11,0.02,0.68)`、完成 `(0.02,0.16,0.08,0.68)`，槽名纯白；右栏仍沿用便签色系。背景图透出来且文字可读，Q08 实机截图确认\n"
+                            "③ T6/Q03/Q16 镊取放大时机：`TweezerBoard.OnCarryBegin()` 不再放大，改为 `OnDrop()` 落入观察盘后 `KeepInspectScale()` 放大到 1.9x。MCP 反射实测夹起 1.00 / 放下 1.90\n"
+                            "④ Debug 菜单首列 x 公式多乘 `(cols-1)`：改为 `-(cols-1)*0.5*step + col*step`，Q01 屏幕 x=-64..-38 → 17..42，Q1–Q19 全列可见可点\n"
+                            "⑤ 回归：`TaskForm2FixTests` 同步改写为压暗层形态 / T7 黑底白字 / 镊取放大时机 / Debug 首列可见等断言，全套 PlayMode 31/31 通过；编辑器保持打开\n"],
               ["**v2.19**", "2026-12-09", "**第二批任务表单.docx 逐项修复**（用户实测反馈 7 项，逐项定位根因 + MCP 自检 + 回归测试）：\n"
                             "① 进局背景三项：(a) 进小游戏时隐藏对白表现层但不改动状态机——`DialogueManager.SetPresentationHidden(bool)` 只 `SetActive(false)` 掉 `dialoguePanel/playerPanel/npcNamePanel`，不调用 `EndDialogue()`（`_gate` 仍保留供小游戏结束接回剧情），`MiniGameHost` 开局隐藏、收尾恢复；(b) 可移动物移出主控件区后无法再次点选——根因起手点用带 `Rect.Contains` 的 `TryGetLocalPoint`，移出后返回 false，`MiniGameBoard.TryPickupPoint` 改用无 Contains 的 `ScreenToLocal`，命中仍由各模板 `HitTest` 逐件负责；(c) 最下层「一团绿」——`MiniGameBackdrop` 两级降采样 6/18→3/6、强层 alpha 0.55、vignette 0.22，底图能辨出真实游玩画面再压暗模糊\n"
                             "② 文档合并清理：技术文档 v2.18 final / 美术文档 v1.3 覆盖原件，旧口径归零，临时文件清理，覆盖前备份 `docs/_backup/`\n"

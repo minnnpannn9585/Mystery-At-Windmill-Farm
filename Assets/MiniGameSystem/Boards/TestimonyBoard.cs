@@ -42,6 +42,12 @@ namespace EggRescue.MiniGame.Boards
         const float StackCenterX = 642f;           // 堆叠中心 x（Body 内容坐标）
         const float StackCenterY = 468f;           // 堆叠中心 y
 
+        // T7 待放置框：半透明黑底 + 白字。填充/完成态只在黑底上轻轻染色，
+        // 不再用奶白/便签色盖住背景图（用户 2026-12-09 反馈）。
+        static readonly Color EmptySlotColor = new Color(0f, 0f, 0f, 0.66f);
+        static readonly Color FilledSlotColor = new Color(0.14f, 0.11f, 0.02f, 0.68f);
+        static readonly Color DoneSlotColor = new Color(0.02f, 0.16f, 0.08f, 0.68f);
+
         readonly List<SlotView> _slots = new List<SlotView>();
         readonly Dictionary<string, RectTransform> _cardRect = new Dictionary<string, RectTransform>();
         readonly Dictionary<string, string> _slotOf = new Dictionary<string, string>();
@@ -95,12 +101,13 @@ namespace EggRescue.MiniGame.Boards
             for (var i = 0; i < Content.Slots.Length; i++)
             {
                 var spec = Content.Slots[i];
+                // 待放置框改半透明黑：框内文字用纯白保证可读，同时尽量把背景图让给玩家看。
                 var rect = MiniGameUIKit.Panel(Body, "Slot_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Cream, 0.94f), 12f, true);
+                    EmptySlotColor, 12f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0f, 1f),
                     BodyPoint(spec.Pos.x, spec.Pos.y), spec.Size);
 
-                var name = MiniGameUIKit.Label(rect, "Name", 22f, MiniGameTheme.Grey);
+                var name = MiniGameUIKit.Label(rect, "Name", 22f, Color.white);
                 MiniGameUIKit.Place(name.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                     new Vector2(0f, -30f), new Vector2(spec.Size.x - 32f, 36f));
                 name.text = spec.Label;
@@ -528,30 +535,31 @@ namespace EggRescue.MiniGame.Boards
             if (slot == null) return;
             var filled = slot.Cards.Count > 0;
             var done = slot.Full;
-            slot.Name.color = done ? MiniGameTheme.Deep : MiniGameTheme.Grey;
+            // 黑底框内文字一律纯白，才不会被背景压掉可读性。
+            slot.Name.color = Color.white;
             slot.Mark.text = done ? "✓" : "";
-            var baseColor = Color.Lerp(
-                MiniGameTheme.NoteColor(Def != null ? Def.Template : MiniGameTemplate.Debug),
-                MiniGameTheme.Cream, 0.42f);
-            var slotColor = done
-                ? Color.Lerp(baseColor, MiniGameTheme.Green, 0.42f)
-                : filled
-                    ? Color.Lerp(baseColor, MiniGameTheme.Yellow, 0.34f)
-                    : baseColor;
+            slot.Mark.color = done ? MiniGameTheme.Green : MiniGameTheme.Yellow;
+            var slotColor = done ? DoneSlotColor : filled ? FilledSlotColor : EmptySlotColor;
             if (slot.Rect != null)
             {
                 // 槽位是梯形 TrapezoidGraphic（非 Image），按 Graphic 基类染色才能生效。
-                // 完成 / 填充态在便签主色上叠绿、黄，保持同色系而不是回到白底。
                 var graphic = slot.Rect.GetComponent<UnityEngine.UI.Graphic>();
                 if (graphic != null) graphic.color = slotColor;
             }
             // 任务表单 3：右栏「已发现」对应槽必须与主区槽同步点亮。
-            // 之前 AddRailSlot 的返回值只被改了名、没存引用，PaintSlot 根本碰不到它，
-            // 所以左侧卡片归位后右侧仍是一片未点亮的灰。这里底 + 字一起上色、加勾。
+            // 右栏在便签上，沿用便签色系；只有主区待放置框改黑透明白字。
             if (slot.Rail != null)
             {
+                var baseColor = Color.Lerp(
+                    MiniGameTheme.NoteColor(Def != null ? Def.Template : MiniGameTemplate.Debug),
+                    MiniGameTheme.Cream, 0.42f);
+                var railColor = done
+                    ? Color.Lerp(baseColor, MiniGameTheme.Green, 0.42f)
+                    : filled
+                        ? Color.Lerp(baseColor, MiniGameTheme.Yellow, 0.34f)
+                        : baseColor;
                 var railGraphic = slot.Rail.GetComponent<UnityEngine.UI.Graphic>();
-                if (railGraphic != null) railGraphic.color = slotColor;
+                if (railGraphic != null) railGraphic.color = railColor;
                 if (slot.RailLabel != null)
                 {
                     slot.RailLabel.text = done ? "✓ " + slot.Spec.Label : slot.Spec.Label;

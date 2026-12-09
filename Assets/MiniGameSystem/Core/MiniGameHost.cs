@@ -183,8 +183,8 @@ namespace EggRescue.MiniGame
 
             _root.gameObject.SetActive(true);
 
-            // 黑底 + 模糊：自己开一张负排序值的画布，压在场景之上、全部 UI 之下。
-            // 拍帧要关掉其它所有画布（HUD / 笔记本也关），时机放在板子 Initialize 之前最省事。
+            // 压暗层：自己开一张负排序值的画布，只在真实场景之上叠一层半透明 UI。
+            // 不抓帧、不改相机——交互前的游玩画面进局后原样保留（与对话系统同口径）。
             _backdrop = MiniGameBackdrop.Create();
             _backdrop.Begin(this);
 

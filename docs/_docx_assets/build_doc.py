@@ -36,7 +36,7 @@ def main():
     hp = sec.header.paragraphs[0]
     hp.text = ""
     hp.alignment = 1
-    r = hp.add_run("《风车农场悬案》　MiniGameSystem 设计案　v2.19（第二批任务表单修复）")
+    r = hp.add_run("《风车农场悬案》　MiniGameSystem 设计案　v2.21（对话式背景 / T7 黑底槽 / 镊取放下放大）")
     set_run_font(r, size=8.5, color=_C(0x9A, 0xA3, 0xAA))
     para_bottom_border(hp, "E3EAEE", 4)
 
