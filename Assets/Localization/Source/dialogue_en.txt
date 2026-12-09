@@ -299,12 +299,12 @@ There's a flock of chicks who've been cheeping away these two days,
 All right, I'll ask the chicks first.
 The one who drew water at the pond last night went back into this house afterward.
 What did the chicks say.
-They confessed — the day before yesterday they shoved their little brother back into the nest in the confusion;
+They confessed. In all the confusion three days ago, they rolled their little brother back into the nest.
 …Go ask that toad. What it saw by the pond last night. Get it clear, then come back.
 He says the egg's scent is still coming out of the red-roof house.
 Go find out what happened.
 Something called the "source of life" was drawn out of the pond.
-The white rock on the roof is one they drew themselves. Trinket took it the day before yesterday. Their little brother only vanished last night — they told me to ask the frog at the pond.
+They drew on the white stone themselves. Trinket carried it up to the roof three days ago. Their little brother only went missing last night. They told me to ask the frog at the pond.
 I will not let you sponge off my doghouse.
 Since the egg is probably still inside, taking a look costs nothing.
 The cat door is this cat's. You may not use it. This cat goes in and pushes it open for you from inside.
@@ -800,7 +800,7 @@ There's a rock on the barn roof with a heart and a ghost face drawn on it — lo
 …This is a rock?
 (She looks down again, then up)
 A rock.
-The afternoon before last I left the nest for a turn and took a dust bath,
+Three days ago, I left the nest for an afternoon stroll and a dust bath.
 I came back and touched it. The egg was ice cold.
 (A pause. Her voice drops)
 My heart went empty at once. I ran all over the yard. Squats until my legs went soft,
@@ -810,12 +810,12 @@ I thought I'd warmed the child myself.
 Those little brats! Monty! What have you been getting them into!?
 If I catch you, every one of you gets a beating!
 (A pause. Her wings loosen)
-…The afternoon before last was a false alarm.
+…That scare three afternoons ago was a false alarm.
 The child only went missing this morning. Thank you for finding this.
 (She frowns, thinking)
 …The owner?
 The owner is absolutely not a bad person.
-The afternoon before last, when I was running the yard in a panic — he stood there watching, worried too.
+Three days ago, when I was running around the yard in a panic, he stood watching. He looked worried too.
 (Her feathers tense a little)
 It'll be all right.
 (Her voice pressed very low)
@@ -1029,7 +1029,7 @@ That isn't Mom's egg… what Trinket took was a fake…
 (Monty covers his face with a wing)
 Waaah — I confess!!
 From the start.
-The afternoon before last we found a white rock, drew it to look like an egg, put it in the nest pretending it was the egg,
+Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy.
 Then we stole the real little brother out—
 (Quiet) To play ball.
 Play… ball? You used your little brother as a ball?
@@ -1039,12 +1039,12 @@ There's a swamp monster. It comes out at night and specially eats eggs that got 
 (Puffed up) Now I remember they were holding in laughter the whole time!!
 Hurry and push the real egg back into the nest!
 And the fake rock?
-The fake rock… we tossed it in the grass the day before yesterday…
+That fake egg… we tossed the stone into the grass three days ago…
 (Quiet) Later… Trinket carried it off.
 Then when Buster said Trinket carried an egg to the roof—?
 (The four chicks look at each other)
 Uncle Buster drank for two days. He mixed the days up…
-(Crying) What Trinket carried off was the fake rock we drew — that was the day before yesterday!
+(Sobbing) Trinket took the stone we drew on. That was three days ago!
 Was there a noise last night?
 Little brother was still there at bedtime… in the middle of the night the nest was empty…
 There was a really loud sound outside… we thought it was the swamp monster…
@@ -1119,7 +1119,7 @@ We got scared and ran to the pond to wash the egg, and then the frog's words sca
 Little brother only vanished last night! It's not the same thing as that trip!
 (Low) That sound outside last night… it had to be the swamp monster…
 (Low) The frog over at the pond also said the jewel sank…
-(Very quiet) …But the day before yesterday… it was clearly us…
+(Barely audible) …But three days ago… it was us who…
 (Low) Pip! Stop talking!
 (Low) Then if someone comes asking, what do we say?
 (Low) We say… the swamp monster. It came from the pond. It carried the egg off…
@@ -1139,3 +1139,248 @@ Excuse me, you're blocking my mirror.
 Coo?
 I'll ask Clover if she recognizes this feather.
 Crushed an egg? Tell that silly sheep to open her eyes! That white ball she sent tumbling was me! I was having a perfectly lovely mud bath. That powder was dried clay, and what she trod on was my tail!
+Hear Mabel out
+Those four little ones by the nest were up early. Try asking them.
+Ask the four chicks
+No drag marks by the nest either.
+What were they all doing around this patch of grass?
+It crawled right out of the pond!
+Examine the stub of charcoal
+This end's worn flat.
+Even the grass is smudged black. Who was lying here drawing with charcoal?
+Look at the yellow down in the grass
+I thought it was all just dry grass.
+Three downy feathers, all in this one little patch by the nest.
+Listen in on the chicks
+What do we tell them if anyone asks?
+We say… it was the swamp monster. It came out of the pond. Carried the egg off…
+Ask the frog by the pond
+I just came from the coop. The chicks said you were here last night.
+Wait. I've heard that little twist in the sound before.
+Call out to Buster
+Buster? Your kennel's over there.
+What did you see last night?
+Buster lifts a paw and points to the ridge of the roof.
+Look where Buster is pointing
+Wings beat on the roof. Something white flashes at the eaves.
+I can see the roof. How do I get up there?
+Inspect the low wall
+This wall's in the way. I can just see the feet of that ladder poking out from under Buster's belly.
+Who saw him the last time he got drunk? I'll ask around at the coop.
+How can I wake Buster up?
+Do you know how to wake Buster up?
+There's a bucket by the coop trough with old grain soaking in it.
+He loves that stuff. Get him to drink it and he'll wake right up.
+Look inside the bucket
+Buster drains the bucket, shakes off a wet leaf and slowly gets to his feet. At last, the short ladder is in plain sight.
+Buster reaches out a paw and nudges the short ladder toward you.
+Set the short ladder against the low wall
+The ladder rests firmly against the top of the wall. A winged shadow sweeps across the ground.
+Question the crow on the roof
+Trinket spreads his wings to hide something white in the nest.
+Trinket draws back a wing. A bit of white peeks out of the grass.
+Examine the white object in the nest
+Someone drew a face on it. You little ones back at the coop ought to see this.
+Monty, did you draw the one on the back of the ledger sheet too?
+Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy.
+And we rolled our real little brother out to… play ball.
+The mice said the swamp monster eats muddy eggs. We got scared and ran to the pond to wash him off. Then we heard what the frog said and thought—
+Then… Trinket carried it off.
+A bit of gray feather pokes out of the grass on the windowsill.
+Do any of you have feathers that color?
+Examine the little tracks under the window
+The tracks stop under the window. There's a gray feather caught in the grass on the sill, too.
+Read the egg rankings by the window
+Ask the hen with the mirror by the rankings
+Part the hay on the windowsill
+A gray feather. Someone tucked it under the hay.
+Show Clover the gray feather
+Is that what he'd say too?
+Stay right here and listen. He'll answer as soon as he hears me coo.
+Listen in by the eaves
+I stood under this window so long last night my legs went numb. Did you put that gray feather I gave you somewhere safe?
+It's well hidden. You got to fly back to town and sleep. I had to get up and lay an egg! These past two days I could've fallen asleep standing in front of the rankings.
+Oh, there was a yellow light across the bridge last night. Any idea what it's for?
+In town we call that tanning. A yellower light gives you a more even tan.
+Go around the outside. One more step on that white stuff by the tractor and I'll have powder all over my face.
+What made that big dent in the middle? I'll take a look.
+Inspect the middle of the white powder
+Looks like something rolled away along here. The deepest mark is in the middle. Two halves… a sheep's hoof.
+Were you dancing by the tractor last night?
+I spun all the way around with my eyes shut. When I landed on the last beat, I felt something soft under my hoof. Then it shrieked and rolled away.
+When I opened my eyes, there was white powder everywhere. Did I… did I crush Mabel's egg?
+Whatever it was rolled away before you opened your eyes. Remember which way it went?
+Over there, by the wheel. Would you look for me?
+Brush the dry powder away along the scrape
+There's a shaft in this tuft. It's a white tail feather, and that whole layer of powder stuck to it is bone dry.
+Ask Daisy about the tail feather
+Tell Tilly what the white ball was
+Oh, it was her! I owe her an apology. Thank you for coming back to tell me.
+There was something else. Late last night I heard a human in rubber boots, slap, slap, heading toward the bridge. Then the footsteps got fainter until I couldn't hear them anymore.
+So all you could tell was that the boots went toward the bridge. I'll need Buster's nose to see if the real egg went that way too.
+That's exactly what it looked like! But it's not an egg…
+Buster lifts his nose and sniffs the breeze.
+Step onto the bridge
+So the chicks drew the face. But who came to the nest last night?
+Buster, wait for me on the far side.
+Meet up with Buster
+The egg's scent leads right up to this door.
+Try the front door
+I can't even reach the handle. How do you suppose the little ones who live here get in?
+Looks like someone else lives here too. Do you know them?
+Come over here by the oak.
+Buster braces himself against the trunk and gives it two shakes. A black cat tumbles out of the tree.
+Inspect the little flap at the bottom of the door
+That latch is tiny. I'd have to use the very tip of my bill to flip it.
+Examine the bowl on the porch
+There are paw prints painted around the rim and a few crumbs in the bottom.
+Pick up the fine hairs in the grass
+This fur is so soft. I can tell it from the stiff blade of grass beside it just by touch.
+Same color as that tuft by the nest. Since when do crows grow fur?
+Take a rubbing of the marks on the tree root
+Three claw marks leading straight up. Someone climbs this way a lot.
+See if Velvet will help
+Do you know a way into the house?
+Last night I was lounging in perfect comfort when that scoundrel—
+You say the egg's scent leads to the door. Who came by last night, then? Go have a look by the door and report back to this cat.
+And those two mice made off with something of mine. It smells sweet, like crushed grass. Fetch it for me.
+Come to think of it, that frog by the pond hasn't budged. I thought I saw something green underneath him… I should take a look.
+Looks like someone drew water with this bucket. And someone walked to the coop in the night. But Buster lost the egg's scent right here. What happened inside that house?
+That's worth a look inside. But where's the little something you promised this cat?
+Velvet slips through the cat flap with the fish in his mouth. There's a faint click upstairs, and the attic window swings open.
+Show Velvet your notes on the empty bucket
+The nest was already empty when I got to the coop this morning. The straw around it lay flat. Nothing had been dragged away.
+Buster followed the egg's scent right to your door. And Gloom said a “cold vessel” came to the pond last night.
+I turned over the empty bucket by the door. There was wet mud and fine sand stuck to the bottom.
+A bucket this size, empty and muddy underneath. Could this be the vessel Gloom was talking about?
+Look by the door again. Any other tracks?
+Show Velvet your sketch of the boot prints
+There are rain-boot prints by the door. Look at the toes. They point from here toward the coop.
+Someone walked from here to the coop last night in rain boots.
+Turn over the upturned bucket
+The bucket's empty. There's still wet mud and fine sand stuck to the bottom.
+That pondweed smell again. I caught it in the mud by the pond.
+Piece together the tracks on the ground
+The toes point that way. Whoever wore these walked from the red-roof house to the coop last night.
+So you've brought it back. What have you found out about those tracks by the door?
+Pick it up
+Reed turns the soggy thing over. It's a little cloth fish. Under the sweet scent of catnip, there's a distinct whiff of frog.
+Hear Gloom out
+…Then stay a little longer.
+At last, Gloom looks away from the water and down at the green cushion.
+Try Buck's line on Gloom
+There are plenty of frogs around here just as sad as you.
+Startled, Gloom scoots aside.
+Take a closer look at the green edge on the lily pad
+That's the smell! Could Gloom be sitting on the very thing Velvet lost?
+Jump through the open window
+Mabel's still waiting for me.
+Go over to Mabel
+A tiny cheep. Mabel lifts a wing, and the newly hatched chick burrows in from the edge of the nest.
+Listen to the sales pitch from the crack in the wall
+Examine the round impression on the bank
+Someone set something down here. The mud still smells of pondweed.
+Look inside the empty kennel
+The kennel's empty. But I can hear someone snoring over there…
+Examine the fruit mash by the wall
+Fermented apples. No wonder Buster had the hiccups.
+Listen to the call from the roof ridge
+Listen to the call from up high
+Look at the flash of color
+Something's glinting up there. The beam's in the way.
+Brush aside the straw by the beam
+Someone's been curled up here. There's even a hair that's been slept on flat.
+Look closely at the curled tips of the straw
+Only the tip of this hair is singed and curled.
+Examine the faint tracks in front of the nest
+Faint claw marks here. The claws sank right into the straw of the nest.
+Examine the shiny objects beside the nest
+Glass marbles. The sun's shining straight onto this row.
+So this is where that flash of color I saw from under the beam came from.
+Examine the hairs caught in the straw
+Short chicken feathers, and a few hairs of different lengths.
+Inspect the tuft of fine, dark fur beside the nest
+Very fine, and soft to the touch. This tuft is black.
+Ask about the scorch marks
+Show Mabel the sketch of the white stone
+A few days ago I went out for a dust bath.
+Ask about the bed of straw in the corner of the barn
+That crow singed this cat's fur! Of course I went up on the roof to settle the score!
+You knew the egg was a fake?
+With that silly face on it? Only that crow would put it on a pedestal.
+Show Buck what you found in the pond
+Eight cheese crumbs for safekeeping!
+All right, all right. I'll take down the storage fee sign for today.
+Hear Buster out
+Listen behind the eaves
+Listen by the windowsill
+Say hello to the snail on the broad leaf
+Take… your… time…
+Give the chicks the good news
+Oh! I've still got a bone to pick with those two mice. They made up that whole monster story!
+Ask Buster what he's planning
+Ask about the barn and the cushion
+Ask about the cushion you found
+Sit a little longer
+Hear Trinket out
+Sit down and let Flash finish
+You were here the whole time? You saw it all?
+Where were the chicks last night?
+What are the chicks saying behind my back?
+Soon as you turn your back, their heads go together. Circle around behind them and wait a bit.
+What exactly did that noise sound like?
+Snrrrr — gwah — hic! I had my ear to the wall. Heard it twice. That last bit goes up funny both times.
+What'll wake Buster up?
+Where did Trinket take off from?
+Ever seen a funny face like this?
+Hang on. See how the mouth's shorter on this side? Monty drew a face on the back of our ledger once. Same crooked mouth.
+Where can I hear what they're saying under the eaves?
+Out in the yard, all you hear is cooing when the wind picks up. Follow the coop wall to the corner of the eaves. Stop when you can make out the words.
+I've checked the powder pit. Where else should I look?
+Seen the hoofprints? Follow that scrape away from the pit. Where the trail breaks off, brush aside the dust along the edge.
+The door won't budge. Where else can I look?
+Get down to my height and look along the bottom of the door. There's a little door there for folks our size.
+Then have a look at the roots. What keeps scampering up that tree?
+What did you hear from inside the wall last night?
+The thing Velvet asked me to find
+Who else can I visit outside the coop?
+There's a fellow on that broad leaf outside the coop. He started talking, I came back and balanced the books, and he was still on his first sentence.
+What's the word from the rooftop now?
+New tune from the barn roof today. Now it's all about some royal test. Go ask him yourself. Let's see what he makes up this time.
+There you are.
+Let me try on those shades.
+Zzz…
+Have you asked the little ones by the coop?
+Give me a second. I've still got that apple mash smell up my nose.
+I'm right here.
+…The water has only just gone still.
+Caw.
+Meow.
+No fresh news just now. Give us a shout next time you're passing.
+Is my flower on crooked?
+One, two, three… Don't throw me off my rhythm.
+…Think on it a little longer.
+Chat
+Ask the Mouse Brothers
+Close
+News from the Wall
+What would you like to ask?
+Cheese crumbs on hand: {0}
+Choose a topic.
+News about the chicks last night? One crumb.
+Want to hear that strange noise? Five crumbs.
+{0} · Cheese × {1}
+Buy a tip from the Mouse Brothers
+Cheese × {0}. You can read the tip again in your notebook.
+Buy tip
+Maybe later
+By the Pond
+Listen to Gloom again
+Try a different approach
+Let me hear the rest first.
+Conversation by the Pond
+Replay
+Replay testimony
+(No testimony to replay.)
+(Could not find the dialogue for {0}.)
+(Could not find the passage for {0}.)

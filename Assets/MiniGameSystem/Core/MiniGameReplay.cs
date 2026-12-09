@@ -36,9 +36,9 @@ namespace EggRescue.MiniGame
                 TextAlignmentOptions.Left);
             MiniGameUIKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(30f, -30f), new Vector2(700f, 44f));
-            title.text = "重听这一段";
+            title.text = GameLocale.Line("重听这一段");
 
-            var close = MiniGameUIKit.Btn(panel, "Close", "返回", MiniGameTheme.Yellow,
+            var close = MiniGameUIKit.Btn(panel, "Close", GameLocale.T("menu.back"), MiniGameTheme.Yellow,
                 MiniGameTheme.Deep, 20f);
             MiniGameUIKit.Place((RectTransform)close.transform, new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(-30f, -30f), new Vector2(150f, 56f));
@@ -96,7 +96,7 @@ namespace EggRescue.MiniGame
             }
             if (string.IsNullOrEmpty(module) || string.IsNullOrEmpty(tag))
             {
-                _log.text = "（本局无重听记录）";
+                _log.text = GameLocale.Line("（本局无重听记录）");
                 _overlay.gameObject.SetActive(true);
                 return;
             }
@@ -104,7 +104,7 @@ namespace EggRescue.MiniGame
             var graph = DialogueDatabase.Get(module);
             if (graph == null)
             {
-                _log.text = "（未找到对话记录：" + module + "）";
+                _log.text = string.Format(GameLocale.Line("（未找到对话记录：{0}）"),module);
                 _overlay.gameObject.SetActive(true);
                 return;
             }
@@ -122,7 +122,7 @@ namespace EggRescue.MiniGame
 
             if (lines.Count == 0)
             {
-                _log.text = "（未找到该段对话：" + tag + "）";
+                _log.text = string.Format(GameLocale.Line("（未找到该段对话：{0}）"),tag);
             }
             else
             {
@@ -130,8 +130,7 @@ namespace EggRescue.MiniGame
                 for (var i = 0; i < lines.Count; i++)
                 {
                     var node = lines[i].Value;
-                    var speaker = string.IsNullOrEmpty(node.NpcName) ? "" : node.NpcName + "：";
-                    sb.Append(speaker).Append(node.Dialogue);
+                    sb.Append(GameLocale.Speech(node.NpcName,node.Dialogue,"："));
                     if (i < lines.Count - 1) sb.Append('\n').Append('\n');
                 }
                 _log.text = sb.ToString();

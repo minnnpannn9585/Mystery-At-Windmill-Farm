@@ -1255,8 +1255,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 284156097
-    m_Localized: "They confessed \u2014 the day before yesterday they shoved their
-      little brother back into the nest in the confusion;"
+    m_Localized: "They confessed. In all the confusion three days ago, they rolled their little brother back into the nest."
     m_Metadata:
       m_Items: []
   - m_Id: 284156098
@@ -1277,7 +1276,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 284156102
-    m_Localized: "The white rock on the roof is one they drew themselves. Trinket took it the day before yesterday. Their little brother only vanished last night — they told me to ask the frog at the pond."
+    m_Localized: "They drew on the white stone themselves. Trinket carried it up to the roof three days ago. Their little brother only went missing last night. They told me to ask the frog at the pond."
     m_Metadata:
       m_Items: []
   - m_Id: 284156103
@@ -3339,8 +3338,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350308
-    m_Localized: The afternoon before last I left the nest for a turn and took a
-      dust bath,
+    m_Localized: "Three days ago, I left the nest for an afternoon stroll and a dust bath."
     m_Metadata:
       m_Items: []
   - m_Id: 288350309
@@ -3382,7 +3380,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350318
-    m_Localized: "\u2026The afternoon before last was a false alarm."
+    m_Localized: "…That scare three afternoons ago was a false alarm."
     m_Metadata:
       m_Items: []
   - m_Id: 288350319
@@ -3403,8 +3401,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350323
-    m_Localized: "The afternoon before last, when I was running the yard in a panic
-      \u2014 he stood there watching, worried too."
+    m_Localized: "Three days ago, when I was running around the yard in a panic, he stood watching. He looked worried too."
     m_Metadata:
       m_Items: []
   - m_Id: 288350324
@@ -4272,8 +4269,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350537
-    m_Localized: The afternoon before last we found a white rock, drew it to look
-      like an egg, put it in the nest pretending it was the egg,
+    m_Localized: "Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy."
     m_Metadata:
       m_Items: []
   - m_Id: 288350538
@@ -4315,7 +4311,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350547
-    m_Localized: "The fake rock\u2026 we tossed it in the grass the day before yesterday\u2026"
+    m_Localized: "That fake egg… we tossed the stone into the grass three days ago…"
     m_Metadata:
       m_Items: []
   - m_Id: 288350548
@@ -4335,7 +4331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350552
-    m_Localized: "(Crying) What Trinket carried off was the fake rock we drew — that was the day before yesterday!"
+    m_Localized: "(Sobbing) Trinket took the stone we drew on. That was three days ago!"
     m_Metadata:
       m_Items: []
   - m_Id: 288350553
@@ -4644,8 +4640,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350627
-    m_Localized: "(Very quiet) \u2026But the day before yesterday\u2026 it was clearly
-      us\u2026"
+    m_Localized: "(Barely audible) …But three days ago… it was us who…"
     m_Metadata:
       m_Items: []
   - m_Id: 288350628
@@ -4815,6 +4810,986 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 288350667
     m_Localized: "Crushed an egg? Tell that silly sheep to open her eyes! That white ball she sent tumbling was me! I was having a perfectly lovely mud bath. That powder was dried clay, and what she trod on was my tail!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350668
+    m_Localized: "Hear Mabel out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350669
+    m_Localized: "Those four little ones by the nest were up early. Try asking them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350670
+    m_Localized: "Ask the four chicks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350671
+    m_Localized: "No drag marks by the nest either."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350672
+    m_Localized: "What were they all doing around this patch of grass?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350673
+    m_Localized: "It crawled right out of the pond!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350674
+    m_Localized: "Examine the stub of charcoal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350675
+    m_Localized: "This end's worn flat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350676
+    m_Localized: "Even the grass is smudged black. Who was lying here drawing with charcoal?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350677
+    m_Localized: "Look at the yellow down in the grass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350678
+    m_Localized: "I thought it was all just dry grass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350679
+    m_Localized: "Three downy feathers, all in this one little patch by the nest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350680
+    m_Localized: "Listen in on the chicks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350681
+    m_Localized: "What do we tell them if anyone asks?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350682
+    m_Localized: "We say… it was the swamp monster. It came out of the pond. Carried the egg off…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350683
+    m_Localized: "Ask the frog by the pond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350684
+    m_Localized: "I just came from the coop. The chicks said you were here last night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350685
+    m_Localized: "Wait. I've heard that little twist in the sound before."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350686
+    m_Localized: "Call out to Buster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350687
+    m_Localized: "Buster? Your kennel's over there."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350688
+    m_Localized: "What did you see last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350689
+    m_Localized: "Buster lifts a paw and points to the ridge of the roof."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350690
+    m_Localized: "Look where Buster is pointing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350691
+    m_Localized: "Wings beat on the roof. Something white flashes at the eaves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350692
+    m_Localized: "I can see the roof. How do I get up there?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350693
+    m_Localized: "Inspect the low wall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350694
+    m_Localized: "This wall's in the way. I can just see the feet of that ladder poking out from under Buster's belly."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350695
+    m_Localized: "Who saw him the last time he got drunk? I'll ask around at the coop."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350696
+    m_Localized: "How can I wake Buster up?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350697
+    m_Localized: "Do you know how to wake Buster up?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350698
+    m_Localized: "There's a bucket by the coop trough with old grain soaking in it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350699
+    m_Localized: "He loves that stuff. Get him to drink it and he'll wake right up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350700
+    m_Localized: "Look inside the bucket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350701
+    m_Localized: "Buster drains the bucket, shakes off a wet leaf and slowly gets to his feet. At last, the short ladder is in plain sight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350702
+    m_Localized: "Buster reaches out a paw and nudges the short ladder toward you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350703
+    m_Localized: "Set the short ladder against the low wall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350704
+    m_Localized: "The ladder rests firmly against the top of the wall. A winged shadow sweeps across the ground."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350705
+    m_Localized: "Question the crow on the roof"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350706
+    m_Localized: "Trinket spreads his wings to hide something white in the nest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350707
+    m_Localized: "Trinket draws back a wing. A bit of white peeks out of the grass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350708
+    m_Localized: "Examine the white object in the nest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350709
+    m_Localized: "Someone drew a face on it. You little ones back at the coop ought to see this."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350710
+    m_Localized: "Monty, did you draw the one on the back of the ledger sheet too?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350711
+    m_Localized: "Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350712
+    m_Localized: "And we rolled our real little brother out to… play ball."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350713
+    m_Localized: "The mice said the swamp monster eats muddy eggs. We got scared and ran to the pond to wash him off. Then we heard what the frog said and thought—"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350714
+    m_Localized: "Then… Trinket carried it off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350715
+    m_Localized: "A bit of gray feather pokes out of the grass on the windowsill."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350716
+    m_Localized: "Do any of you have feathers that color?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350717
+    m_Localized: "Examine the little tracks under the window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350718
+    m_Localized: "The tracks stop under the window. There's a gray feather caught in the grass on the sill, too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350719
+    m_Localized: "Read the egg rankings by the window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350720
+    m_Localized: "Ask the hen with the mirror by the rankings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350721
+    m_Localized: "Part the hay on the windowsill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350722
+    m_Localized: "A gray feather. Someone tucked it under the hay."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350723
+    m_Localized: "Show Clover the gray feather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350724
+    m_Localized: "Is that what he'd say too?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350725
+    m_Localized: "Stay right here and listen. He'll answer as soon as he hears me coo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350726
+    m_Localized: "Listen in by the eaves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350727
+    m_Localized: "I stood under this window so long last night my legs went numb. Did you put that gray feather I gave you somewhere safe?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350728
+    m_Localized: "It's well hidden. You got to fly back to town and sleep. I had to get up and lay an egg! These past two days I could've fallen asleep standing in front of the rankings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350729
+    m_Localized: "Oh, there was a yellow light across the bridge last night. Any idea what it's for?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350730
+    m_Localized: "In town we call that tanning. A yellower light gives you a more even tan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350731
+    m_Localized: "Go around the outside. One more step on that white stuff by the tractor and I'll have powder all over my face."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350732
+    m_Localized: "What made that big dent in the middle? I'll take a look."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350733
+    m_Localized: "Inspect the middle of the white powder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350734
+    m_Localized: "Looks like something rolled away along here. The deepest mark is in the middle. Two halves… a sheep's hoof."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350735
+    m_Localized: "Were you dancing by the tractor last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350736
+    m_Localized: "I spun all the way around with my eyes shut. When I landed on the last beat, I felt something soft under my hoof. Then it shrieked and rolled away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350737
+    m_Localized: "When I opened my eyes, there was white powder everywhere. Did I… did I crush Mabel's egg?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350738
+    m_Localized: "Whatever it was rolled away before you opened your eyes. Remember which way it went?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350739
+    m_Localized: "Over there, by the wheel. Would you look for me?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350740
+    m_Localized: "Brush the dry powder away along the scrape"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350741
+    m_Localized: "There's a shaft in this tuft. It's a white tail feather, and that whole layer of powder stuck to it is bone dry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350742
+    m_Localized: "Ask Daisy about the tail feather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350743
+    m_Localized: "Tell Tilly what the white ball was"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350744
+    m_Localized: "Oh, it was her! I owe her an apology. Thank you for coming back to tell me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350745
+    m_Localized: "There was something else. Late last night I heard a human in rubber boots, slap, slap, heading toward the bridge. Then the footsteps got fainter until I couldn't hear them anymore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350746
+    m_Localized: "So all you could tell was that the boots went toward the bridge. I'll need Buster's nose to see if the real egg went that way too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350747
+    m_Localized: "That's exactly what it looked like! But it's not an egg…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350748
+    m_Localized: "Buster lifts his nose and sniffs the breeze."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350749
+    m_Localized: "Step onto the bridge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350750
+    m_Localized: "So the chicks drew the face. But who came to the nest last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350751
+    m_Localized: "Buster, wait for me on the far side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350752
+    m_Localized: "Meet up with Buster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350753
+    m_Localized: "The egg's scent leads right up to this door."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350754
+    m_Localized: "Try the front door"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350755
+    m_Localized: "I can't even reach the handle. How do you suppose the little ones who live here get in?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350756
+    m_Localized: "Looks like someone else lives here too. Do you know them?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350757
+    m_Localized: "Come over here by the oak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350758
+    m_Localized: "Buster braces himself against the trunk and gives it two shakes. A black cat tumbles out of the tree."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350759
+    m_Localized: "Inspect the little flap at the bottom of the door"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350760
+    m_Localized: "That latch is tiny. I'd have to use the very tip of my bill to flip it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350761
+    m_Localized: "Examine the bowl on the porch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350762
+    m_Localized: "There are paw prints painted around the rim and a few crumbs in the bottom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350763
+    m_Localized: "Pick up the fine hairs in the grass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350764
+    m_Localized: "This fur is so soft. I can tell it from the stiff blade of grass beside it just by touch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350765
+    m_Localized: "Same color as that tuft by the nest. Since when do crows grow fur?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350766
+    m_Localized: "Take a rubbing of the marks on the tree root"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350767
+    m_Localized: "Three claw marks leading straight up. Someone climbs this way a lot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350768
+    m_Localized: "See if Velvet will help"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350769
+    m_Localized: "Do you know a way into the house?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350770
+    m_Localized: "Last night I was lounging in perfect comfort when that scoundrel—"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350771
+    m_Localized: "You say the egg's scent leads to the door. Who came by last night, then? Go have a look by the door and report back to this cat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350772
+    m_Localized: "And those two mice made off with something of mine. It smells sweet, like crushed grass. Fetch it for me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350773
+    m_Localized: "Come to think of it, that frog by the pond hasn't budged. I thought I saw something green underneath him… I should take a look."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350774
+    m_Localized: "Looks like someone drew water with this bucket. And someone walked to the coop in the night. But Buster lost the egg's scent right here. What happened inside that house?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350775
+    m_Localized: "That's worth a look inside. But where's the little something you promised this cat?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350776
+    m_Localized: "Velvet slips through the cat flap with the fish in his mouth. There's a faint click upstairs, and the attic window swings open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350777
+    m_Localized: "Show Velvet your notes on the empty bucket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350778
+    m_Localized: "The nest was already empty when I got to the coop this morning. The straw around it lay flat. Nothing had been dragged away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350779
+    m_Localized: "Buster followed the egg's scent right to your door. And Gloom said a “cold vessel” came to the pond last night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350780
+    m_Localized: "I turned over the empty bucket by the door. There was wet mud and fine sand stuck to the bottom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350781
+    m_Localized: "A bucket this size, empty and muddy underneath. Could this be the vessel Gloom was talking about?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350782
+    m_Localized: "Look by the door again. Any other tracks?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350783
+    m_Localized: "Show Velvet your sketch of the boot prints"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350784
+    m_Localized: "There are rain-boot prints by the door. Look at the toes. They point from here toward the coop."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350785
+    m_Localized: "Someone walked from here to the coop last night in rain boots."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350786
+    m_Localized: "Turn over the upturned bucket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350787
+    m_Localized: "The bucket's empty. There's still wet mud and fine sand stuck to the bottom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350788
+    m_Localized: "That pondweed smell again. I caught it in the mud by the pond."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350789
+    m_Localized: "Piece together the tracks on the ground"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350790
+    m_Localized: "The toes point that way. Whoever wore these walked from the red-roof house to the coop last night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350791
+    m_Localized: "So you've brought it back. What have you found out about those tracks by the door?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350792
+    m_Localized: "Pick it up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350793
+    m_Localized: "Reed turns the soggy thing over. It's a little cloth fish. Under the sweet scent of catnip, there's a distinct whiff of frog."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350794
+    m_Localized: "Hear Gloom out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350795
+    m_Localized: "…Then stay a little longer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350796
+    m_Localized: "At last, Gloom looks away from the water and down at the green cushion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350797
+    m_Localized: "Try Buck's line on Gloom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350798
+    m_Localized: "There are plenty of frogs around here just as sad as you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350799
+    m_Localized: "Startled, Gloom scoots aside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350800
+    m_Localized: "Take a closer look at the green edge on the lily pad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350801
+    m_Localized: "That's the smell! Could Gloom be sitting on the very thing Velvet lost?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350802
+    m_Localized: "Jump through the open window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350803
+    m_Localized: "Mabel's still waiting for me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350804
+    m_Localized: "Go over to Mabel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350805
+    m_Localized: "A tiny cheep. Mabel lifts a wing, and the newly hatched chick burrows in from the edge of the nest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350806
+    m_Localized: "Listen to the sales pitch from the crack in the wall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350807
+    m_Localized: "Examine the round impression on the bank"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350808
+    m_Localized: "Someone set something down here. The mud still smells of pondweed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350809
+    m_Localized: "Look inside the empty kennel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350810
+    m_Localized: "The kennel's empty. But I can hear someone snoring over there…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350811
+    m_Localized: "Examine the fruit mash by the wall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350812
+    m_Localized: "Fermented apples. No wonder Buster had the hiccups."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350813
+    m_Localized: "Listen to the call from the roof ridge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350814
+    m_Localized: "Listen to the call from up high"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350815
+    m_Localized: "Look at the flash of color"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350816
+    m_Localized: "Something's glinting up there. The beam's in the way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350817
+    m_Localized: "Brush aside the straw by the beam"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350818
+    m_Localized: "Someone's been curled up here. There's even a hair that's been slept on flat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350819
+    m_Localized: "Look closely at the curled tips of the straw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350820
+    m_Localized: "Only the tip of this hair is singed and curled."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350821
+    m_Localized: "Examine the faint tracks in front of the nest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350822
+    m_Localized: "Faint claw marks here. The claws sank right into the straw of the nest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350823
+    m_Localized: "Examine the shiny objects beside the nest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350824
+    m_Localized: "Glass marbles. The sun's shining straight onto this row."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350825
+    m_Localized: "So this is where that flash of color I saw from under the beam came from."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350826
+    m_Localized: "Examine the hairs caught in the straw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350827
+    m_Localized: "Short chicken feathers, and a few hairs of different lengths."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350828
+    m_Localized: "Inspect the tuft of fine, dark fur beside the nest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350829
+    m_Localized: "Very fine, and soft to the touch. This tuft is black."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350830
+    m_Localized: "Ask about the scorch marks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350831
+    m_Localized: "Show Mabel the sketch of the white stone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350832
+    m_Localized: "A few days ago I went out for a dust bath."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350833
+    m_Localized: "Ask about the bed of straw in the corner of the barn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350834
+    m_Localized: "That crow singed this cat's fur! Of course I went up on the roof to settle the score!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350835
+    m_Localized: "You knew the egg was a fake?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350836
+    m_Localized: "With that silly face on it? Only that crow would put it on a pedestal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350837
+    m_Localized: "Show Buck what you found in the pond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350838
+    m_Localized: "Eight cheese crumbs for safekeeping!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350839
+    m_Localized: "All right, all right. I'll take down the storage fee sign for today."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350840
+    m_Localized: "Hear Buster out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350841
+    m_Localized: "Listen behind the eaves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350842
+    m_Localized: "Listen by the windowsill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350843
+    m_Localized: "Say hello to the snail on the broad leaf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350844
+    m_Localized: "Take… your… time…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350845
+    m_Localized: "Give the chicks the good news"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350846
+    m_Localized: "Oh! I've still got a bone to pick with those two mice. They made up that whole monster story!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350847
+    m_Localized: "Ask Buster what he's planning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350848
+    m_Localized: "Ask about the barn and the cushion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350849
+    m_Localized: "Ask about the cushion you found"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350850
+    m_Localized: "Sit a little longer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350851
+    m_Localized: "Hear Trinket out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350852
+    m_Localized: "Sit down and let Flash finish"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350853
+    m_Localized: "You were here the whole time? You saw it all?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350854
+    m_Localized: "Where were the chicks last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350855
+    m_Localized: "What are the chicks saying behind my back?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350856
+    m_Localized: "Soon as you turn your back, their heads go together. Circle around behind them and wait a bit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350857
+    m_Localized: "What exactly did that noise sound like?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350858
+    m_Localized: "Snrrrr — gwah — hic! I had my ear to the wall. Heard it twice. That last bit goes up funny both times."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350859
+    m_Localized: "What'll wake Buster up?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350860
+    m_Localized: "Where did Trinket take off from?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350861
+    m_Localized: "Ever seen a funny face like this?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350862
+    m_Localized: "Hang on. See how the mouth's shorter on this side? Monty drew a face on the back of our ledger once. Same crooked mouth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350863
+    m_Localized: "Where can I hear what they're saying under the eaves?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350864
+    m_Localized: "Out in the yard, all you hear is cooing when the wind picks up. Follow the coop wall to the corner of the eaves. Stop when you can make out the words."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350865
+    m_Localized: "I've checked the powder pit. Where else should I look?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350866
+    m_Localized: "Seen the hoofprints? Follow that scrape away from the pit. Where the trail breaks off, brush aside the dust along the edge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350867
+    m_Localized: "The door won't budge. Where else can I look?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350868
+    m_Localized: "Get down to my height and look along the bottom of the door. There's a little door there for folks our size."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350869
+    m_Localized: "Then have a look at the roots. What keeps scampering up that tree?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350870
+    m_Localized: "What did you hear from inside the wall last night?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350871
+    m_Localized: "The thing Velvet asked me to find"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350872
+    m_Localized: "Who else can I visit outside the coop?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350873
+    m_Localized: "There's a fellow on that broad leaf outside the coop. He started talking, I came back and balanced the books, and he was still on his first sentence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350874
+    m_Localized: "What's the word from the rooftop now?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350875
+    m_Localized: "New tune from the barn roof today. Now it's all about some royal test. Go ask him yourself. Let's see what he makes up this time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350876
+    m_Localized: "There you are."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350877
+    m_Localized: "Let me try on those shades."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350878
+    m_Localized: "Zzz…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350879
+    m_Localized: "Have you asked the little ones by the coop?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350880
+    m_Localized: "Give me a second. I've still got that apple mash smell up my nose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350881
+    m_Localized: "I'm right here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350882
+    m_Localized: "…The water has only just gone still."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350883
+    m_Localized: "Caw."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350884
+    m_Localized: "Meow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350885
+    m_Localized: "No fresh news just now. Give us a shout next time you're passing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350886
+    m_Localized: "Is my flower on crooked?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350887
+    m_Localized: "One, two, three… Don't throw me off my rhythm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350888
+    m_Localized: "…Think on it a little longer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350889
+    m_Localized: "Chat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350890
+    m_Localized: "Ask the Mouse Brothers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350891
+    m_Localized: "Close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350892
+    m_Localized: "News from the Wall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350893
+    m_Localized: "What would you like to ask?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350894
+    m_Localized: "Cheese crumbs on hand: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350895
+    m_Localized: "Choose a topic."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350896
+    m_Localized: "News about the chicks last night? One crumb."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350897
+    m_Localized: "Want to hear that strange noise? Five crumbs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350898
+    m_Localized: "{0} · Cheese × {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350899
+    m_Localized: "Buy a tip from the Mouse Brothers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350900
+    m_Localized: "Cheese × {0}. You can read the tip again in your notebook."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350901
+    m_Localized: "Buy tip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350902
+    m_Localized: "Maybe later"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350903
+    m_Localized: "By the Pond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350904
+    m_Localized: "Listen to Gloom again"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350905
+    m_Localized: "Try a different approach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350906
+    m_Localized: "Let me hear the rest first."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350907
+    m_Localized: "Conversation by the Pond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350908
+    m_Localized: "Replay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350909
+    m_Localized: "Replay testimony"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350910
+    m_Localized: "(No testimony to replay.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350911
+    m_Localized: "(Could not find the dialogue for {0}.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350912
+    m_Localized: "(Could not find the passage for {0}.)"
     m_Metadata:
       m_Items: []
   references:

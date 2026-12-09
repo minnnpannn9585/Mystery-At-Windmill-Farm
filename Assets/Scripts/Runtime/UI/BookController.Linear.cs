@@ -216,7 +216,8 @@ namespace EggRescue
                     // The two original eight-cheese options share one payment flag.
                     // Only the separate fallback flag proves the frog's rhyme was heard.
                     lines.Add("旧账　向鼠兄弟付过八块奶酪碎。");
-                    if(GameState.GetBool("Mouse_FrogFallbackGiven"))lines.Add("鼠哥　它在这一带顶多排第七。");
+                    if(GameState.GetBool("Mouse_FrogFallbackGiven"))
+                        lines.Add(GameLocale.Speech("鼠哥","它在这一带顶多排第七。","　"));
                     continue;
                 }
                 bool old=false;
@@ -237,6 +238,12 @@ namespace EggRescue
                         var line=a.notes[i];
                         while(line.StartsWith("[",StringComparison.Ordinal) && line.IndexOf(']')>=0)
                             line=line.Substring(line.IndexOf(']')+1).TrimStart();
+                        if(a.price>0 && GameLocale.IsEnglish)
+                        {
+                            LinearCase.SplitSpeech(line,out var speaker,out var body);
+                            if(speaker!=null && LocaleCatalog.NameEntries().ContainsKey(speaker))
+                                line=GameLocale.Speech(speaker,body,"　");
+                        }
                         if(!lines.Contains(line))lines.Add(line);
                     }
             }

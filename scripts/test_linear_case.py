@@ -52,6 +52,25 @@ def before(key):
     return step(frozenset(), *route[:route.index(key)])
 
 class CaseDataTests(unittest.TestCase):
+    def test_english_dialogue_coverage(self):
+        catalog = json.loads((ROOT / 'Assets/Resources/Localization/catalog.json').read_text(encoding='utf-8'))
+        lines = {entry['zh']: entry['en'] for entry in catalog['lines']}
+        names = {entry['zh']: entry['en'] for entry in catalog['names']}
+        for action in ACTIONS:
+            display_text = [text for text in (action['label'], action.get('question')) if text]
+            display_text.extend(action.get('answers', []))
+            for field in ('lines', 'after', 'wrong'):
+                for raw in action.get(field, []):
+                    speaker, body = re.sub(r'^(?:\[[^]]+\]\s*)+', '', raw).split('　', 1)
+                    display_text.append(body.strip())
+                    with self.subTest(action=action['id'], speaker=speaker):
+                        self.assertTrue(names.get(speaker))
+                        self.assertNotRegex(names[speaker], r'[\u3400-\u9fff]')
+            for source in display_text:
+                with self.subTest(action=action['id'], text=source):
+                    self.assertTrue(lines.get(source))
+                    self.assertNotRegex(lines[source], r'[\u3400-\u9fff]')
+
     def test_unique_names_resolved_dependencies_and_clean_dialogue(self):
         self.assertEqual(len(BY_ID), len(ACTIONS))
         fact_names = set(BY_ID).union(*(a.get('grants', ()) for a in ACTIONS))
@@ -78,8 +97,13 @@ class CaseDataTests(unittest.TestCase):
             a = BY_ID['frogRound%d'%i]
             self.assertEqual(3, len(set(a['answers'])))
             self.assertEqual(2, a['correct'])
-            self.assertEqual(['悲伤蛙　……你还没懂。']*2, a['wrong'])
-            self.assertNotIn('你还没懂', ''.join(a.get('lines',[])+a.get('after',[])))
+            wrong_choices = [j for j in range(len(a['answers'])) if j != a['correct']]
+            self.assertEqual(wrong_choices, list(range(len(a['wrong']))))
+            for reply in a['wrong']:
+                speaker, body = reply.split('　', 1)
+                self.assertEqual(speaker, '悲伤蛙')
+                self.assertTrue(body.strip())
+                self.assertNotIn(reply, a.get('lines', []) + a.get('after', []))
 
     def test_opening_and_case_gates(self):
         self.assertEqual({'commission'}, {x for x in playable(set()) if not BY_ID[x].get('optional')})

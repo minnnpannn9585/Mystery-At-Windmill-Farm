@@ -1498,7 +1498,7 @@
     },
     {
       "zh": "它们招了——大前天趁乱把弟弟推回窝里了；",
-      "en": "They confessed — the day before yesterday they shoved their little brother back into the nest in the confusion;"
+      "en": "They confessed. In all the confusion three days ago, they rolled their little brother back into the nest."
     },
     {
       "zh": "……去问那只蛤蟆。昨夜池塘边它看见了什么，问清楚再来。",
@@ -1518,7 +1518,7 @@
     },
     {
       "zh": "屋顶那块白石头是它们自己画的，乌鸦大前天就叼走了。弟弟昨晚才不见——它们叫我去池塘问青蛙。",
-      "en": "The white rock on the roof is one they drew themselves. Trinket took it the day before yesterday. Their little brother only vanished last night — they told me to ask the frog at the pond."
+      "en": "They drew on the white stone themselves. Trinket carried it up to the roof three days ago. Their little brother only went missing last night. They told me to ask the frog at the pond."
     },
     {
       "zh": "我可不让你蹭我狗窝。",
@@ -3502,7 +3502,7 @@
     },
     {
       "zh": "大前天下午，我离窝去转了一圈，搞了搞沙浴，",
-      "en": "The afternoon before last I left the nest for a turn and took a dust bath,"
+      "en": "Three days ago, I left the nest for an afternoon stroll and a dust bath."
     },
     {
       "zh": "回来一摸，蛋是冰冰凉的。",
@@ -3542,7 +3542,7 @@
     },
     {
       "zh": "……大前天下午是虚惊一场。",
-      "en": "…The afternoon before last was a false alarm."
+      "en": "…That scare three afternoons ago was a false alarm."
     },
     {
       "zh": "孩儿是今早才不见的。谢谢你找到这个。",
@@ -3562,7 +3562,7 @@
     },
     {
       "zh": "大前天我急疯了满院子跑那会儿——他就站旁边看着，也很担心。",
-      "en": "The afternoon before last, when I was running the yard in a panic — he stood there watching, worried too."
+      "en": "Three days ago, when I was running around the yard in a panic, he stood watching. He looked worried too."
     },
     {
       "zh": "（羽毛微微绷了一下）",
@@ -4418,7 +4418,7 @@
     },
     {
       "zh": "大前天下午，我们捡了块白石头，画成蛋的样子，放进窝里假装是蛋，",
-      "en": "The afternoon before last we found a white rock, drew it to look like an egg, put it in the nest pretending it was the egg,"
+      "en": "Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy."
     },
     {
       "zh": "然后把真的弟弟偷出来——",
@@ -4458,7 +4458,7 @@
     },
     {
       "zh": "假石头嘛……大前天随手扔进草丛了……",
-      "en": "The fake rock… we tossed it in the grass the day before yesterday…"
+      "en": "That fake egg… we tossed the stone into the grass three days ago…"
     },
     {
       "zh": "（小声）后来……被乌鸦叼走了。",
@@ -4478,7 +4478,7 @@
     },
     {
       "zh": "（哭）乌鸦叼走的是我们画的假石头——大前天的事！",
-      "en": "(Crying) What Trinket carried off was the fake rock we drew — that was the day before yesterday!"
+      "en": "(Sobbing) Trinket took the stone we drew on. That was three days ago!"
     },
     {
       "zh": "昨晚有动静吗？",
@@ -4778,7 +4778,7 @@
     },
     {
       "zh": "（极小声）……可是大前天……明明是我们自己……",
-      "en": "(Very quiet) …But the day before yesterday… it was clearly us…"
+      "en": "(Barely audible) …But three days ago… it was us who…"
     },
     {
       "zh": "（压声）瓜子！别说了！",
@@ -4939,6 +4939,986 @@
     {
       "zh": "什么踩碎蛋？你让那头蠢羊睁开眼睛！被踩到打滚的白球是本小姐！极品白泥 SPA！白粉是泥！羊踩的是我尾羽！",
       "en": "Crushed an egg? Tell that silly sheep to open her eyes! That white ball she sent tumbling was me! I was having a perfectly lovely mud bath. That powder was dried clay, and what she trod on was my tail!"
+    },
+    {
+      "zh": "听淑芬说",
+      "en": "Hear Mabel out"
+    },
+    {
+      "zh": "窝边那四个小的醒得早，你问问他们。",
+      "en": "Those four little ones by the nest were up early. Try asking them."
+    },
+    {
+      "zh": "问四只小鸡",
+      "en": "Ask the four chicks"
+    },
+    {
+      "zh": "窝边也没拖过东西的印子。",
+      "en": "No drag marks by the nest either."
+    },
+    {
+      "zh": "他们刚才围着这块地，干什么来着？",
+      "en": "What were they all doing around this patch of grass?"
+    },
+    {
+      "zh": "从池塘爬上来！",
+      "en": "It crawled right out of the pond!"
+    },
+    {
+      "zh": "翻看短木炭",
+      "en": "Examine the stub of charcoal"
+    },
+    {
+      "zh": "这头磨得好平。",
+      "en": "This end's worn flat."
+    },
+    {
+      "zh": "草叶都蹭黑了。谁趴在这儿用过炭？",
+      "en": "Even the grass is smudged black. Who was lying here drawing with charcoal?"
+    },
+    {
+      "zh": "看看草里的黄绒",
+      "en": "Look at the yellow down in the grass"
+    },
+    {
+      "zh": "刚才还以为都是枯草。",
+      "en": "I thought it was all just dry grass."
+    },
+    {
+      "zh": "三根绒毛，都落在窝边这小块地方。",
+      "en": "Three downy feathers, all in this one little patch by the nest."
+    },
+    {
+      "zh": "听听他们在说什么",
+      "en": "Listen in on the chicks"
+    },
+    {
+      "zh": "那要是有人来问，咱们怎么说？",
+      "en": "What do we tell them if anyone asks?"
+    },
+    {
+      "zh": "就说……水怪。从池塘来的。把蛋叼走了……",
+      "en": "We say… it was the swamp monster. It came out of the pond. Carried the egg off…"
+    },
+    {
+      "zh": "问池边的蛙",
+      "en": "Ask the frog by the pond"
+    },
+    {
+      "zh": "我从鸡舍过来。他们说，你昨晚就在这儿。",
+      "en": "I just came from the coop. The chicks said you were here last night."
+    },
+    {
+      "zh": "等等。这一拐，我听过。",
+      "en": "Wait. I've heard that little twist in the sound before."
+    },
+    {
+      "zh": "叫一声大黄",
+      "en": "Call out to Buster"
+    },
+    {
+      "zh": "大黄？你的窝在那边呢。",
+      "en": "Buster? Your kennel's over there."
+    },
+    {
+      "zh": "昨晚你看见过什么？",
+      "en": "What did you see last night?"
+    },
+    {
+      "zh": "大黄抬起一只爪，指了指屋脊。",
+      "en": "Buster lifts a paw and points to the ridge of the roof."
+    },
+    {
+      "zh": "顺着爪尖看向屋脊",
+      "en": "Look where Buster is pointing"
+    },
+    {
+      "zh": "屋脊传来扑翅声。檐口一道白光晃过。",
+      "en": "Wings beat on the roof. Something white flashes at the eaves."
+    },
+    {
+      "zh": "屋顶看得见。从哪儿能上去呢？",
+      "en": "I can see the roof. How do I get up there?"
+    },
+    {
+      "zh": "查看矮墙",
+      "en": "Inspect the low wall"
+    },
+    {
+      "zh": "这面墙挡住了路。那架梯子的脚，就露在大黄肚皮底下。",
+      "en": "This wall's in the way. I can just see the feet of that ladder poking out from under Buster's belly."
+    },
+    {
+      "zh": "谁见过他上回喝醉？鸡舍那边问问去。",
+      "en": "Who saw him the last time he got drunk? I'll ask around at the coop."
+    },
+    {
+      "zh": "怎么叫醒大黄？",
+      "en": "How can I wake Buster up?"
+    },
+    {
+      "zh": "你们知道怎么叫醒大黄吗？",
+      "en": "Do you know how to wake Buster up?"
+    },
+    {
+      "zh": "鸡舍水槽边，有老谷物泡的水。",
+      "en": "There's a bucket by the coop trough with old grain soaking in it."
+    },
+    {
+      "zh": "他爱喝。灌下去就醒。",
+      "en": "He loves that stuff. Get him to drink it and he'll wake right up."
+    },
+    {
+      "zh": "看看水桶里的东西",
+      "en": "Look inside the bucket"
+    },
+    {
+      "zh": "大黄喝干了泡水，甩掉湿叶，慢慢站起来。短梯终于露了出来。",
+      "en": "Buster drains the bucket, shakes off a wet leaf and slowly gets to his feet. At last, the short ladder is in plain sight."
+    },
+    {
+      "zh": "大黄伸爪，把短梯朝你推了过来。",
+      "en": "Buster reaches out a paw and nudges the short ladder toward you."
+    },
+    {
+      "zh": "在矮墙上架稳短梯",
+      "en": "Set the short ladder against the low wall"
+    },
+    {
+      "zh": "短梯搭稳在墙头。一道扇着翅膀的影子掠过地面。",
+      "en": "The ladder rests firmly against the top of the wall. A winged shadow sweeps across the ground."
+    },
+    {
+      "zh": "问问屋顶的乌鸦",
+      "en": "Question the crow on the roof"
+    },
+    {
+      "zh": "乌鸦张开翅尖，挡住巢里的白东西。",
+      "en": "Trinket spreads his wings to hide something white in the nest."
+    },
+    {
+      "zh": "乌鸦让开翅尖，草里露出一角白色。",
+      "en": "Trinket draws back a wing. A bit of white peeks out of the grass."
+    },
+    {
+      "zh": "看看巢里的白东西",
+      "en": "Examine the white object in the nest"
+    },
+    {
+      "zh": "有人给它画了张脸。鸡舍那几个小家伙，你们可得看看这个。",
+      "en": "Someone drew a face on it. You little ones back at the coop ought to see this."
+    },
+    {
+      "zh": "阿满，账纸背面那个也是你画的？",
+      "en": "Monty, did you draw the one on the back of the ledger sheet too?"
+    },
+    {
+      "zh": "大前天下午，我们捡了块白石头，画成蛋的样子，放进窝里假装是蛋。",
+      "en": "Three afternoons ago, we found a white stone, drew on it to make it look like an egg and put it in the nest as a decoy."
+    },
+    {
+      "zh": "真的弟弟，被我们推出来……踢球。",
+      "en": "And we rolled our real little brother out to… play ball."
+    },
+    {
+      "zh": "老鼠叔叔说水怪专吃沾了泥土的蛋，我们吓得跑去池塘洗蛋，又被青蛙的话吓着了——",
+      "en": "The mice said the swamp monster eats muddy eggs. We got scared and ran to the pond to wash him off. Then we heard what the frog said and thought—"
+    },
+    {
+      "zh": "后来……被乌鸦叼走了。",
+      "en": "Then… Trinket carried it off."
+    },
+    {
+      "zh": "窗沿的草里，露出了一截灰羽。",
+      "en": "A bit of gray feather pokes out of the grass on the windowsill."
+    },
+    {
+      "zh": "你们几个身上，有这个颜色吗？",
+      "en": "Do any of you have feathers that color?"
+    },
+    {
+      "zh": "查看窗下的小脚印",
+      "en": "Examine the little tracks under the window"
+    },
+    {
+      "zh": "这些脚印到了窗下就断了。窗沿的草里还卡着一根灰毛。",
+      "en": "The tracks stop under the window. There's a gray feather caught in the grass on the sill, too."
+    },
+    {
+      "zh": "看看窗边的产蛋榜",
+      "en": "Read the egg rankings by the window"
+    },
+    {
+      "zh": "问问榜旁照镜子的母鸡",
+      "en": "Ask the hen with the mirror by the rankings"
+    },
+    {
+      "zh": "拨开窗沿干草",
+      "en": "Part the hay on the windowsill"
+    },
+    {
+      "zh": "是一根灰羽。有人把它压在干草底下。",
+      "en": "A gray feather. Someone tucked it under the hay."
+    },
+    {
+      "zh": "把灰羽给翠花看",
+      "en": "Show Clover the gray feather"
+    },
+    {
+      "zh": "他也这么说吗？",
+      "en": "Is that what he'd say too?"
+    },
+    {
+      "zh": "你就在这儿听。他一听我咕咕就会答。",
+      "en": "Stay right here and listen. He'll answer as soon as he hears me coo."
+    },
+    {
+      "zh": "在檐角旁听",
+      "en": "Listen in by the eaves"
+    },
+    {
+      "zh": "昨晚我在这窗下站到腿都麻了。送你的灰羽可收好了？",
+      "en": "I stood under this window so long last night my legs went numb. Did you put that gray feather I gave you somewhere safe?"
+    },
+    {
+      "zh": "好好藏着呢。你是飞回城睡觉了，我却得起来下蛋。这两天我在榜前站着都能睡着。",
+      "en": "It's well hidden. You got to fly back to town and sleep. I had to get up and lay an egg! These past two days I could've fallen asleep standing in front of the rankings."
+    },
+    {
+      "zh": "对了，昨晚桥那头亮着黄灯。你知道那是做什么的吗？",
+      "en": "Oh, there was a yellow light across the bridge last night. Any idea what it's for?"
+    },
+    {
+      "zh": "城里人管那叫美黑。黄一点，晒得才匀。",
+      "en": "In town we call that tanning. A yellower light gives you a more even tan."
+    },
+    {
+      "zh": "走外边。拖拉机旁那团白的，你再踩一脚，粉都要扬到我脸上了。",
+      "en": "Go around the outside. One more step on that white stuff by the tractor and I'll have powder all over my face."
+    },
+    {
+      "zh": "中间怎么凹下去这么一大块？我过去瞧瞧。",
+      "en": "What made that big dent in the middle? I'll take a look."
+    },
+    {
+      "zh": "观察白粉中央",
+      "en": "Inspect the middle of the white powder"
+    },
+    {
+      "zh": "这一溜像是有什么滚出去。中间凹得最深，两瓣，是羊蹄子。",
+      "en": "Looks like something rolled away along here. The deepest mark is in the middle. Two halves… a sheep's hoof."
+    },
+    {
+      "zh": "昨晚你在拖拉机旁练舞？",
+      "en": "Were you dancing by the tractor last night?"
+    },
+    {
+      "zh": "我闭着眼转了一个大圈。最后一拍落下去，蹄子底下软了一下，有东西尖叫着滚开了。",
+      "en": "I spun all the way around with my eyes shut. When I landed on the last beat, I felt something soft under my hoof. Then it shrieked and rolled away."
+    },
+    {
+      "zh": "我睁眼的时候，地上全是白粉。是不是……我把淑芬的蛋踩碎了？",
+      "en": "When I opened my eyes, there was white powder everywhere. Did I… did I crush Mabel's egg?"
+    },
+    {
+      "zh": "你睁眼以前它就滚开了。你还记得往哪边滚吗？",
+      "en": "Whatever it was rolled away before you opened your eyes. Remember which way it went?"
+    },
+    {
+      "zh": "那边，车轮旁边。你能替我看一眼吗？",
+      "en": "Over there, by the wheel. Would you look for me?"
+    },
+    {
+      "zh": "沿擦痕拨开干粉",
+      "en": "Brush the dry powder away along the scrape"
+    },
+    {
+      "zh": "这一撮有羽轴。是根白尾羽，粉粘在上面，一层都干透了。",
+      "en": "There's a shaft in this tuft. It's a white tail feather, and that whole layer of powder stuck to it is bone dry."
+    },
+    {
+      "zh": "请黛西认一认尾羽",
+      "en": "Ask Daisy about the tail feather"
+    },
+    {
+      "zh": "告诉绵棉白球的来历",
+      "en": "Tell Tilly what the white ball was"
+    },
+    {
+      "zh": "是她呀！我得去赔个不是。谢谢你肯回来告诉我。",
+      "en": "Oh, it was her! I owe her an apology. Thank you for coming back to tell me."
+    },
+    {
+      "zh": "对了，夜深以后我听见人的雨靴声，啪嗒、啪嗒，往桥那边去了。后来声音轻了，我就听不见了。",
+      "en": "There was something else. Late last night I heard a human in rubber boots, slap, slap, heading toward the bridge. Then the footsteps got fainter until I couldn't hear them anymore."
+    },
+    {
+      "zh": "你只能听出桥的方向。那颗真蛋走没走这条路，我得请大黄用鼻子辨辨。",
+      "en": "So all you could tell was that the boots went toward the bridge. I'll need Buster's nose to see if the real egg went that way too."
+    },
+    {
+      "zh": "就是这个样子！可它不是蛋……",
+      "en": "That's exactly what it looked like! But it's not an egg…"
+    },
+    {
+      "zh": "大黄抬起鼻子，朝风里闻了闻。",
+      "en": "Buster lifts his nose and sniffs the breeze."
+    },
+    {
+      "zh": "踏上近岸的桥板",
+      "en": "Step onto the bridge"
+    },
+    {
+      "zh": "画鬼脸的是他们。昨晚到窝边去的，又是谁？",
+      "en": "So the chicks drew the face. But who came to the nest last night?"
+    },
+    {
+      "zh": "大黄，桥那头等我。",
+      "en": "Buster, wait for me on the far side."
+    },
+    {
+      "zh": "和大黄会合",
+      "en": "Meet up with Buster"
+    },
+    {
+      "zh": "蛋的气味就到了这扇门前。",
+      "en": "The egg's scent leads right up to this door."
+    },
+    {
+      "zh": "试试正门",
+      "en": "Try the front door"
+    },
+    {
+      "zh": "门把手都够不着。你说，住这儿的小个子平时怎么回家？",
+      "en": "I can't even reach the handle. How do you suppose the little ones who live here get in?"
+    },
+    {
+      "zh": "这家好像还住着谁，你认识吗？",
+      "en": "Looks like someone else lives here too. Do you know them?"
+    },
+    {
+      "zh": "来，大橡树这边。",
+      "en": "Come over here by the oak."
+    },
+    {
+      "zh": "大黄抵住树干摇了两下。一只黑猫从树上掉下来。",
+      "en": "Buster braces himself against the trunk and gives it two shakes. A black cat tumbles out of the tree."
+    },
+    {
+      "zh": "看门板下的小门",
+      "en": "Inspect the little flap at the bottom of the door"
+    },
+    {
+      "zh": "这锁扣这么小，我得拿喙尖才能拨动。",
+      "en": "That latch is tiny. I'd have to use the very tip of my bill to flip it."
+    },
+    {
+      "zh": "翻看门廊的碗",
+      "en": "Examine the bowl on the porch"
+    },
+    {
+      "zh": "碗沿画了爪印，碗底还有几粒碎屑。",
+      "en": "There are paw prints painted around the rim and a few crumbs in the bottom."
+    },
+    {
+      "zh": "夹起草里的细毛",
+      "en": "Pick up the fine hairs in the grass"
+    },
+    {
+      "zh": "这撮毛真软，跟旁边那根硬草一捏就能分出来。",
+      "en": "This fur is so soft. I can tell it from the stiff blade of grass beside it just by touch."
+    },
+    {
+      "zh": "跟巢边那撮毛一个颜色。乌鸦什么时候长毛了？",
+      "en": "Same color as that tuft by the nest. Since when do crows grow fur?"
+    },
+    {
+      "zh": "拓下树根上的痕迹",
+      "en": "Take a rubbing of the marks on the tree root"
+    },
+    {
+      "zh": "三道爪痕一直往上。它常走这条路。",
+      "en": "Three claw marks leading straight up. Someone climbs this way a lot."
+    },
+    {
+      "zh": "听听它肯不肯帮忙",
+      "en": "See if Velvet will help"
+    },
+    {
+      "zh": "你知道怎么进屋吗？",
+      "en": "Do you know a way into the house?"
+    },
+    {
+      "zh": "昨晚那家伙，趁本喵躺得好好的——",
+      "en": "Last night I was lounging in perfect comfort when that scoundrel—"
+    },
+    {
+      "zh": "你说蛋的气味到门口了。昨晚有什么人来过？你去门边看看，回来讲给本喵听。",
+      "en": "You say the egg's scent leads to the door. Who came by last night, then? Go have a look by the door and report back to this cat."
+    },
+    {
+      "zh": "还有，那两只老鼠顺走了本喵一样东西。闻起来甜甜的，像揉碎的草叶。替本喵找回来。",
+      "en": "And those two mice made off with something of mine. It smells sweet, like crushed grass. Fetch it for me."
+    },
+    {
+      "zh": "说起来，池塘边那只蛙一直没挪过窝。它身下好像有一点绿……我想去瞧瞧。",
+      "en": "Come to think of it, that frog by the pond hasn't budged. I thought I saw something green underneath him… I should take a look."
+    },
+    {
+      "zh": "像是有人用这只桶取过水，夜里又有人往鸡舍走。大黄闻见的蛋味却停在这儿。屋里究竟发生了什么？",
+      "en": "Looks like someone drew water with this bucket. And someone walked to the coop in the night. But Buster lost the egg's scent right here. What happened inside that house?"
+    },
+    {
+      "zh": "这就值得进去看一眼。可你答应带给本喵的东西呢？",
+      "en": "That's worth a look inside. But where's the little something you promised this cat?"
+    },
+    {
+      "zh": "黑猫叼着鱼消失在小门里。楼上一声轻响，阁楼的窗子开了。",
+      "en": "Velvet slips through the cat flap with the fish in his mouth. There's a faint click upstairs, and the attic window swings open."
+    },
+    {
+      "zh": "给黑猫看空桶的记录",
+      "en": "Show Velvet your notes on the empty bucket"
+    },
+    {
+      "zh": "清早我到鸡舍，窝已经空了。窝边的草平平的，也没有拖走东西的印子。",
+      "en": "The nest was already empty when I got to the coop this morning. The straw around it lay flat. Nothing had been dragged away."
+    },
+    {
+      "zh": "大黄追着蛋味到了你家门口。池塘的蛙还说，夜里来了个“冰冷的器皿”。",
+      "en": "Buster followed the egg's scent right to your door. And Gloom said a “cold vessel” came to the pond last night."
+    },
+    {
+      "zh": "我翻过门旁的空桶。桶底沾着湿泥和细沙。",
+      "en": "I turned over the empty bucket by the door. There was wet mud and fine sand stuck to the bottom."
+    },
+    {
+      "zh": "这么大一个空桶，底下沾着泥。蛙说的器皿，会不会就是它？",
+      "en": "A bucket this size, empty and muddy underneath. Could this be the vessel Gloom was talking about?"
+    },
+    {
+      "zh": "再看看门边，还有别的痕迹吗？",
+      "en": "Look by the door again. Any other tracks?"
+    },
+    {
+      "zh": "给黑猫看靴印的观察图",
+      "en": "Show Velvet your sketch of the boot prints"
+    },
+    {
+      "zh": "门口有雨靴印。你看鞋尖，是从这儿朝鸡舍去的。",
+      "en": "There are rain-boot prints by the door. Look at the toes. They point from here toward the coop."
+    },
+    {
+      "zh": "夜里有人穿着雨靴，从这里走到了鸡舍。",
+      "en": "Someone walked from here to the coop last night in rain boots."
+    },
+    {
+      "zh": "翻看倒扣的桶",
+      "en": "Turn over the upturned bucket"
+    },
+    {
+      "zh": "桶里是空的。翻过来看，底下还黏着湿泥和细沙。",
+      "en": "The bucket's empty. There's still wet mud and fine sand stuck to the bottom."
+    },
+    {
+      "zh": "这股水草味我在池边的泥印里闻过。",
+      "en": "That pondweed smell again. I caught it in the mud by the pond."
+    },
+    {
+      "zh": "拼合地上的印子",
+      "en": "Piece together the tracks on the ground"
+    },
+    {
+      "zh": "鞋尖朝那边。昨晚，这个人从红屋走向了鸡舍。",
+      "en": "The toes point that way. Whoever wore these walked from the red-roof house to the coop last night."
+    },
+    {
+      "zh": "东西是回来了。门口那桩事，你查得怎么样？",
+      "en": "So you've brought it back. What have you found out about those tracks by the door?"
+    },
+    {
+      "zh": "拿起那件东西",
+      "en": "Pick it up"
+    },
+    {
+      "zh": "芦笛把湿漉漉的东西翻过来。一条布做的小鱼，甜甜的猫薄荷气味里裹着蛙味。",
+      "en": "Reed turns the soggy thing over. It's a little cloth fish. Under the sweet scent of catnip, there's a distinct whiff of frog."
+    },
+    {
+      "zh": "听蛙把话说完",
+      "en": "Hear Gloom out"
+    },
+    {
+      "zh": "……那就先别急着走。",
+      "en": "…Then stay a little longer."
+    },
+    {
+      "zh": "蛙终于把目光从水面移到绿垫上。",
+      "en": "At last, Gloom looks away from the water and down at the green cushion."
+    },
+    {
+      "zh": "换个说法，用鼠哥的口诀",
+      "en": "Try Buck's line on Gloom"
+    },
+    {
+      "zh": "跟你一样悲伤的蛙，附近还有好些呢。",
+      "en": "There are plenty of frogs around here just as sad as you."
+    },
+    {
+      "zh": "蛙惊得挪开了。",
+      "en": "Startled, Gloom scoots aside."
+    },
+    {
+      "zh": "仔细看看荷叶上的绿边",
+      "en": "Take a closer look at the green edge on the lily pad"
+    },
+    {
+      "zh": "就是这股味道。蛙身下垫着的，会不会就是黑猫丢的东西？",
+      "en": "That's the smell! Could Gloom be sitting on the very thing Velvet lost?"
+    },
+    {
+      "zh": "跳进打开的窗",
+      "en": "Jump through the open window"
+    },
+    {
+      "zh": "淑芬还在等我呢。",
+      "en": "Mabel's still waiting for me."
+    },
+    {
+      "zh": "走近淑芬",
+      "en": "Go over to Mabel"
+    },
+    {
+      "zh": "一声细细的鸡叫。淑芬抬起翅膀，刚出壳的小鸡从窝边往里拱。",
+      "en": "A tiny cheep. Mabel lifts a wing, and the newly hatched chick burrows in from the edge of the nest."
+    },
+    {
+      "zh": "墙缝里传来吆喝",
+      "en": "Listen to the sales pitch from the crack in the wall"
+    },
+    {
+      "zh": "看看岸边的圆底压印",
+      "en": "Examine the round impression on the bank"
+    },
+    {
+      "zh": "有东西在这里搁过。泥里还有一股水草味。",
+      "en": "Someone set something down here. The mud still smells of pondweed."
+    },
+    {
+      "zh": "看一眼空狗窝",
+      "en": "Look inside the empty kennel"
+    },
+    {
+      "zh": "窝是空的。可那边分明有人在打鼾……",
+      "en": "The kennel's empty. But I can hear someone snoring over there…"
+    },
+    {
+      "zh": "看看墙根的果渣",
+      "en": "Examine the fruit mash by the wall"
+    },
+    {
+      "zh": "一股发酵的苹果味。难怪大黄刚才打嗝。",
+      "en": "Fermented apples. No wonder Buster had the hiccups."
+    },
+    {
+      "zh": "屋脊上的喊声",
+      "en": "Listen to the call from the roof ridge"
+    },
+    {
+      "zh": "高处传来喊声",
+      "en": "Listen to the call from up high"
+    },
+    {
+      "zh": "看一眼彩色反光",
+      "en": "Look at the flash of color"
+    },
+    {
+      "zh": "上面有什么东西在闪，隔着梁看不清。",
+      "en": "Something's glinting up there. The beam's in the way."
+    },
+    {
+      "zh": "拨开梁边的草",
+      "en": "Brush aside the straw by the beam"
+    },
+    {
+      "zh": "这里窝过谁，连根毛都睡扁了。",
+      "en": "Someone's been curled up here. There's even a hair that's been slept on flat."
+    },
+    {
+      "zh": "近看卷起的草尖",
+      "en": "Look closely at the curled tips of the straw"
+    },
+    {
+      "zh": "这根毛，只有尖上烧卷了。",
+      "en": "Only the tip of this hair is singed and curled."
+    },
+    {
+      "zh": "观察巢前的浅印",
+      "en": "Examine the faint tracks in front of the nest"
+    },
+    {
+      "zh": "这里有浅浅的爪印。爪子踩进了巢草。",
+      "en": "Faint claw marks here. The claws sank right into the straw of the nest."
+    },
+    {
+      "zh": "查看巢边闪亮的东西",
+      "en": "Examine the shiny objects beside the nest"
+    },
+    {
+      "zh": "是玻璃珠。太阳刚好照在这一排上。",
+      "en": "Glass marbles. The sun's shining straight onto this row."
+    },
+    {
+      "zh": "从梁下看到的那道彩光，原来是从这儿照下去的。",
+      "en": "So this is where that flash of color I saw from under the beam came from."
+    },
+    {
+      "zh": "看夹在草里的杂毛",
+      "en": "Examine the hairs caught in the straw"
+    },
+    {
+      "zh": "这儿有短短的鸡羽，还有长短不一的几根毛。",
+      "en": "Short chicken feathers, and a few hairs of different lengths."
+    },
+    {
+      "zh": "辨一辨巢边那撮深色细毛",
+      "en": "Inspect the tuft of fine, dark fur beside the nest"
+    },
+    {
+      "zh": "好细，摸上去软软的。这撮毛是黑的。",
+      "en": "Very fine, and soft to the touch. This tuft is black."
+    },
+    {
+      "zh": "问问烧焦的痕迹",
+      "en": "Ask about the scorch marks"
+    },
+    {
+      "zh": "把白石速写给淑芬看",
+      "en": "Show Mabel the sketch of the white stone"
+    },
+    {
+      "zh": "前几天我出去沙浴，",
+      "en": "A few days ago I went out for a dust bath."
+    },
+    {
+      "zh": "问问谷仓角落的草窝",
+      "en": "Ask about the bed of straw in the corner of the barn"
+    },
+    {
+      "zh": "本喵都被燎了毛，当然要上屋顶找它算账！",
+      "en": "That crow singed this cat's fur! Of course I went up on the roof to settle the score!"
+    },
+    {
+      "zh": "你早就知道是假蛋？",
+      "en": "You knew the egg was a fake?"
+    },
+    {
+      "zh": "就那张鬼脸，只有那只乌鸦才肯当宝贝供着。",
+      "en": "With that silly face on it? Only that crow would put it on a pedestal."
+    },
+    {
+      "zh": "把从池塘找回的东西亮给鼠哥",
+      "en": "Show Buck what you found in the pond"
+    },
+    {
+      "zh": "保管费，八块！",
+      "en": "Eight cheese crumbs for safekeeping!"
+    },
+    {
+      "zh": "行，保管费这个牌子，今天就摘了。",
+      "en": "All right, all right. I'll take down the storage fee sign for today."
+    },
+    {
+      "zh": "听听大黄怎么说",
+      "en": "Hear Buster out"
+    },
+    {
+      "zh": "屋檐后面的声音",
+      "en": "Listen behind the eaves"
+    },
+    {
+      "zh": "窗台那边的声音",
+      "en": "Listen by the windowsill"
+    },
+    {
+      "zh": "和宽叶上的蜗牛打个招呼",
+      "en": "Say hello to the snail on the broad leaf"
+    },
+    {
+      "zh": "慢……慢……来……",
+      "en": "Take… your… time…"
+    },
+    {
+      "zh": "告诉它们好消息",
+      "en": "Give the chicks the good news"
+    },
+    {
+      "zh": "对了！编水怪故事的那两个老鼠叔叔，我还要找他们算账呢！",
+      "en": "Oh! I've still got a bone to pick with those two mice. They made up that whole monster story!"
+    },
+    {
+      "zh": "问问保安的打算",
+      "en": "Ask Buster what he's planning"
+    },
+    {
+      "zh": "聊聊谷仓和软垫",
+      "en": "Ask about the barn and the cushion"
+    },
+    {
+      "zh": "聊聊找回的软垫",
+      "en": "Ask about the cushion you found"
+    },
+    {
+      "zh": "再坐一会儿",
+      "en": "Sit a little longer"
+    },
+    {
+      "zh": "听听乌鸦怎么说",
+      "en": "Hear Trinket out"
+    },
+    {
+      "zh": "坐下来听蜗牛说完",
+      "en": "Sit down and let Flash finish"
+    },
+    {
+      "zh": "你一直在这儿？从头到尾都看见了？",
+      "en": "You were here the whole time? You saw it all?"
+    },
+    {
+      "zh": "昨晚小鸡在哪儿？",
+      "en": "Where were the chicks last night?"
+    },
+    {
+      "zh": "小鸡背着我说什么？",
+      "en": "What are the chicks saying behind my back?"
+    },
+    {
+      "zh": "你一走开，他们就把脑袋凑一块儿。绕过去，站他们背后等一等。",
+      "en": "Soon as you turn your back, their heads go together. Circle around behind them and wait a bit."
+    },
+    {
+      "zh": "那声怪叫究竟什么样？",
+      "en": "What exactly did that noise sound like?"
+    },
+    {
+      "zh": "呼噜噜——咕呱——嗝！我贴墙听了两遍，次次到这儿都拐个弯儿。",
+      "en": "Snrrrr — gwah — hic! I had my ear to the wall. Heard it twice. That last bit goes up funny both times."
+    },
+    {
+      "zh": "大黄怎么才肯醒？",
+      "en": "What'll wake Buster up?"
+    },
+    {
+      "zh": "乌鸦从哪儿起飞？",
+      "en": "Where did Trinket take off from?"
+    },
+    {
+      "zh": "老鼠见过这样的鬼脸吗？",
+      "en": "Ever seen a funny face like this?"
+    },
+    {
+      "zh": "等等，这半边嘴怎么短一截？阿满上次在我们账纸背面画过一张，也是这么歪的。",
+      "en": "Hang on. See how the mouth's shorter on this side? Monty drew a face on the back of our ledger once. Same crooked mouth."
+    },
+    {
+      "zh": "檐下的话，在哪儿听得清？",
+      "en": "Where can I hear what they're saying under the eaves?"
+    },
+    {
+      "zh": "别站院子当中，风一吹就只剩咕咕声。靠着鸡舍墙往檐角去，听得清字儿了，就停在那儿。",
+      "en": "Out in the yard, all you hear is cooing when the wind picks up. Follow the coop wall to the corner of the eaves. Stop when you can make out the words."
+    },
+    {
+      "zh": "粉坑已经看过，还有哪儿没查？",
+      "en": "I've checked the powder pit. Where else should I look?"
+    },
+    {
+      "zh": "蹄印你看过了？那就沿那道擦痕往外找。到了印子断掉的地方，拨拨边上那层薄粉。",
+      "en": "Seen the hoofprints? Follow that scrape away from the pit. Where the trail breaks off, brush aside the dust along the edge."
+    },
+    {
+      "zh": "门推不开，还能往哪儿看？",
+      "en": "The door won't budge. Where else can I look?"
+    },
+    {
+      "zh": "你蹲到跟我一样高，再看大门下沿。那儿有扇给小个子留的门。",
+      "en": "Get down to my height and look along the bottom of the door. There's a little door there for folks our size."
+    },
+    {
+      "zh": "那去看树根，什么东西老从那儿往上蹿？",
+      "en": "Then have a look at the roots. What keeps scampering up that tree?"
+    },
+    {
+      "zh": "昨夜，墙里听见了什么？",
+      "en": "What did you hear from inside the wall last night?"
+    },
+    {
+      "zh": "猫托我找的东西",
+      "en": "The thing Velvet asked me to find"
+    },
+    {
+      "zh": "鸡舍外还有谁可以拜访？",
+      "en": "Who else can I visit outside the coop?"
+    },
+    {
+      "zh": "鸡舍外那片宽叶上，有个家伙开口老半天了。我回来算完一笔账，他还在说第一句。",
+      "en": "There's a fellow on that broad leaf outside the coop. He started talking, I came back and balanced the books, and he was still on his first sentence."
+    },
+    {
+      "zh": "现在上屋顶还能听到什么？",
+      "en": "What's the word from the rooftop now?"
+    },
+    {
+      "zh": "谷仓上头今天改口了，满嘴都是“考题”。你当面问问，看他又能编出什么。",
+      "en": "New tune from the barn roof today. Now it's all about some royal test. Go ask him yourself. Let's see what he makes up this time."
+    },
+    {
+      "zh": "你来了。",
+      "en": "There you are."
+    },
+    {
+      "zh": "墨镜给我戴一下。",
+      "en": "Let me try on those shades."
+    },
+    {
+      "zh": "呼噜……",
+      "en": "Zzz…"
+    },
+    {
+      "zh": "鸡舍门口那几只小的，你问过没？",
+      "en": "Have you asked the little ones by the coop?"
+    },
+    {
+      "zh": "缓口气，鼻子里还有苹果渣那味儿。",
+      "en": "Give me a second. I've still got that apple mash smell up my nose."
+    },
+    {
+      "zh": "我在呢。",
+      "en": "I'm right here."
+    },
+    {
+      "zh": "……水面刚平。",
+      "en": "…The water has only just gone still."
+    },
+    {
+      "zh": "嘎。",
+      "en": "Caw."
+    },
+    {
+      "zh": "喵。",
+      "en": "Meow."
+    },
+    {
+      "zh": "今儿这会儿没什么新鲜的。回头路过，来喊一声。",
+      "en": "No fresh news just now. Give us a shout next time you're passing."
+    },
+    {
+      "zh": "这花戴歪了吗？",
+      "en": "Is my flower on crooked?"
+    },
+    {
+      "zh": "一、二、三……别打乱我的拍子。",
+      "en": "One, two, three… Don't throw me off my rhythm."
+    },
+    {
+      "zh": "……你再想想。",
+      "en": "…Think on it a little longer."
+    },
+    {
+      "zh": "聊几句",
+      "en": "Chat"
+    },
+    {
+      "zh": "向鼠兄弟打听",
+      "en": "Ask the Mouse Brothers"
+    },
+    {
+      "zh": "收起",
+      "en": "Close"
+    },
+    {
+      "zh": "墙缝货单",
+      "en": "News from the Wall"
+    },
+    {
+      "zh": "想问些什么？",
+      "en": "What would you like to ask?"
+    },
+    {
+      "zh": "随身奶酪　{0} 块",
+      "en": "Cheese crumbs on hand: {0}"
+    },
+    {
+      "zh": "选一个话题。",
+      "en": "Choose a topic."
+    },
+    {
+      "zh": "问昨晚那几只小鸡？一块。",
+      "en": "News about the chicks last night? One crumb."
+    },
+    {
+      "zh": "想听听那声怪叫？五块。",
+      "en": "Want to hear that strange noise? Five crumbs."
+    },
+    {
+      "zh": "{0}　·　{1} 块",
+      "en": "{0} · Cheese × {1}"
+    },
+    {
+      "zh": "向鼠兄弟购买消息",
+      "en": "Buy a tip from the Mouse Brothers"
+    },
+    {
+      "zh": "花 {0} 块奶酪，买下后可在手帐中重读。",
+      "en": "Cheese × {0}. You can read the tip again in your notebook."
+    },
+    {
+      "zh": "确认购买",
+      "en": "Buy tip"
+    },
+    {
+      "zh": "先不买",
+      "en": "Maybe later"
+    },
+    {
+      "zh": "池边",
+      "en": "By the Pond"
+    },
+    {
+      "zh": "再听它说一次",
+      "en": "Listen to Gloom again"
+    },
+    {
+      "zh": "换个说法",
+      "en": "Try a different approach"
+    },
+    {
+      "zh": "我先把话听完。",
+      "en": "Let me hear the rest first."
+    },
+    {
+      "zh": "池塘边的谈话",
+      "en": "Conversation by the Pond"
+    },
+    {
+      "zh": "重听",
+      "en": "Replay"
+    },
+    {
+      "zh": "重听这一段",
+      "en": "Replay testimony"
+    },
+    {
+      "zh": "（本局无重听记录）",
+      "en": "(No testimony to replay.)"
+    },
+    {
+      "zh": "（未找到对话记录：{0}）",
+      "en": "(Could not find the dialogue for {0}.)"
+    },
+    {
+      "zh": "（未找到该段对话：{0}）",
+      "en": "(Could not find the passage for {0}.)"
     }
   ]
 }

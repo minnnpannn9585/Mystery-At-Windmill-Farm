@@ -166,7 +166,13 @@ namespace EggRescue
             if(!Active || string.IsNullOrEmpty(puzzle)) return null;
             foreach(var a in current.actions) if(a.puzzle==puzzle && a.lines!=null) {
                 var lines=new List<string>();
-                foreach(var src in a.lines) {var line=CaseAction.ReadLine(src,Done); if(line!=null)lines.Add(line);}
+                foreach(var src in a.lines)
+                {
+                    var line=CaseAction.ReadLine(src,Done);
+                    if(string.IsNullOrEmpty(line)) continue;
+                    SplitSpeech(line,out var speaker,out var body);
+                    lines.Add(GameLocale.Speech(speaker,body,"　"));
+                }
                 return string.Join("\n\n",lines.ToArray());
             }
             return null;
@@ -219,9 +225,8 @@ namespace EggRescue
             {
                 var s=CaseAction.ReadLine(raw,Done);
                 if(string.IsNullOrEmpty(s)) continue;
-                int cut=s.IndexOf('　');
-                var name=cut>0?s.Substring(0,cut):"描述";
-                var body=cut>0?s.Substring(cut+1).Trim():s;
+                SplitSpeech(s,out var speaker,out var body);
+                var name=speaker??"描述";
                 var n=new DialogueNode {Id=graph.Nodes.Count+1,NpcName=name=="芦笛"?"玩家":name, Dialogue=body,NpcSprite=Portrait(name)};
                 if(n.Id>1) graph.Nodes[n.Id-1].Next=n.Id;
                 graph.Nodes.Add(n.Id,n);
@@ -230,6 +235,13 @@ namespace EggRescue
             pending=true;
             dialogueEnded=then;
             DialogueManager.Instance.StartWithData(graph,1);
+        }
+
+        internal static void SplitSpeech(string line,out string speaker,out string body)
+        {
+            int cut=line.IndexOf('　');
+            speaker=cut>0?line.Substring(0,cut):null;
+            body=cut>0?line.Substring(cut+1).Trim():line;
         }
 
         static string Portrait(string speaker)

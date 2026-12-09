@@ -122,6 +122,13 @@ namespace EggRescue
             return LocaleCatalog.Name(source, true);
         }
 
+        public static string Speech(string speaker, string body, string chineseSeparator)
+        {
+            if (string.IsNullOrEmpty(speaker)) return Line(body);
+            if (!IsEnglish) return speaker + chineseSeparator + body;
+            return Name(speaker) + ": " + Line(body);
+        }
+
         static string FromTable(StringTable table, string key)
         {
             if (table == null || string.IsNullOrEmpty(key)) return null;
@@ -160,13 +167,18 @@ namespace EggRescue
         static IEnumerator ReloadTables()
         {
             if (!LocalizationSettings.HasSettings) yield break;
-            var ui = LocalizationSettings.StringDatabase.GetTableAsync("UI");
-            var lines = LocalizationSettings.StringDatabase.GetTableAsync("Dialogue");
+            var code = Code;
+            var locale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(code));
+            if (locale == null) yield break;
+            var ui = LocalizationSettings.StringDatabase.GetTableAsync("UI", locale);
+            var lines = LocalizationSettings.StringDatabase.GetTableAsync("Dialogue", locale);
             yield return ui;
+            if (Code != code || !lines.IsValid()) yield break;
             yield return lines;
-            if (ui.IsDone && ui.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+            if (Code != code) yield break;
+            if (ui.IsValid() && ui.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
                 _ui = ui.Result;
-            if (lines.IsDone && lines.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+            if (lines.IsValid() && lines.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
                 _lines = lines.Result;
             if (Changed != null) Changed();
         }

@@ -281,7 +281,7 @@ namespace EggRescue.MiniGame
             var replayModule = Content != null ? Content.ReplayModule : null;
             if (!string.IsNullOrEmpty(replayModule))
             {
-                var replayBtn = MiniGameUIKit.Btn(Root, "Replay", "重听", MiniGameTheme.NoteColor(
+                var replayBtn = MiniGameUIKit.Btn(Root, "Replay", GameLocale.Line("重听"), MiniGameTheme.NoteColor(
                     Def != null ? Def.Template : MiniGameTemplate.Testimony), MiniGameTheme.Cream, 18f);
                 var hintArt = MiniGameLayout.HintButtonArea;
                 MiniGameUIKit.PlaceArt((RectTransform)replayBtn.transform,

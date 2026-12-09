@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace EggRescue.Tests.PlayMode
 {
@@ -178,17 +179,31 @@ namespace EggRescue.Tests.PlayMode
         [Test]
         public void T7_CardTexts_AreVerbatim()
         {
-            // Q07 排序题：三句隐语原文，标点照搬（§12.6.1）
+            // Q07 的卡片按照手帐中三段证词的顺序排列。第二张卡省略口语停顿。
             var q07 = Call(_tContents, "For", new[] { typeof(string) }, "Q07");
-            var cards = Arr(q07, "Cards");
-            var texts = cards.Cast<object>().Select(c => GetStr(c, "Text")).ToArray();
-            Assert.Contains("纯净，第一个死去。", texts);
-            Assert.Contains("冰冷的器皿来了。生命之源在枯竭。", texts);
-            Assert.Contains("一个黑色的恶魔……它带走了宝珠。", texts);
+            var script = JsonUtility.FromJson(Resources.Load<TextAsset>("GameData/linear_case").text,
+                                              FindType("EggRescue.CaseScript"));
+            var frog = Arr(script, "actions").Cast<object>().Single(a => GetStr(a, "id") == "frogWords");
+            var testimony = (string[])GetField(frog, "notes");
+            var cards = Arr(q07, "Cards").Cast<object>().OrderBy(c => (int)GetField(c, "Order")).ToArray();
+            Assert.AreEqual(3, testimony.Length);
+            Assert.AreEqual(testimony.Length, cards.Length);
+            for (int i = 0; i < cards.Length; i++)
+            {
+                Assert.AreEqual(i + 1, GetField(cards[i], "Order"));
+                int start = testimony[i].IndexOf('“');
+                int end = testimony[i].LastIndexOf('”');
+                Assert.GreaterOrEqual(start, 0);
+                Assert.Greater(end, start + 1);
+                string quote = testimony[i].Substring(start + 1, end - start - 1);
+                string card = GetStr(cards[i], "Text");
+                Assert.AreEqual(i == 1 ? quote.Replace("……", "") : quote,
+                                i == 1 ? card.Replace("……", "") : card);
+            }
 
             // Q01 干扰卡 SlotId 必须为空
             var q01 = Call(_tContents, "For", new[] { typeof(string) }, "Q01");
-            var plain = Arr(q01, "Cards").Cast<object>().First(c => GetStr(c, "Text") == "普通的蛋");
+            var plain = Arr(q01, "Cards").Cast<object>().Single(c => GetStr(c, "Id") == "plain_egg");
             Assert.IsNull(GetStr(plain, "SlotId"), "普通的蛋应为干扰卡，SlotId 留空");
 
             // Q13 第一槽容量 2（一槽多卡）

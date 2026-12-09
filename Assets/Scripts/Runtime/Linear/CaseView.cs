@@ -76,8 +76,8 @@ namespace EggRescue
             }
             if(paper!=null){paper.gameObject.SetActive(false);UnityEngine.Object.Destroy(paper.gameObject);}
             paper=Panel(shade,"Paper",0,0,914,610,Paper);
-            Label(paper,"Heading",-65,260,680,48,30,title,false);
-            Button(paper,"收起",386,260,95,38,()=>{Close();owner.Release();});
+            Label(paper,"Heading",-65,260,680,48,30,GameLocale.Line(title),false);
+            Button(paper,GameLocale.Line("收起"),386,260,95,38,()=>{Close();owner.Release();});
         }
         void Close()
         {
@@ -90,16 +90,21 @@ namespace EggRescue
         {
             bool shop=actions.Exists(a=>a.price>0);
             Sheet(shop?"墙缝货单":"想问些什么？");
-            string hint=shop?"随身奶酪　"+GameState.GetInt("CheeseCount")+" 块":"选一个话题。";
+            string hint=shop
+                ? string.Format(GameLocale.Line("随身奶酪　{0} 块"),GameState.GetInt("CheeseCount"))
+                : GameLocale.Line("选一个话题。");
             if(shop && LinearCase.Done("chicksMonster") && !LinearCase.Done("frogWords")) {
-                if(actions.Exists(a=>a.id=="mouseChicks")) hint+="　问昨晚那几只小鸡？一块。";
-                if(actions.Exists(a=>a.id=="mouseSound")) hint+="　想听听那声怪叫？五块。";
+                string gap=GameLocale.IsEnglish?" ":"　";
+                if(actions.Exists(a=>a.id=="mouseChicks")) hint+=gap+GameLocale.Line("问昨晚那几只小鸡？一块。");
+                if(actions.Exists(a=>a.id=="mouseSound")) hint+=gap+GameLocale.Line("想听听那声怪叫？五块。");
             }
             Label(paper,"Hint",0,192,800,44,18,hint,false);
             int i=0;
             foreach(var item in actions)
             {
-                var a=item;string name=a.label+(a.price>0?"　·　"+a.price+" 块":"");
+                var a=item;
+                string name=GameLocale.Line(a.label);
+                if(a.price>0) name=string.Format(GameLocale.Line("{0}　·　{1} 块"),name,a.price);
                 Button(paper,name,0,129-i++*52,790,44,()=>{
                     if(a.price>0) Confirm(a);else{Close();owner.Begin(a);}
                 },a.price<=GameState.GetInt("CheeseCount"));
@@ -109,28 +114,28 @@ namespace EggRescue
         {
             Sheet("向鼠兄弟购买消息");
             if(a.id=="paidFrog") {
-                Label(paper,"Offer",0,156,780,55,19,"鼠哥　只不过放我们这儿——保管费八块奶酪碎，公道价。",true);
+                Label(paper,"Offer",0,156,780,55,19,GameLocale.Speech("鼠哥","只不过放我们这儿——保管费八块奶酪碎，公道价。","　"),true);
                 if(!LinearCase.Done("feeOffered")){LinearCase.Mark("feeOffered");SaveService.Save();}
             }
-            Label(paper,"Item",0,64,750,90,29,a.label,true);
-            Label(paper,"Price",0,-12,750,58,20,"花 "+a.price+" 块奶酪，买下后可在手帐中重读。",true);
-            Button(paper,"确认购买",-120,-119,205,58,()=>{Close();owner.Begin(a);});
-            Button(paper,"先不买",120,-119,205,58,()=>{Close();owner.Release();});
+            Label(paper,"Item",0,64,750,90,29,GameLocale.Line(a.label),true);
+            Label(paper,"Price",0,-12,750,58,20,string.Format(GameLocale.Line("花 {0} 块奶酪，买下后可在手帐中重读。"),a.price),true);
+            Button(paper,GameLocale.Line("确认购买"),-120,-119,205,58,()=>{Close();owner.Begin(a);});
+            Button(paper,GameLocale.Line("先不买"),120,-119,205,58,()=>{Close();owner.Release();});
         }
         internal void Retry(Action retry,Action shortcut)
         {
             Sheet("池边");
-            Button(paper,"再听它说一次",0,75,540,56,()=>{Close();retry();});
-            if(LinearCase.Done("paidFrog"))Button(paper,"换个说法",0,6,540,56,()=>{Close();shortcut();});
-            Button(paper,"我先把话听完。",0,-68,540,56,()=>{Close();owner.Release();});
+            Button(paper,GameLocale.Line("再听它说一次"),0,75,540,56,()=>{Close();retry();});
+            if(LinearCase.Done("paidFrog"))Button(paper,GameLocale.Line("换个说法"),0,6,540,56,()=>{Close();shortcut();});
+            Button(paper,GameLocale.Line("我先把话听完。"),0,-68,540,56,()=>{Close();owner.Release();});
         }
         public void Question(CaseAction a,Action<int> answer)
         {
             Sheet("池塘边的谈话");
-            Label(paper,"Question",0,132,790,100,24,a.question??a.label,true);
+            Label(paper,"Question",0,132,790,100,24,GameLocale.Line(a.question??a.label),true);
             for(int i=0;i<a.answers.Length;i++)
             {
-                int selected=i;Button(paper,a.answers[i],0,32-i*71,740,60,()=>{Close();answer(selected);});
+                int selected=i;Button(paper,GameLocale.Line(a.answers[i]),0,32-i*71,740,60,()=>{Close();answer(selected);});
             }
         }
     }

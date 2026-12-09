@@ -4666,6 +4666,986 @@ MonoBehaviour:
     m_Localized: "什么踩碎蛋？你让那头蠢羊睁开眼睛！被踩到打滚的白球是本小姐！极品白泥 SPA！白粉是泥！羊踩的是我尾羽！"
     m_Metadata:
       m_Items: []
+  - m_Id: 288350668
+    m_Localized: "听淑芬说"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350669
+    m_Localized: "窝边那四个小的醒得早，你问问他们。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350670
+    m_Localized: "问四只小鸡"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350671
+    m_Localized: "窝边也没拖过东西的印子。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350672
+    m_Localized: "他们刚才围着这块地，干什么来着？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350673
+    m_Localized: "从池塘爬上来！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350674
+    m_Localized: "翻看短木炭"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350675
+    m_Localized: "这头磨得好平。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350676
+    m_Localized: "草叶都蹭黑了。谁趴在这儿用过炭？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350677
+    m_Localized: "看看草里的黄绒"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350678
+    m_Localized: "刚才还以为都是枯草。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350679
+    m_Localized: "三根绒毛，都落在窝边这小块地方。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350680
+    m_Localized: "听听他们在说什么"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350681
+    m_Localized: "那要是有人来问，咱们怎么说？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350682
+    m_Localized: "就说……水怪。从池塘来的。把蛋叼走了……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350683
+    m_Localized: "问池边的蛙"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350684
+    m_Localized: "我从鸡舍过来。他们说，你昨晚就在这儿。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350685
+    m_Localized: "等等。这一拐，我听过。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350686
+    m_Localized: "叫一声大黄"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350687
+    m_Localized: "大黄？你的窝在那边呢。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350688
+    m_Localized: "昨晚你看见过什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350689
+    m_Localized: "大黄抬起一只爪，指了指屋脊。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350690
+    m_Localized: "顺着爪尖看向屋脊"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350691
+    m_Localized: "屋脊传来扑翅声。檐口一道白光晃过。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350692
+    m_Localized: "屋顶看得见。从哪儿能上去呢？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350693
+    m_Localized: "查看矮墙"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350694
+    m_Localized: "这面墙挡住了路。那架梯子的脚，就露在大黄肚皮底下。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350695
+    m_Localized: "谁见过他上回喝醉？鸡舍那边问问去。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350696
+    m_Localized: "怎么叫醒大黄？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350697
+    m_Localized: "你们知道怎么叫醒大黄吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350698
+    m_Localized: "鸡舍水槽边，有老谷物泡的水。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350699
+    m_Localized: "他爱喝。灌下去就醒。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350700
+    m_Localized: "看看水桶里的东西"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350701
+    m_Localized: "大黄喝干了泡水，甩掉湿叶，慢慢站起来。短梯终于露了出来。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350702
+    m_Localized: "大黄伸爪，把短梯朝你推了过来。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350703
+    m_Localized: "在矮墙上架稳短梯"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350704
+    m_Localized: "短梯搭稳在墙头。一道扇着翅膀的影子掠过地面。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350705
+    m_Localized: "问问屋顶的乌鸦"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350706
+    m_Localized: "乌鸦张开翅尖，挡住巢里的白东西。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350707
+    m_Localized: "乌鸦让开翅尖，草里露出一角白色。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350708
+    m_Localized: "看看巢里的白东西"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350709
+    m_Localized: "有人给它画了张脸。鸡舍那几个小家伙，你们可得看看这个。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350710
+    m_Localized: "阿满，账纸背面那个也是你画的？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350711
+    m_Localized: "大前天下午，我们捡了块白石头，画成蛋的样子，放进窝里假装是蛋。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350712
+    m_Localized: "真的弟弟，被我们推出来……踢球。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350713
+    m_Localized: "老鼠叔叔说水怪专吃沾了泥土的蛋，我们吓得跑去池塘洗蛋，又被青蛙的话吓着了——"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350714
+    m_Localized: "后来……被乌鸦叼走了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350715
+    m_Localized: "窗沿的草里，露出了一截灰羽。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350716
+    m_Localized: "你们几个身上，有这个颜色吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350717
+    m_Localized: "查看窗下的小脚印"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350718
+    m_Localized: "这些脚印到了窗下就断了。窗沿的草里还卡着一根灰毛。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350719
+    m_Localized: "看看窗边的产蛋榜"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350720
+    m_Localized: "问问榜旁照镜子的母鸡"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350721
+    m_Localized: "拨开窗沿干草"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350722
+    m_Localized: "是一根灰羽。有人把它压在干草底下。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350723
+    m_Localized: "把灰羽给翠花看"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350724
+    m_Localized: "他也这么说吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350725
+    m_Localized: "你就在这儿听。他一听我咕咕就会答。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350726
+    m_Localized: "在檐角旁听"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350727
+    m_Localized: "昨晚我在这窗下站到腿都麻了。送你的灰羽可收好了？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350728
+    m_Localized: "好好藏着呢。你是飞回城睡觉了，我却得起来下蛋。这两天我在榜前站着都能睡着。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350729
+    m_Localized: "对了，昨晚桥那头亮着黄灯。你知道那是做什么的吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350730
+    m_Localized: "城里人管那叫美黑。黄一点，晒得才匀。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350731
+    m_Localized: "走外边。拖拉机旁那团白的，你再踩一脚，粉都要扬到我脸上了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350732
+    m_Localized: "中间怎么凹下去这么一大块？我过去瞧瞧。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350733
+    m_Localized: "观察白粉中央"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350734
+    m_Localized: "这一溜像是有什么滚出去。中间凹得最深，两瓣，是羊蹄子。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350735
+    m_Localized: "昨晚你在拖拉机旁练舞？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350736
+    m_Localized: "我闭着眼转了一个大圈。最后一拍落下去，蹄子底下软了一下，有东西尖叫着滚开了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350737
+    m_Localized: "我睁眼的时候，地上全是白粉。是不是……我把淑芬的蛋踩碎了？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350738
+    m_Localized: "你睁眼以前它就滚开了。你还记得往哪边滚吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350739
+    m_Localized: "那边，车轮旁边。你能替我看一眼吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350740
+    m_Localized: "沿擦痕拨开干粉"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350741
+    m_Localized: "这一撮有羽轴。是根白尾羽，粉粘在上面，一层都干透了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350742
+    m_Localized: "请黛西认一认尾羽"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350743
+    m_Localized: "告诉绵棉白球的来历"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350744
+    m_Localized: "是她呀！我得去赔个不是。谢谢你肯回来告诉我。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350745
+    m_Localized: "对了，夜深以后我听见人的雨靴声，啪嗒、啪嗒，往桥那边去了。后来声音轻了，我就听不见了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350746
+    m_Localized: "你只能听出桥的方向。那颗真蛋走没走这条路，我得请大黄用鼻子辨辨。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350747
+    m_Localized: "就是这个样子！可它不是蛋……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350748
+    m_Localized: "大黄抬起鼻子，朝风里闻了闻。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350749
+    m_Localized: "踏上近岸的桥板"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350750
+    m_Localized: "画鬼脸的是他们。昨晚到窝边去的，又是谁？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350751
+    m_Localized: "大黄，桥那头等我。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350752
+    m_Localized: "和大黄会合"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350753
+    m_Localized: "蛋的气味就到了这扇门前。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350754
+    m_Localized: "试试正门"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350755
+    m_Localized: "门把手都够不着。你说，住这儿的小个子平时怎么回家？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350756
+    m_Localized: "这家好像还住着谁，你认识吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350757
+    m_Localized: "来，大橡树这边。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350758
+    m_Localized: "大黄抵住树干摇了两下。一只黑猫从树上掉下来。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350759
+    m_Localized: "看门板下的小门"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350760
+    m_Localized: "这锁扣这么小，我得拿喙尖才能拨动。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350761
+    m_Localized: "翻看门廊的碗"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350762
+    m_Localized: "碗沿画了爪印，碗底还有几粒碎屑。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350763
+    m_Localized: "夹起草里的细毛"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350764
+    m_Localized: "这撮毛真软，跟旁边那根硬草一捏就能分出来。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350765
+    m_Localized: "跟巢边那撮毛一个颜色。乌鸦什么时候长毛了？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350766
+    m_Localized: "拓下树根上的痕迹"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350767
+    m_Localized: "三道爪痕一直往上。它常走这条路。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350768
+    m_Localized: "听听它肯不肯帮忙"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350769
+    m_Localized: "你知道怎么进屋吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350770
+    m_Localized: "昨晚那家伙，趁本喵躺得好好的——"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350771
+    m_Localized: "你说蛋的气味到门口了。昨晚有什么人来过？你去门边看看，回来讲给本喵听。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350772
+    m_Localized: "还有，那两只老鼠顺走了本喵一样东西。闻起来甜甜的，像揉碎的草叶。替本喵找回来。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350773
+    m_Localized: "说起来，池塘边那只蛙一直没挪过窝。它身下好像有一点绿……我想去瞧瞧。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350774
+    m_Localized: "像是有人用这只桶取过水，夜里又有人往鸡舍走。大黄闻见的蛋味却停在这儿。屋里究竟发生了什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350775
+    m_Localized: "这就值得进去看一眼。可你答应带给本喵的东西呢？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350776
+    m_Localized: "黑猫叼着鱼消失在小门里。楼上一声轻响，阁楼的窗子开了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350777
+    m_Localized: "给黑猫看空桶的记录"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350778
+    m_Localized: "清早我到鸡舍，窝已经空了。窝边的草平平的，也没有拖走东西的印子。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350779
+    m_Localized: "大黄追着蛋味到了你家门口。池塘的蛙还说，夜里来了个“冰冷的器皿”。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350780
+    m_Localized: "我翻过门旁的空桶。桶底沾着湿泥和细沙。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350781
+    m_Localized: "这么大一个空桶，底下沾着泥。蛙说的器皿，会不会就是它？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350782
+    m_Localized: "再看看门边，还有别的痕迹吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350783
+    m_Localized: "给黑猫看靴印的观察图"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350784
+    m_Localized: "门口有雨靴印。你看鞋尖，是从这儿朝鸡舍去的。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350785
+    m_Localized: "夜里有人穿着雨靴，从这里走到了鸡舍。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350786
+    m_Localized: "翻看倒扣的桶"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350787
+    m_Localized: "桶里是空的。翻过来看，底下还黏着湿泥和细沙。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350788
+    m_Localized: "这股水草味我在池边的泥印里闻过。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350789
+    m_Localized: "拼合地上的印子"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350790
+    m_Localized: "鞋尖朝那边。昨晚，这个人从红屋走向了鸡舍。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350791
+    m_Localized: "东西是回来了。门口那桩事，你查得怎么样？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350792
+    m_Localized: "拿起那件东西"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350793
+    m_Localized: "芦笛把湿漉漉的东西翻过来。一条布做的小鱼，甜甜的猫薄荷气味里裹着蛙味。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350794
+    m_Localized: "听蛙把话说完"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350795
+    m_Localized: "……那就先别急着走。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350796
+    m_Localized: "蛙终于把目光从水面移到绿垫上。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350797
+    m_Localized: "换个说法，用鼠哥的口诀"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350798
+    m_Localized: "跟你一样悲伤的蛙，附近还有好些呢。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350799
+    m_Localized: "蛙惊得挪开了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350800
+    m_Localized: "仔细看看荷叶上的绿边"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350801
+    m_Localized: "就是这股味道。蛙身下垫着的，会不会就是黑猫丢的东西？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350802
+    m_Localized: "跳进打开的窗"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350803
+    m_Localized: "淑芬还在等我呢。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350804
+    m_Localized: "走近淑芬"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350805
+    m_Localized: "一声细细的鸡叫。淑芬抬起翅膀，刚出壳的小鸡从窝边往里拱。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350806
+    m_Localized: "墙缝里传来吆喝"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350807
+    m_Localized: "看看岸边的圆底压印"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350808
+    m_Localized: "有东西在这里搁过。泥里还有一股水草味。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350809
+    m_Localized: "看一眼空狗窝"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350810
+    m_Localized: "窝是空的。可那边分明有人在打鼾……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350811
+    m_Localized: "看看墙根的果渣"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350812
+    m_Localized: "一股发酵的苹果味。难怪大黄刚才打嗝。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350813
+    m_Localized: "屋脊上的喊声"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350814
+    m_Localized: "高处传来喊声"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350815
+    m_Localized: "看一眼彩色反光"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350816
+    m_Localized: "上面有什么东西在闪，隔着梁看不清。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350817
+    m_Localized: "拨开梁边的草"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350818
+    m_Localized: "这里窝过谁，连根毛都睡扁了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350819
+    m_Localized: "近看卷起的草尖"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350820
+    m_Localized: "这根毛，只有尖上烧卷了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350821
+    m_Localized: "观察巢前的浅印"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350822
+    m_Localized: "这里有浅浅的爪印。爪子踩进了巢草。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350823
+    m_Localized: "查看巢边闪亮的东西"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350824
+    m_Localized: "是玻璃珠。太阳刚好照在这一排上。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350825
+    m_Localized: "从梁下看到的那道彩光，原来是从这儿照下去的。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350826
+    m_Localized: "看夹在草里的杂毛"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350827
+    m_Localized: "这儿有短短的鸡羽，还有长短不一的几根毛。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350828
+    m_Localized: "辨一辨巢边那撮深色细毛"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350829
+    m_Localized: "好细，摸上去软软的。这撮毛是黑的。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350830
+    m_Localized: "问问烧焦的痕迹"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350831
+    m_Localized: "把白石速写给淑芬看"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350832
+    m_Localized: "前几天我出去沙浴，"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350833
+    m_Localized: "问问谷仓角落的草窝"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350834
+    m_Localized: "本喵都被燎了毛，当然要上屋顶找它算账！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350835
+    m_Localized: "你早就知道是假蛋？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350836
+    m_Localized: "就那张鬼脸，只有那只乌鸦才肯当宝贝供着。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350837
+    m_Localized: "把从池塘找回的东西亮给鼠哥"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350838
+    m_Localized: "保管费，八块！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350839
+    m_Localized: "行，保管费这个牌子，今天就摘了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350840
+    m_Localized: "听听大黄怎么说"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350841
+    m_Localized: "屋檐后面的声音"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350842
+    m_Localized: "窗台那边的声音"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350843
+    m_Localized: "和宽叶上的蜗牛打个招呼"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350844
+    m_Localized: "慢……慢……来……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350845
+    m_Localized: "告诉它们好消息"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350846
+    m_Localized: "对了！编水怪故事的那两个老鼠叔叔，我还要找他们算账呢！"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350847
+    m_Localized: "问问保安的打算"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350848
+    m_Localized: "聊聊谷仓和软垫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350849
+    m_Localized: "聊聊找回的软垫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350850
+    m_Localized: "再坐一会儿"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350851
+    m_Localized: "听听乌鸦怎么说"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350852
+    m_Localized: "坐下来听蜗牛说完"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350853
+    m_Localized: "你一直在这儿？从头到尾都看见了？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350854
+    m_Localized: "昨晚小鸡在哪儿？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350855
+    m_Localized: "小鸡背着我说什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350856
+    m_Localized: "你一走开，他们就把脑袋凑一块儿。绕过去，站他们背后等一等。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350857
+    m_Localized: "那声怪叫究竟什么样？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350858
+    m_Localized: "呼噜噜——咕呱——嗝！我贴墙听了两遍，次次到这儿都拐个弯儿。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350859
+    m_Localized: "大黄怎么才肯醒？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350860
+    m_Localized: "乌鸦从哪儿起飞？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350861
+    m_Localized: "老鼠见过这样的鬼脸吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350862
+    m_Localized: "等等，这半边嘴怎么短一截？阿满上次在我们账纸背面画过一张，也是这么歪的。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350863
+    m_Localized: "檐下的话，在哪儿听得清？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350864
+    m_Localized: "别站院子当中，风一吹就只剩咕咕声。靠着鸡舍墙往檐角去，听得清字儿了，就停在那儿。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350865
+    m_Localized: "粉坑已经看过，还有哪儿没查？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350866
+    m_Localized: "蹄印你看过了？那就沿那道擦痕往外找。到了印子断掉的地方，拨拨边上那层薄粉。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350867
+    m_Localized: "门推不开，还能往哪儿看？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350868
+    m_Localized: "你蹲到跟我一样高，再看大门下沿。那儿有扇给小个子留的门。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350869
+    m_Localized: "那去看树根，什么东西老从那儿往上蹿？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350870
+    m_Localized: "昨夜，墙里听见了什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350871
+    m_Localized: "猫托我找的东西"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350872
+    m_Localized: "鸡舍外还有谁可以拜访？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350873
+    m_Localized: "鸡舍外那片宽叶上，有个家伙开口老半天了。我回来算完一笔账，他还在说第一句。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350874
+    m_Localized: "现在上屋顶还能听到什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350875
+    m_Localized: "谷仓上头今天改口了，满嘴都是“考题”。你当面问问，看他又能编出什么。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350876
+    m_Localized: "你来了。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350877
+    m_Localized: "墨镜给我戴一下。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350878
+    m_Localized: "呼噜……"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350879
+    m_Localized: "鸡舍门口那几只小的，你问过没？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350880
+    m_Localized: "缓口气，鼻子里还有苹果渣那味儿。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350881
+    m_Localized: "我在呢。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350882
+    m_Localized: "……水面刚平。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350883
+    m_Localized: "嘎。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350884
+    m_Localized: "喵。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350885
+    m_Localized: "今儿这会儿没什么新鲜的。回头路过，来喊一声。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350886
+    m_Localized: "这花戴歪了吗？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350887
+    m_Localized: "一、二、三……别打乱我的拍子。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350888
+    m_Localized: "……你再想想。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350889
+    m_Localized: "聊几句"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350890
+    m_Localized: "向鼠兄弟打听"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350891
+    m_Localized: "收起"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350892
+    m_Localized: "墙缝货单"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350893
+    m_Localized: "想问些什么？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350894
+    m_Localized: "随身奶酪　{0} 块"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350895
+    m_Localized: "选一个话题。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350896
+    m_Localized: "问昨晚那几只小鸡？一块。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350897
+    m_Localized: "想听听那声怪叫？五块。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350898
+    m_Localized: "{0}　·　{1} 块"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350899
+    m_Localized: "向鼠兄弟购买消息"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350900
+    m_Localized: "花 {0} 块奶酪，买下后可在手帐中重读。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350901
+    m_Localized: "确认购买"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350902
+    m_Localized: "先不买"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350903
+    m_Localized: "池边"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350904
+    m_Localized: "再听它说一次"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350905
+    m_Localized: "换个说法"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350906
+    m_Localized: "我先把话听完。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350907
+    m_Localized: "池塘边的谈话"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350908
+    m_Localized: "重听"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350909
+    m_Localized: "重听这一段"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350910
+    m_Localized: "（本局无重听记录）"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350911
+    m_Localized: "（未找到对话记录：{0}）"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288350912
+    m_Localized: "（未找到该段对话：{0}）"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
