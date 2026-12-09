@@ -89,9 +89,24 @@ namespace EggRescue.MiniGame.Boards
                 var rect = MiniGameUIKit.Panel(Body, "Item_" + spec.Id,
                     MiniGameTheme.Alpha(new Color(0.86f, 0.72f, 0.42f), 1f), 36f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, ItemSize);
-                var label = MiniGameUIKit.Label(rect, "Text", 18f, MiniGameTheme.Deep);
-                MiniGameUIKit.Stretch(label.rectTransform);
-                label.text = spec.Label;
+
+                // 任务表单第 3 项 / 19 文档 §11.2「被夹起的图形放大，便于辨认轮廓」：
+                // 有目标贴图就铺一张，夹起后放大显示；无贴图仍用色块 + 文字占位。
+                if (!string.IsNullOrEmpty(spec.SpritePath) && Resources.Load<Sprite>(spec.SpritePath) != null)
+                {
+                    var art = MiniGameUIKit.SpriteArt(rect, "Art", spec.SpritePath, Color.white);
+                    MiniGameUIKit.Stretch(art);
+                    var nameTag = MiniGameUIKit.Label(rect, "Text", 16f, MiniGameTheme.Deep);
+                    MiniGameUIKit.Place(nameTag.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+                        new Vector2(0f, 2f), new Vector2(ItemSize.x, 26f));
+                    nameTag.text = spec.Label;
+                }
+                else
+                {
+                    var label = MiniGameUIKit.Label(rect, "Text", 18f, MiniGameTheme.Deep);
+                    MiniGameUIKit.Stretch(label.rectTransform);
+                    label.text = spec.Label;
+                }
 
                 var piece = AddPiece(spec.Id, rect, home, null, 0.04f);
                 piece.Handle.MaxTilt = 6f;          // 挂在镊尖上的 ±6° 摆动（§11.4）
@@ -117,15 +132,24 @@ namespace EggRescue.MiniGame.Boards
             _tweezer.gameObject.SetActive(false);
 
             Judge.Total = Mode == JudgeMode.Step ? 2 : Mathf.Max(1, _items.Count);
+            Judge.Mode = Mode;   // 基类默认给 Discrete，这里同步成 Def 的 Mode（Q03=Count / Q16=Step）
         }
 
         // ---------------- 手势 ----------------
+
+        /// <summary>夹起 / 放入观察区后的检视放大倍数（19 文档 §11.2：便于辨认轮廓）。</summary>
+        const float InspectScale = 1.9f;
 
         protected override void OnCarryBegin(Vector2 local)
         {
             _tweezer.gameObject.SetActive(true);
             _tweezer.anchoredPosition = local;
             _lastPointerX = Input.mousePosition.x;
+
+            // 夹起的图形放大：盖过基类 BeginCarry 的 PickScale(1.04)。
+            if (CarryingPiece != null && CarryingPiece.Rect != null)
+                SpringReturn.ScaleTo(this, CarryingPiece.Rect, 1f, InspectScale,
+                    MiniGameMotion.PickDuration);
 
             // Step 模式：夹起就是 1/2
             if (Mode == JudgeMode.Step) Judge.SetDone(1);
@@ -149,11 +173,25 @@ namespace EggRescue.MiniGame.Boards
             item.Piece.Placed = true;
             item.Piece.Handle.SyncTo(home);
 
+            // 任务表单 5：Count 模式（Q03）不能在这里自己 Advance。
+            // 基类 ReleaseCarry 在 OnDrop 返回 true → OnJudge() 返回 Pass 后还会 Judge.Advance() 一次，
+            // 之前这里再 Advance 一次 = 每根绒毛算两根，导致放 2 根就 3/3 完成。
+            // 现在 Count 模式只认基类那唯一一次推进；Step 模式（Q16）走两阶段 SetDone，不受影响。
             if (Mode == JudgeMode.Step) Judge.SetDone(2);
-            else Judge.Advance();
+
+            // 落入观察盘后维持放大检视：基类紧接着会把 scale 补间回 1f，
+            // 这里起一个协程在补间结束后再放大回去，保证「盘里的绒毛是放大的」。
+            StartCoroutine(KeepInspectScale(item.Rect));
 
             PaintRail(item, true);
             return true;
+        }
+
+        System.Collections.IEnumerator KeepInspectScale(RectTransform rect)
+        {
+            // 等基类的 PickScale→1f 补间跑完再覆盖，否则会被它拽回去。
+            yield return new WaitForSecondsRealtime(MiniGameMotion.PickDuration + 0.02f);
+            if (rect != null) rect.localScale = Vector3.one * InspectScale;
         }
 
         protected override void OnReject(DropTarget target, CarryHandle handle)
@@ -287,6 +325,7 @@ namespace EggRescue.MiniGame.Boards
                 item.Piece.HomePos = home;
                 item.Piece.Placed = true;
                 item.Piece.Handle.SyncTo(home);
+                if (item.Rect != null) item.Rect.localScale = Vector3.one * InspectScale;
                 PaintRail(item, true);
             }
         }

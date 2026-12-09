@@ -38,15 +38,13 @@ namespace EggRescue.Tests.PlayMode
             Assert.IsNotNull(_tHost, "MiniGameHost 类型未找到");
 
             // 确保没有上一局残留
-            CloseAnyGame();
-            yield return null;
+            yield return CloseAnyGame();
         }
 
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            CloseAnyGame();
-            yield return null;
+            yield return CloseAnyGame();
         }
 
         [UnityTest]
@@ -141,12 +139,23 @@ namespace EggRescue.Tests.PlayMode
             return _tRunner.GetField("_board", Inst).GetValue(runner);
         }
 
-        void CloseAnyGame()
+        System.Collections.IEnumerator CloseAnyGame()
         {
             var isOpen = (bool)_tHost.GetProperty("IsOpen", Stat).GetValue(null, null);
-            if (!isOpen) return;
+            if (!isOpen) yield break;
             var close = _tHost.GetMethod("Close", Stat);
             close.Invoke(null, null);
+            // Close 走异步 FadeOut -> FinishTeardown 才销毁 CanvasGroup。
+            // 必须等到 IsOpen 变 false 且销毁落地，否则残留协程会在下一个测试
+            // 期间销毁 CanvasGroup，LogAssert 报 MissingReferenceException。
+            var w = 0f;
+            while ((bool)_tHost.GetProperty("IsOpen", Stat).GetValue(null, null) && w < 3f)
+            {
+                w += 0.05f;
+                yield return new UnityEngine.WaitForSecondsRealtime(0.05f);
+            }
+            yield return null;
+            yield return null;
         }
 
         static string GetStr(object obj, string field)

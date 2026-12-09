@@ -121,6 +121,7 @@ namespace EggRescue.MiniGame
         Action _onReturn;
         float _prevTimeScale = 1f;
         bool _closing;
+        bool _dialogueWasHidden;
 
         public bool IsOpen { get { return _board != null; } }
         public string CurrentId { get { return _board != null ? _board.DefId : null; } }
@@ -169,6 +170,16 @@ namespace EggRescue.MiniGame
 
             board.OnSubmit += HandleSubmit;
             board.OnExit += HandleExit;
+
+            // 全屏小游戏期间把对白界面藏起来，否则它会和小游戏 UI 叠在一起。
+            // 只藏表现、不动对白状态机——证词局的 gate 还要在收尾时 ResumeGate 接回剧情。
+            _dialogueWasHidden = false;
+            var dialogue = EggRescue.DialogueManager.Instance;
+            if (dialogue != null && dialogue.IsDialogueActive)
+            {
+                dialogue.SetPresentationHidden(true);
+                _dialogueWasHidden = true;
+            }
 
             _root.gameObject.SetActive(true);
 
@@ -318,6 +329,15 @@ namespace EggRescue.MiniGame
 
             if (_root != null) _root.gameObject.SetActive(false);
             ReleaseLock();
+
+            // 还原对白界面，放在 callback 之前：证词局的 ResumeGate 会在 callback 里
+            // AdvanceTo/EndDialogue，那时面板必须已经可操作。
+            if (_dialogueWasHidden)
+            {
+                var dialogue = EggRescue.DialogueManager.Instance;
+                if (dialogue != null) dialogue.SetPresentationHidden(false);
+                _dialogueWasHidden = false;
+            }
 
             var callback = _onReturn;
             _onReturn = null;

@@ -215,14 +215,16 @@ namespace EggRescue.MiniGame
             // FooterText 是模板的操作说明，接在提示行前面，保持各模板的可用性。
             FooterRoot = MiniGameUIKit.Node(Root, "Footer");
             MiniGameUIKit.PlaceArt(FooterRoot, MiniGameLayout.FooterArea);
-            FooterLabel = MiniGameUIKit.Label(FooterRoot, "Text", 22f, MiniGameTheme.Deep, TextAlignmentOptions.Left);
+            FooterLabel = MiniGameUIKit.Label(FooterRoot, "Text", 20f, MiniGameTheme.Deep, TextAlignmentOptions.Left);
             FooterLabel.enableWordWrapping = true;
             FooterLabel.overflowMode = TextOverflowModes.Overflow;
             var footerRect = FooterLabel.rectTransform;
+            // 用户口径（任务表单 1）：文字只占底栏左半区，绝不侵入右侧「重听 / 提示」按钮。
+            // anchorMax.x=0.5 把文字框右边界钉在底栏中线；两行分别承载 FooterText 与提示。
             footerRect.anchorMin = Vector2.zero;
-            footerRect.anchorMax = Vector2.one;
-            footerRect.offsetMin = new Vector2(12f, 10f);
-            footerRect.offsetMax = new Vector2(-12f, -10f);
+            footerRect.anchorMax = new Vector2(0.5f, 1f);
+            footerRect.offsetMin = new Vector2(12f, 4f);
+            footerRect.offsetMax = new Vector2(-12f, -4f);
             // 底栏开局只显示模板操作说明，不显示提示文字。
             // 提示必须玩家点「提示」按钮后才出现（ShowHint 里再拼进去），
             // 不能在建骨架时就写死一级提示——那样等于没点就泄露了第一段提示。
@@ -710,12 +712,17 @@ namespace EggRescue.MiniGame
         }
 
         /// <summary>
-        /// 起手点判定。默认要求指针落在 Body 内，返回的坐标一律是 Body 局部坐标。
-        /// 需要从主区之外起手的模板（T4 从线索集拖出）覆盖它。
+        /// 起手点判定。返回的坐标一律是 Body 局部坐标。
+        /// 用户口径（任务表单）：可移动物能被拖到屏幕任意一处（主区外的背景上），
+        /// 之后还要能重新点选拖动。所以这里**不能**用 TryBodyPointer 的 Rect.Contains——
+        /// 那会在指针离开 Body 的瞬间拒绝起手，造成「拖出去就拿不回来」。
+        /// 改用不带 Contains 的全屏换算；真正「点没点中物件」交给 HitTest 逐件判定，
+        /// 点在空白处自然抓不到任何 piece，不会误触。
+        /// T4 从线索集拖出仍覆盖本方法（PointerInBodyOrRail）。
         /// </summary>
         protected virtual bool TryPickupPoint(out Vector2 local)
         {
-            return TryBodyPointer(out local);
+            return MiniGameUIKit.ScreenToLocal(Body, Input.mousePosition, out local);
         }
 
         /// <summary>默认实现：谁在最上面就拖谁。T1 的镜片、T5 的炭条需要覆盖。</summary>
@@ -983,7 +990,9 @@ namespace EggRescue.MiniGame
             // 不是给玩家的文案——二级点击只改按钮计数并触发 ApplyHint 视觉动作，不改文字。
             var displayText = Def.Hint(1);
             if (FooterLabel != null && !string.IsNullOrEmpty(displayText))
-                FooterLabel.text = string.IsNullOrEmpty(FooterText) ? displayText : (FooterText + "　｜　" + displayText);
+                // 任务表单 1：操作说明独占第一行、提示原文独占第二行，两行都在底栏左半区换行。
+                // 之前用全角「｜」拼接成一行，长提示会横穿到右侧按钮上造成遮挡。
+                FooterLabel.text = string.IsNullOrEmpty(FooterText) ? displayText : (FooterText + "\n" + displayText);
 
             var actionText = Def.Hint(_hintLevel);
             ApplyHint(_hintLevel, actionText);

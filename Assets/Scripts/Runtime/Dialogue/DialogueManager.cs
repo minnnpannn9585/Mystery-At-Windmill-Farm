@@ -98,6 +98,31 @@ namespace EggRescue
             get { return _currentId >= 0 || (dialoguePanel != null && dialoguePanel.activeSelf); }
         }
 
+        /// <summary>
+        /// 小游戏全屏期间临时藏起对白界面：只切表现层，不动 _current / _gate / 变量。
+        /// 证词局的 gate 还要靠这套状态在小游戏结束后 ResumeGate 接回剧情，
+        /// 所以绝不能在开局时调 EndDialogue（那会清 gate、断流程）。
+        /// 记录进入前的可见状态，退出时按原样还原，避免把「本来就没开的面板」误点亮。
+        /// </summary>
+        bool _presentationWasActive;
+        public void SetPresentationHidden(bool hidden)
+        {
+            if (dialoguePanel == null) return;
+            if (hidden)
+            {
+                _presentationWasActive = dialoguePanel.activeSelf;
+                dialoguePanel.SetActive(false);
+                if (playerPanel != null) playerPanel.SetActive(false);
+                if (playerNamePanel != null) playerNamePanel.SetActive(false);
+                if (npcNamePanel != null) npcNamePanel.SetActive(false);
+            }
+            else if (_presentationWasActive)
+            {
+                dialoguePanel.SetActive(true);
+                _presentationWasActive = false;
+            }
+        }
+
         void OnEnable()
         {
             GameLocale.Changed += OnLocaleChanged;

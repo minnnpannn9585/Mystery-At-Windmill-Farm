@@ -1913,13 +1913,48 @@ def build(doc):
     ], widths=[11.0, 5.0], size=9)
     body(doc, "验证结束已退回 Edit 态，编辑器保持打开、场景未保存改动未被触碰。", size=9, color=GREY)
 
+    h(doc, "20.7　第二批任务表单逐项修复（v2.19）", 2)
+    body(doc, "按用户第二批《任务表单.docx》7 项实测反馈逐项定位根因、修复并经 MCP 自检。以下问题覆盖全部模板或专项局，实现口径如下：", size=9)
+
+    h(doc, "20.7.1　进局背景三项", 3)
+    bullet(doc, "**进局隐藏对白表现层、不动状态机**：`DialogueManager.SetPresentationHidden(bool)` 只把 `dialoguePanel/playerPanel/npcNamePanel` 的 `SetActive(false)`，不调用 `EndDialogue()`——`_gate/_gatedNode` 仍保留，小游戏结束按原出口接回剧情。`MiniGameHost` 开局 `_dialogueWasHidden` 记录、收尾恢复，全 7 模板共用。")
+    bullet(doc, "**移出主区仍可拾回**：起手点判定原用 `MiniGameUIKit.TryGetLocalPoint`（带 `Rect.Contains`），物体移出主区后鼠标点返回 false、无法再次选中。改为 `MiniGameBoard.TryPickupPoint → ScreenToLocal`（无 Contains），起手只做坐标换算，命中仍由各模板 `HitTest` 逐件负责，空白处自然抓不到、不误触。")
+    bullet(doc, "**底图「一团绿」改为真实游玩画面**：`MiniGameBackdrop` 两级降采样除数 6/18→3/6、强层最终 alpha 0.55、vignette 0.22；原 6/18 把 1920 宽压到约 106px 再放大成纯色块，现能辨出石板路 / 树影 / 建筑轮廓，再适度压暗模糊。进局与出局共用同一黑底。")
+
+    h(doc, "20.7.2　专项局修复", 3)
+    bullet(doc, "**T6（Q03/Q16）夹取放大**：`MiniGameTarget` 新增 `SpritePath` + `WithSprite()`，Q03 三根黄绒毛（SP_M11）/ Q16 兽毛（SP_M12）挂 sprite；`TweezerBoard.InspectScale=1.9`，夹起放入观察区后经 `KeepInspectScale` 定格放大，便于辨认轮廓。MCP 反射验证 scale 1.34→1.90、sprite 加载成功。")
+    bullet(doc, "**T1（Q06/Q09/Q11/Q14）镜片覆盖判定**：放大镜镜片圆与目标热区相交即算覆盖，点镜片任意位置均可判定（原需精确点目标中心）；`MagnifierBoard` 用 `lensRadius + max(8, Radius)` 覆盖距。MCP 验证：距目标中心 150px 时旧判定失败、新判定 `Judge.Done` 0→1。")
+    bullet(doc, "**Q09 配图纠错**：原 `BG_B05_Pond`（池塘+青蛙）不符 19 文档 Q09 原文，改 `BG_B08_GrainSoak`——低多边形俯视石桶 + 浑浊浅黄液体 + 水面 3 粒胀谷粒 + 桶外绿叶/清水洼（不入桶），接 `Q09.BackgroundResource` 并设 Sprite。实机截图确认无青蛙。")
+    bullet(doc, "**T7 美术低多边形化**：六局背景（Q01/Q04/Q05/Q07/Q08/Q13）以实机截图为参考经 img2img + Canny 重做为低多边形卡通风；18 张卡片按 19 文档语义重做并已导入 Unity，Q08 实机截图确认乌鸦鸟嘴叼蛋 / 屋顶斜面特写 / 黄狗张嘴咬空气三处语义正确、图标透明融入卡片无白块。卡片以旧图标合成白底作 Canny 参考锁构图，denoise 0.5 / cn 0.8 只转风格，输出键控转 96×96 透明 PNG。")
+
+    h(doc, "20.7.3　Debug 与自检", 3)
+    bullet(doc, "**Q1–Q19 Debug 菜单**：`MiniGameDebugMenu` 重写为常驻左侧可折叠面板，Q01–Q19 跳局按钮网格（`JumpRoutine` 先 Close 等退出再 Open），保留 T7 加减卡；实机截图确认显示正常。")
+    bullet(doc, "**回归测试**：新增 `Assets/Tests/PlayMode/TaskForm2FixTests.cs`（5 例：模糊除数温和 / 对白隐藏 API / T6 目标 sprite / Debug 全 Q 覆盖 / T1 覆盖判定）。全套曾偶发 `CanvasGroup MissingReferenceException`，根因不在测试而在产品代码——`MiniGameBackdrop.BeginRoutine` 快速开局→退出时协程访问已销毁的 `_group`（第 135 行），加 `_group == null` 提前退出后全套 PlayMode 28/28 通过。存档退出 Play 后清理、编辑器保持打开。")
+
     h(doc, "附录 C　修订记录", 1, rule=True)
     table(doc,
           ["版本", "日期", "内容"],
           [
+              ["**v2.19**", "2026-12-09", "**第二批任务表单.docx 逐项修复**（用户实测反馈 7 项，逐项定位根因 + MCP 自检 + 回归测试）：\n"
+                            "① 进局背景三项：(a) 进小游戏时隐藏对白表现层但不改动状态机——`DialogueManager.SetPresentationHidden(bool)` 只 `SetActive(false)` 掉 `dialoguePanel/playerPanel/npcNamePanel`，不调用 `EndDialogue()`（`_gate` 仍保留供小游戏结束接回剧情），`MiniGameHost` 开局隐藏、收尾恢复；(b) 可移动物移出主控件区后无法再次点选——根因起手点用带 `Rect.Contains` 的 `TryGetLocalPoint`，移出后返回 false，`MiniGameBoard.TryPickupPoint` 改用无 Contains 的 `ScreenToLocal`，命中仍由各模板 `HitTest` 逐件负责；(c) 最下层「一团绿」——`MiniGameBackdrop` 两级降采样 6/18→3/6、强层 alpha 0.55、vignette 0.22，底图能辨出真实游玩画面再压暗模糊\n"
+                            "② 文档合并清理：技术文档 v2.18 final / 美术文档 v1.3 覆盖原件，旧口径归零，临时文件清理，覆盖前备份 `docs/_backup/`\n"
+                            "③ T6 夹取放大：`MiniGameTarget` 新增 `SpritePath` + `WithSprite()`，Q03 三根黄绒毛 / Q16 兽毛挂 sprite；`TweezerBoard` `InspectScale=1.9`，夹起并放入观察区后放大定格（`KeepInspectScale`），便于辨认轮廓。MCP 反射验证 scale 1.34→1.90\n"
+                            "④ T1 镜片覆盖判定：放大镜镜片圆与目标热区相交即算覆盖，点镜片任意位置均可判定（原需精确点目标中心）。150px 偏移场景 `Judge.Done` 0→1 验证通过\n"
+                            "⑤ Q1–Q19 Debug 菜单：`MiniGameDebugMenu` 重写为常驻左侧可折叠面板，Q01–Q19 跳局按钮网格（先 Close 再 Open），保留 T7 加减卡；实机截图确认显示\n"
+                            "⑥ Q09 配图纠错：原 `BG_B05_Pond`（池塘+青蛙）不符，改 `BG_B08_GrainSoak`——低多边形俯视石桶+浑浊浅黄液体+3 粒胀谷粒+桶外绿叶水洼，接 `Q09.BackgroundResource`，设 Sprite；实机截图确认无青蛙\n"
+                            "⑦ T7 美术低多边形化：六局背景（Q01/Q04/Q05/Q07/Q08/Q13）以实机截图为参考经 img2img+Canny 重做；18 张卡片按 19 文档语义重做并已导入 Unity 实机确认——修正「乌鸦鸟嘴叼蛋」「屋顶只需斜面特写非整栋房」「黄狗张嘴咬空气非人嘴」三处语义错误。卡片方案：旧图标合成白底作 Canny 参考锁「居中单物体+白底」构图，denoise 0.5 / cn 0.8 只转风格；输出经白底键控 + 96×96 重框。新增 `TaskForm2FixTests`（5 例：模糊除数温和 / 对白隐藏 API / T6 sprite / Debug 全 Q / T1 覆盖判定）\n"
+                            "⑧ 顺带修产品 bug：全套测试偶发 `CanvasGroup MissingReferenceException`，根因是 `MiniGameBackdrop.BeginRoutine`（进局淡入）在快速开局→退出时协程仍跑、backdrop 已被 `FinishTeardown` 销毁，第 135 行 `_group.alpha` 无 null 检查。加 `_group == null` 提前退出；全套 PlayMode 28/28 通过\n"
+                            "⑨ 自检：单类回归 5/5、全套 28/28、功能项 MCP 实机截图逐项确认；存档退出 Play 后清理、编辑器保持打开"],
+              ["**v2.18**", "2026-12-09", "**任务表单.docx 逐项修复**（用户实测反馈 6 项，逐项定位根因 + MCP 自检 + 回归测试）：\n"
+                            "① 底栏文字与按钮遮挡：`MiniGameBoard.BuildChrome` 里 `FooterLabel.rectTransform.anchorMax.x=0.5`（文字框钉在底栏左半区，字号 22→20），`ShowHint` 把「操作说明」与「提示原文」由全角「｜」拼成一行改为 `\\n` 两行——第一行 FooterText、第二行 Def.Hint(1)。Q01 点提示后实机截图确认两行都在左半区、不侵入右侧「重听/提示」按钮；全 7 模板共用此逻辑，一次修复覆盖所有任务\n"
+                            "② T7 六局底图缺失：Q01/Q04/Q05/Q07/Q08/Q13 对照《各任务板块概念图实机参考.docx》对应 Q 截图，本地 ComfyUI（FLUX 平涂卡通 LoRA + Canny）生成 6 张 `T7BG_*`（1024×576），接各局 `Content.BackgroundResource`，美术文档升 v1.3；Q01 实机截图确认底图进主区\n"
+                            "③ T7 右栏「已发现」未点亮：根因 `AddRailSlot` 返回的 Rail 只被改名、没存进 `SlotView`，`PaintSlot` 只改主区槽碰不到右栏。`SlotView` 新增 `Rail`/`RailLabel`，建板时保存引用，`PaintSlot` 同步给右栏底+字上色加勾。MCP 反射验证：放入 heart_egg 后 `Rail_wanted` 由灰棕变绿、label 加「✓」\n"
+                            "④ T3 翻转背面半透明：删去 `RotateBoard` 三处 `Alpha(Deep,0.28)` 的假透视（单物体 / 多物体 / DrawFlipFace），背面统一铺不透明米白占位 `SP_BlankView`（128×128）；用户交付第二视角概念图后替换，判定不变\n"
+                            "⑤ Q03 放 2 根就完成：根因双计——`TweezerBoard.OnDrop` 自己 `Judge.Advance()` 一次，基类 `ReleaseCarry` 在 `OnJudge` Pass 后又 Advance 一次，每根算 2 次。Count 模式改为只认基类唯一一次推进；顺带把 `Judge.Mode` 同步为 Def.Mode（基类原硬编码 Discrete）。Judge Total=3 / Mode=Count\n"
+                            "⑥ 自检：新增 `TaskFormFixTests`（4 例：六局底图可加载、SP_BlankView 可加载、Q03 Count/Total=3、Q01 槽持有 Rail 引用）；PlayMode 全套 23/23 通过；Q01 实机截图确认底图 + 底栏两行 + 右栏初始态；存档保持干净、编辑器未被关闭"],
               ["**v2.17**", "2026-11-27", "**ComfyUI 实机模板重生成素材投入 + 三个 sprite 接线字段**：\n"
                             "① 用户桌面《各任务板块概念图实机参考.docx》17 张实机截图 → 本地 ComfyUI（FLUX.1-dev fp8 + `FLUX_flat_colour_anime_v3.4` 平涂卡通 LoRA + ControlNet Union Pro Canny 锁构图）重生成 35 张正式素材并投入 `Assets/Resources/MiniGameArt/`，美术文档升 v1.2（§5.1.3）\n"
-                            "② 7 张满幅底图（`BG_B01`~`BG_B07`）接 `MiniGameContent.BackgroundResource`：Q02/Q03/Q06/Q09/Q10/Q11/Q12/Q12B/Q14/Q15/Q16/Q17/Q18/Q19 共 14 个局；T7 六局无底图口径不变\n"
+                            "② 7 张满幅底图（`BG_B01`~`BG_B07`）接 `MiniGameContent.BackgroundResource`：Q02/Q03/Q06/Q09/Q10/Q11/Q12/Q12B/Q14/Q15/Q16/Q17/Q18/Q19 共 14 个局；T7 六局底图于 v2.18 补齐\n"
                             "③ 新增两个数据字段（均 Clone 复制、留空走原占位）：`MiniGameContent.ObjectSpritePath`（T3 单物体翻转局的物件贴图，`RotateBoard.BuildSingleBoard` 有值则正反铺 sprite）；`MiniGameCard.IconPath`（T7 卡面图标，`TestimonyBoard.CreateCard` 有值则铺 sprite）。Q02 的 `FlipObjects[].SpritePath` 既可（M-04/M-15）\n"
                             "④ 已实装：Q02 底图 + 木炭 + 尾叶、Q12B 白石、Q15 食碗、Q18 水桶、Q01/Q04/Q05/Q07/Q08/Q13 共 18 张卡面图标；M-11 黄绒毛/M-12 兽毛/W-01 放大镜/W-06 镊子/M-01 草束资源已导入待各模板接线\n"
                             "⑤ MCP 验证：compile 0 warning；Q02 截图确认 B-01 底图 + 尾叶 sprite 进主区；Q01 截图确认 3 张卡显示新图标（iconsWithSprite=3）；退出 Play 后清存档\n"

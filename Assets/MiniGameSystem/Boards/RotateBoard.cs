@@ -77,6 +77,13 @@ namespace EggRescue.MiniGame.Boards
 
         bool ShowingBack { get { return _angle > 90f; } }
 
+        /// <summary>
+        /// 第二视角占位图（任务表单 4）：素材目前只有一个视角，背面统一铺这张不透明空白图，
+        /// 不再拿正面图染成半透明。用户提供第二视角概念图后，把对应 FlipObject.SpritePath /
+        /// Content.ObjectSpritePath 拆成正反两张即可（后续扩展 BackSpritePath）。
+        /// </summary>
+        const string BlankFaceResource = "MiniGameArt/SP_BlankView";
+
         protected override string FooterText { get { return "翻转 ｜ 左右拖动 · 点击细节"; } }
 
         protected override void BuildBoard()
@@ -97,24 +104,24 @@ namespace EggRescue.MiniGame.Boards
             // 物件本体只是「可按住的地方」，不做点击语义；真正的点击落在目标上
             _objectButton.onClick.AddListener(() => { });
 
-            // 两面：有正式贴图（ObjectSpritePath）就铺 sprite，否则退回纯色块占位。
+            // 两面：正面用正式贴图（ObjectSpritePath），背面**不复用正面染半透明**——
+            // 任务表单 4：第二视角素材尚未提供，统一用空白占位图（不透明）顶上，
+            // 等用户提供每个素材的第二视角概念图后再替换。之前背面 Alpha(Deep,0.28)
+            // 的「透明发暗」效果会让玩家误以为看到透视，明确删掉。
             RectTransform front, back;
             if (!string.IsNullOrEmpty(Content.ObjectSpritePath) &&
                 Resources.Load<Sprite>(Content.ObjectSpritePath) != null)
             {
                 front = MiniGameUIKit.SpriteArt(_object, "FaceFront", Content.ObjectSpritePath, Color.white);
                 MiniGameUIKit.Stretch(front);
-                back = MiniGameUIKit.SpriteArt(_object, "FaceBack", Content.ObjectSpritePath,
-                    MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.28f));
-                MiniGameUIKit.Stretch(back);
             }
             else
             {
                 front = MiniGameUIKit.Panel(_object, "FaceFront", MiniGameTheme.Cream, 20f);
                 MiniGameUIKit.Stretch(front);
-                back = MiniGameUIKit.Panel(_object, "FaceBack", MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.28f), 20f);
-                MiniGameUIKit.Stretch(back);
             }
+            back = MiniGameUIKit.SpriteArt(_object, "FaceBack", BlankFaceResource, Color.white);
+            MiniGameUIKit.Stretch(back);
 
             if (Def.Id == "Q12B")
             {
@@ -180,12 +187,12 @@ namespace EggRescue.MiniGame.Boards
 
             if (!string.IsNullOrEmpty(spec.SpritePath))
             {
-                // 有真贴图：正反各一张 SpriteArt（背面留空则复用正面）
+                // 有真贴图：正面铺正式素材，背面铺不透明空白占位（任务表单 4）。
+                // 之前背面复用正面并染 Alpha(Deep,0.28) 做出「透明发暗」的假透视，已删除。
                 var artF = MiniGameUIKit.SpriteArt(rect, "FaceFront", spec.SpritePath, Color.white);
                 MiniGameUIKit.Stretch(artF);
                 view.FaceFront = artF;
-                var artB = MiniGameUIKit.SpriteArt(rect, "FaceBack", spec.SpritePath,
-                    MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.28f));
+                var artB = MiniGameUIKit.SpriteArt(rect, "FaceBack", BlankFaceResource, Color.white);
                 MiniGameUIKit.Stretch(artB);
                 view.FaceBack = artB;
             }
@@ -213,7 +220,9 @@ namespace EggRescue.MiniGame.Boards
         /// </summary>
         RectTransform DrawFlipFace(RectTransform parent, string name, MiniGameFlipObject spec, bool back)
         {
-            var c = back ? MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.28f) : spec.Color;
+            // 任务表单 4：背面不再用 Alpha(Deep,0.28) 的半透明「透视」效果。
+            // 无正式素材时统一用不透明的纸白占位块，等第二视角概念图到位再替换。
+            var c = back ? MiniGameTheme.Cream : spec.Color;
             var radius = spec.Shape == FlipShape.Rect ? 20f : 999f;
             var panel = MiniGameUIKit.Panel(parent, name, c, radius);
             MiniGameUIKit.Stretch(panel);

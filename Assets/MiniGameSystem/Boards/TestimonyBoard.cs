@@ -19,6 +19,8 @@ namespace EggRescue.MiniGame.Boards
             public RectTransform Rect;
             public TMP_Text Name;
             public TMP_Text Mark;
+            public RectTransform Rail;   // 右栏「已发现」对应槽：任务表单 3，完成时要同步点亮
+            public TMP_Text RailLabel;
             public readonly List<string> Cards = new List<string>();
             public bool Full { get { return Cards.Count >= Mathf.Max(1, Spec.Capacity); } }
         }
@@ -116,15 +118,17 @@ namespace EggRescue.MiniGame.Boards
                 });
 
                 var rail = AddRailSlot(spec.Label, i);
-                _slots.Add(new SlotView
+                var slotView = new SlotView
                 {
                     Spec = spec,
                     Rect = rect,
                     Name = name,
                     Mark = mark,
-                    // 右栏的勾复用 Name 的颜色变化，不另建节点
-                });
+                    Rail = rail,
+                    RailLabel = rail != null ? rail.GetComponentInChildren<TMP_Text>() : null,
+                };
                 if (rail != null) rail.name = "Rail_" + spec.Id;
+                _slots.Add(slotView);
             }
 
             BuildCards();
@@ -526,20 +530,33 @@ namespace EggRescue.MiniGame.Boards
             var done = slot.Full;
             slot.Name.color = done ? MiniGameTheme.Deep : MiniGameTheme.Grey;
             slot.Mark.text = done ? "✓" : "";
+            var baseColor = Color.Lerp(
+                MiniGameTheme.NoteColor(Def != null ? Def.Template : MiniGameTemplate.Debug),
+                MiniGameTheme.Cream, 0.42f);
+            var slotColor = done
+                ? Color.Lerp(baseColor, MiniGameTheme.Green, 0.42f)
+                : filled
+                    ? Color.Lerp(baseColor, MiniGameTheme.Yellow, 0.34f)
+                    : baseColor;
             if (slot.Rect != null)
             {
                 // 槽位是梯形 TrapezoidGraphic（非 Image），按 Graphic 基类染色才能生效。
                 // 完成 / 填充态在便签主色上叠绿、黄，保持同色系而不是回到白底。
                 var graphic = slot.Rect.GetComponent<UnityEngine.UI.Graphic>();
-                var baseColor = Color.Lerp(
-                    MiniGameTheme.NoteColor(Def != null ? Def.Template : MiniGameTemplate.Debug),
-                    MiniGameTheme.Cream, 0.42f);
-                if (graphic != null)
-                    graphic.color = done
-                        ? Color.Lerp(baseColor, MiniGameTheme.Green, 0.42f)
-                        : filled
-                            ? Color.Lerp(baseColor, MiniGameTheme.Yellow, 0.34f)
-                            : baseColor;
+                if (graphic != null) graphic.color = slotColor;
+            }
+            // 任务表单 3：右栏「已发现」对应槽必须与主区槽同步点亮。
+            // 之前 AddRailSlot 的返回值只被改了名、没存引用，PaintSlot 根本碰不到它，
+            // 所以左侧卡片归位后右侧仍是一片未点亮的灰。这里底 + 字一起上色、加勾。
+            if (slot.Rail != null)
+            {
+                var railGraphic = slot.Rail.GetComponent<UnityEngine.UI.Graphic>();
+                if (railGraphic != null) railGraphic.color = slotColor;
+                if (slot.RailLabel != null)
+                {
+                    slot.RailLabel.text = done ? "✓ " + slot.Spec.Label : slot.Spec.Label;
+                    slot.RailLabel.color = done ? MiniGameTheme.Deep : MiniGameTheme.Grey;
+                }
             }
         }
 

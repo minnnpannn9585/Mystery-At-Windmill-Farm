@@ -43,7 +43,7 @@ def build(doc):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(30)
-    r = p.add_run("资源清单 · 复用筛查 · 逐项规格　v1.2（ComfyUI 实机模板重生成 · 35 张素材投入 Unity / 19 局全量接入 / 除交互目标外皆底图）")
+    r = p.add_run("资源清单 · 复用筛查 · 逐项规格　v1.4（第二批任务表单 · T7 低多边形化 / Q09 配图纠正 / 41 张素材投入 Unity / 19 局全量接入 / 除交互目标外皆底图）")
     set_run_font(r, size=12, color=MID)
 
     figure(doc, img("01-magnifier-flat.png"), 13.6,
@@ -599,9 +599,16 @@ def build(doc):
               ["前景翻转件", "`SP_M05_whitestone_Q12`、`SP_M06_bowl_Q15`、`SP_M07_bucket_Q18`", "M-05 / M-06 / M-07", "单物体 `Content.ObjectSpritePath`（新增字段）", "**已实装**"],
               ["前景工具/物证", "`SP_M11_yellowfluff_Q03`、`SP_M12_darkfur_Q16`、`SP_W01_magnifier`、`SP_W_tweezers_Q03Q16`、`SP_M01_strawbundle_Q10`", "M-11 / M-12 / W-01 / W-06 / M-01", "资源已就位，待对应模板接线", "**资源已导入**"],
               ["卡面图标", "`IC_T7_01` … `IC_T7_18`（18 张，96×96）", "T7-01~18 / Q01·Q04·Q05·Q07·Q08·Q13", "`MiniGameCard.IconPath`（新增字段），`TestimonyBoard` 有图标则铺 sprite", "**已实装**（Q01 MCP 截图确认）"],
+              ["**T7 证词局底图**（v1.3 新增）", "`T7BG_Q01_chickenyard`、`T7BG_Q04_chicks_grass`、`T7BG_Q05_chicks_closeup`、`T7BG_Q07_pond_frog`、`T7BG_Q08_barn_dog`、`T7BG_Q13_whitestone`（6 张）", "Q01 / Q04 / Q05 / Q07 / Q08 / Q13", "各局 `Content.BackgroundResource` 铺主区底图，卡片与槽浮于其上", "**已实装**（Q01 MCP 截图确认）"],
+              ["**T3 第二视角占位**（v1.3 新增）", "`SP_BlankView`（128×128 米白不透明）", "T3 翻转件背面（Q02 / Q15 / Q18 / Q12B）", "`RotateBoard` 背面统一铺此图，用户提供第二视角概念图后替换", "**已实装**"],
+              ["**T7 证词局底图低多边形重做**（v1.4）", "`T7BG_*` 6 张（覆盖为低多边形版）", "Q01 / Q04 / Q05 / Q07 / Q08 / Q13", "以实机截图为参考 img2img + Canny 图融、LoRA 降权，保留 faceted 面片贴合游戏实机风格", "**已实装**"],
+              ["**卡面图标低多边形重做**（v1.4）", "`IC_T7_01` … `IC_T7_18`（覆盖为低多边形版）", "T7-01~18", "白底单物体 + Canny 锁旧图标轮廓转低多边形；修正乌鸦鸟嘴叼蛋 / 屋顶特写 / 狗咬空气语义", "**已实装**"],
+              ["**Q09 配图纠正**（v1.4）", "`BG_B08_GrainSoak`（替换原 `BG_B05_Pond`）", "Q09 / B-08", "`Q09.BackgroundResource` 铺主区——俯视石桶 + 浑浊浅黄液体 + 3 粒胀谷粒 + 桶外绿叶水洼", "**已实装**（实机截图确认无青蛙）"],
           ],
           widths=[2.4, 4.6, 3.8, 3.4, 2.6], size=8)
-    body(doc, "生成口径：底图 1024×576（16:9）按主区等比铺满；前景白底生成后经 alpha 键控 + alpha 包围盒裁切 + 2px 透明边 + 等比 fit 到规格尺寸（透明 PNG）。卡面图标统一 96×96。T7 六局仍无背景板（§9 口径不变）。", size=9, color=GREY)
+    body(doc, "生成口径：底图 1024×576（16:9）按主区等比铺满；前景白底生成后经 alpha 键控 + alpha 包围盒裁切 + 2px 透明边 + 等比 fit 到规格尺寸（透明 PNG）。卡面图标统一 96×96。**v1.3 起 T7 六局也各有对应场景底图**（鸡舍母鸡 / 草丛小鸡 / 池塘青蛙 / 谷仓大黄狗 / 白石），按《各任务板块概念图实机参考.docx》对应 Q 截图为模板、同一 FLUX 平涂卡通 LoRA + Canny 锁构图生成；这六局不再「只有格纹纸 UI 层」。", size=9, color=GREY)
+    body(doc, "**T3 第二视角占位口径（v1.3）**：当前每件翻转素材只有一个视角的概念图。翻转到背面时**不再把正面图染成半透明**（α=0.28 的假透视会误导玩家），改为铺一张不透明米白占位图 `SP_BlankView`，明确表示「第二视角待补」。用户交付每件素材的第二视角概念图后，按 `FlipObjects[].BackSpritePath` / `Content.ObjectBackSpritePath`（后续扩展字段）替换即可，判定与进度不变。", size=9, color=GREY)
+    body(doc, "**低多边形口径（v1.4）**：当前游戏实机风格为低多边形卡通 3D（硬边面片、faceted flat shading、无渐变纹理），旧平涂 2D 素材已不贴合。T7 六局底图与 18 张卡面图标统一重做：底图以实机截图为参考走 img2img + Canny 图融、LoRA 降权保留 3D 面片；卡片以旧图标合成白底图为 Canny 参考锁住「居中单物体 + 白底」构图，denoise 0.5、cn 0.8 只转风格。语义错误项（乌鸦用鸟嘴叼蛋、屋顶只取斜面特写、黄狗张嘴咬空气非人嘴）按 19 文档修正。", size=9, color=GREY)
 
     h(doc, "5.2　四局的背景板", 2)
     body(doc, "`B-01`（稻草堆，Q02 直接用）、`B-03`（巢草，Q12）、`B-07`（室内地面门脚，Q15 / Q18 换色）。**这四局不需要单独背景**，是本模板最大的省钱点。")

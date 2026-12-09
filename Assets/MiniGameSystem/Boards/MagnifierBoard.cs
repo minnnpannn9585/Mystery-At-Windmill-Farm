@@ -109,12 +109,18 @@ namespace EggRescue.MiniGame.Boards
             TargetView best = null;
             var bestD = float.MaxValue;
 
+            // 任务表单第 6 项：判定不再要求镜心精确对准目标点。
+            // 玩家的心理模型是「我把镜片罩到那处痕迹上，再点一下镜片」——
+            // 所以只要镜片圆和目标热区有重叠（镜心距 ≤ 镜片半径 + 目标半径）就算覆盖，
+            // 触发仍是点击镜片任意位置（OnPieceClick 走这里）。
+            var lensRadius = LensSize.x * 0.5f;
             for (var i = 0; i < _targets.Count; i++)
             {
                 var t = _targets[i];
                 if (t.Confirmed) continue;
                 var d = Vector2.Distance(lensCenter, BodyPoint(t.Spec.Pos.x, t.Spec.Pos.y));
-                if (d <= t.Spec.Radius && d < bestD)
+                var cover = lensRadius + Mathf.Max(8f, t.Spec.Radius);
+                if (d <= cover && d < bestD)
                 {
                     bestD = d;
                     best = t;

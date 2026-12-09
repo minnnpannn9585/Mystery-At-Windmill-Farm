@@ -22,8 +22,11 @@ namespace EggRescue.MiniGame
     /// </summary>
     public sealed class MiniGameBackdrop : MonoBehaviour
     {
-        const int SoftDivisor = 6;
-        const int StrongDivisor = 18;
+        // 任务表单第 1(3) 项：底图要能看出「玩家真实游玩画面」，只是压暗 + 适度模糊。
+        // 原 6 / 18 两级降采样把 1920 宽压到 ~106px 再放大，糊成一团纯色（用户说的「一团绿」）。
+        // 改成 3 / 6：仍有一段由弱到强的模糊过程，但场景的建筑 / 树 / 路还辨得出来。
+        const int SoftDivisor = 3;
+        const int StrongDivisor = 6;
 
         Canvas _canvas;
         CanvasGroup _group;
@@ -92,7 +95,8 @@ namespace EggRescue.MiniGame
             _vignette = vig.GetComponent<Image>();
             _vignette.sprite = VignetteSprite();
             _vignette.type = Image.Type.Simple;
-            _vignette.color = new Color(0f, 0f, 0f, 0.40f);
+            // 压暗只留一点点边缘收拢，别把画面糊成深褐一片（任务表单第 1(3) 项）
+            _vignette.color = new Color(0f, 0f, 0f, 0.22f);
             _vignette.raycastTarget = false;
         }
 
@@ -105,6 +109,11 @@ namespace EggRescue.MiniGame
             var raw = go.GetComponent<RawImage>();
             raw.color = color;
             raw.raycastTarget = false;
+            // ScreenCapture.CaptureScreenshotIntoRenderTexture 写进 RT 的图像是上下颠倒的：
+            // RawImage 用默认 UV(0,0)-(1,1) 直接显示时，地面会跑到上方、树冠掉到下方，
+            // 玩家看到的不是「镜头被改了」就是「画面翻过来了」。这里把 V 翻转回来，
+            // 保证背景与进局前的实际画面同构图，只在上面叠模糊和压暗。
+            raw.uvRect = new Rect(0f, 1f, 1f, -1f);
             return raw;
         }
 
@@ -126,18 +135,25 @@ namespace EggRescue.MiniGame
             var t = 0f;
             while (t < duration)
             {
+                // 快速开局→退出时，本协程可能仍在跑但 backdrop 已被 FinishTeardown 销毁。
+                // 已销毁的 _group 不能用「!= null」之外的访问，否则 MissingReferenceException。
+                if (_group == null) yield break;
                 t += Time.unscaledDeltaTime;
                 var k = Mathf.Clamp01(t / duration);
                 _group.alpha = k;
 
-                // 弱模糊先上、强模糊后上 —— 视觉上就是「越来越模糊」
-                var strongK = Mathf.Clamp01((k - 0.25f) / 0.75f);
+                // 弱模糊先上、强模糊后上 —— 视觉上就是「越来越模糊」。
+                // 强层最终只到 0.55，留出较清晰的软层，场景仍可辨认（任务表单第 1(3) 项）。
+                var strongK = Mathf.Clamp01((k - 0.25f) / 0.75f) * StrongFinalAlpha;
                 if (_strong != null) _strong.color = new Color(1f, 1f, 1f, strongK);
                 yield return null;
             }
+            if (_group == null) yield break;
             _group.alpha = 1f;
-            if (_strong != null) _strong.color = Color.white;
+            if (_strong != null) _strong.color = new Color(1f, 1f, 1f, StrongFinalAlpha);
         }
+
+        const float StrongFinalAlpha = 0.55f;
 
         void HideOtherCanvases()
         {

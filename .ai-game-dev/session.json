@@ -1,0 +1,13 @@
+{
+  "pid": 35908,
+  "nonce": "6cf0070f0bd553067429bbad57ce285a",
+  "engine": "unity",
+  "mode": "headless",
+  "startedAt": "2026-11-24T08:17:34.994Z",
+  "ownedBy": "cli",
+  "hostId": "WIN-55PDO8IGLCV",
+  "processStart": "win:639311050539919617",
+  "serverUrl": "http://localhost:25764",
+  "connectionMode": "Custom",
+  "projectRoot": "D:\\1_CoreWord\\Software\\WorkBuddyMemory\\Unity项目_风车农场悬案_开发\\Mystery-At-Windmill-Farm"
+}

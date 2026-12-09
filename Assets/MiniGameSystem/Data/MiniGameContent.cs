@@ -11,6 +11,12 @@ namespace EggRescue.MiniGame
         public string Label;
         public Vector2 Pos;
         public float Radius = 60f;
+        /// <summary>
+        /// 可选：Resources 路径的目标贴图（T6 镊取局的绒毛 / 兽毛等）。
+        /// 有值时模板在目标点铺这张图，夹起后放大展示便于辨认轮廓（19 文档 §11.2）。
+        /// 留空则用色块占位。
+        /// </summary>
+        public string SpritePath;
 
         public MiniGameTarget() { }
 
@@ -20,6 +26,12 @@ namespace EggRescue.MiniGame
             Label = label;
             Pos = pos;
             Radius = radius;
+        }
+
+        public MiniGameTarget WithSprite(string spritePath)
+        {
+            SpritePath = spritePath;
+            return this;
         }
     }
 

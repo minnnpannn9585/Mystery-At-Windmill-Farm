@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace EggRescue.MiniGame
 {
@@ -101,7 +101,9 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q09()
         {
             var c = New("Q09", "E05_Trough");
-            c.BackgroundResource = "MiniGameArt/BG_B05_Pond";  // BG_B05_Pond（ComfyUI 实机模板重生成）
+            // 任务表单第 5 项：原 BG_B05_Pond 是池塘+青蛙，与 19 文档 Q09「桶内浑浊浅黄液体 + 3 粒胀谷粒」完全不符。
+            // 改为俯视谷物泡水专用底图 BG_B08_GrainSoak（低多边形卡通重做）。
+            c.BackgroundResource = "MiniGameArt/BG_B08_GrainSoak";
             c.SlotCount = 2;
             c.Targets = new[]
             {
@@ -364,9 +366,9 @@ namespace EggRescue.MiniGame
             c.SlotCount = 3;
             c.Targets = new[]
             {
-                T("fluff_1", "黄绒毛（左下）", 304f, 462f, 58f),
-                T("fluff_2", "黄绒毛（中央）", 610f, 302f, 58f),
-                T("fluff_3", "黄绒毛（右上）", 906f, 188f, 58f),
+                T("fluff_1", "黄绒毛（左下）", 304f, 462f, 58f).WithSprite("MiniGameArt/SP_M11_yellowfluff_Q03"),
+                T("fluff_2", "黄绒毛（中央）", 610f, 302f, 58f).WithSprite("MiniGameArt/SP_M11_yellowfluff_Q03"),
+                T("fluff_3", "黄绒毛（右上）", 906f, 188f, 58f).WithSprite("MiniGameArt/SP_M11_yellowfluff_Q03"),
             };
             c.Slots = new[] { S("dish", "观察盘", 986f, 126f, 262f, 262f) };
             return c;
@@ -380,7 +382,7 @@ namespace EggRescue.MiniGame
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("fur_tuft", "细软兽毛", 468f, 402f, 84f),
+                T("fur_tuft", "细软兽毛", 468f, 402f, 84f).WithSprite("MiniGameArt/SP_M12_darkfur_Q16"),
             };
             c.Slots = new[] { S("dish", "观察区", 986f, 126f, 262f, 262f) };
             return c;
@@ -392,6 +394,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q01()
         {
             var c = New("Q01", "Q01_Commission");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q01_chickenyard";
             c.ReplayModule = "shufang_01_FROM_DOC";
             c.ReplayTag = "1-A";
             c.SlotCount = 2;
@@ -413,6 +416,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q04()
         {
             var c = New("Q04", "Q04_Eavesdrop");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q04_chicks_grass";
             c.ReplayModule = "xiaojiZTT_e03_FROM_DOC";
             c.ReplayTag = "1-A";
             c.SlotCount = 3;
@@ -435,6 +439,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q05()
         {
             var c = New("Q05", "Q05_WaterMonster");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q05_chicks_closeup";
             c.ReplayModule = "xiaojiZTT_01_FROM_DOC";
             c.ReplayTag = "2-B";
             c.SlotCount = 3;
@@ -457,6 +462,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q07()
         {
             var c = New("Q07", "Q07_FrogWords");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q07_pond_frog";
             c.ReplayModule = "qingwa_01_FROM_DOC";
             c.ReplayTag = "2-D";
             c.SlotCount = 3;
@@ -479,6 +485,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q08()
         {
             var c = New("Q08", "Q08_DogEyewitness");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q08_barn_dog";
             c.ReplayModule = "dahuang_01_FROM_DOC";
             c.ReplayTag = "1-A";
             c.SlotCount = 3;
@@ -501,6 +508,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q13()
         {
             var c = New("Q13", "Q13_TwoEvents");
+            c.BackgroundResource = "MiniGameArt/T7BG_Q13_whitestone";
             c.ReplayModule = "xiaojiZTT_01_FROM_DOC";
             c.ReplayTag = "2-E";
             c.SlotCount = 3;
