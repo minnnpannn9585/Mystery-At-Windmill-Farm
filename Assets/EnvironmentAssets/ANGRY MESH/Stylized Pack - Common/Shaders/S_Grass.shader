@@ -88,6 +88,29 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 		#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
 		#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Filtering.hlsl"
 
+		// ===== 玩家挤开草（项目定制，2026-12-09）=====
+		// 由 GrassInteractionDriver 每帧写入；叶尖权重取顶点色 R（根 0 / 尖 1）。
+		float3 _GrassPushCenter;   // 玩家脚底世界坐标
+		float3 _GrassPushDir;      // 玩家水平移动方向（归一化）
+		float  _GrassPushRadius;   // 作用半径（米）
+		float  _GrassPushStrength; // 叶尖最大径向位移（米）
+		float  _GrassPushDirBias;  // 移动方向偏置 0..1
+
+		float3 GrassPlayerPushOS(float3 positionWS, float leafMask, float4x4 worldToObject)
+		{
+			float2 delta = positionWS.xz - _GrassPushCenter.xz;
+			float dist = length(delta);
+			float t = saturate(1.0 - dist / max(_GrassPushRadius, 0.001));
+			t = t * t * (3.0 - 2.0 * t); // smoothstep：边界不断裂
+			float2 radial = dist > 0.0001 ? delta / dist : float2(1.0, 0.0);
+			float2 heading = normalize(radial * (1.0 - _GrassPushDirBias)
+				+ _GrassPushDir.xz * _GrassPushDirBias + float2(0.00001, 0.0));
+			float3 pushWS = float3(heading.x, 0.0, heading.y)
+				* (t * _GrassPushStrength * leafMask);
+			// 世界位移转对象空间，地形树实例矩阵与风摆共用同一套变换。
+			return mul((float3x3)worldToObject, pushWS);
+		}
+
 		#ifndef ASE_TESS_FUNCS
 		#define ASE_TESS_FUNCS
 		float4 FixedTess( float tessValue )
@@ -547,7 +570,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -1335,7 +1359,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
 				#else
@@ -1807,7 +1832,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -2252,7 +2278,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -2742,7 +2769,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -3230,7 +3258,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -3791,7 +3820,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -4442,7 +4472,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;
@@ -4866,7 +4897,8 @@ Shader "ANGRYMESH/Stylized Pack/Grass"
 					float3 defaultVertexValue = float3(0, 0, 0);
 				#endif
 
-				float3 vertexValue = staticSwitch192_g1;
+				float3 vertexValue = staticSwitch192_g1
+					+ GrassPlayerPushOS( ase_positionWS, input.ase_color.r, GetWorldToObjectMatrix() );
 
 				#ifdef ASE_ABSOLUTE_VERTEX_POS
 					input.positionOS.xyz = vertexValue;

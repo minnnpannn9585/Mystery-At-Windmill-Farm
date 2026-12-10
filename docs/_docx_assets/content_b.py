@@ -1931,7 +1931,7 @@ def build(doc):
     bullet(doc, "**Q1–Q19 Debug 菜单**：`MiniGameDebugMenu` 重写为常驻左侧可折叠面板，Q01–Q19 跳局按钮网格（`JumpRoutine` 先 Close 等退出再 Open），保留 T7 加减卡；实机截图确认显示正常。")
     bullet(doc, "**回归测试**：`Assets/Tests/PlayMode/TaskForm2FixTests.cs` 覆盖对白隐藏 API / T6 目标 sprite / Debug 全 Q 覆盖 / T1 覆盖判定 / 压暗层形态 / T7 槽位配色 / 镊取放大时机。全套曾偶发 `CanvasGroup MissingReferenceException`，根因不在测试而在产品代码——`MiniGameBackdrop.BeginRoutine` 快速开局→退出时协程访问已销毁的 `_group`，加 `_group == null` 提前退出后全套通过。存档退出 Play 后清理、编辑器保持打开。")
 
-    h(doc, "20.8　交付后复测三项调整（v2.21）", 2)
+    h(doc, "20.8　交付后复测三项调整", 2)
     body(doc, "用户复测反馈三点，均按最终口径实现并经 MCP 实机 + 回归测试验证。", size=9)
 
     h(doc, "20.8.1　进局背景改为对话式纯 UI 遮罩", 3)
@@ -1951,10 +1951,28 @@ def build(doc):
     bullet(doc, "**Debug 菜单**：4 列网格首列 x 由 `-1.5f*(cols-1)*step` 改为 `-(cols-1)*0.5f*step + col*step`，实测 Q01 屏幕 x=-64..-38 → 17..42，Q01–Q19 全列可见可点。")
     bullet(doc, "**回归测试**：`Assets/Tests/PlayMode/TaskForm2FixTests.cs` 当前的断言覆盖压暗层形态、T7 黑底白字槽、镊取放大时机、Debug 首列可见、对白隐藏 API、T6 sprite、Q1–Q19 跳局、T1 覆盖判定。全套 PlayMode 31/31 通过；编辑器保持打开、未被私自关闭。")
 
+    h(doc, "20.9　全局音乐场与草地交互（v2.22）", 2)
+    body(doc, "用户新提两项全局玩法系统，均为可复用组件，与具体小游戏无关。两套都已实机验证并纳入回归。", size=9)
+
+    h(doc, "20.9.1　全局音乐场 MusicZone", 3)
+    bullet(doc, "**MusicZone**：`[RequireComponent(BoxCollider)]` 的纯 Trigger，默认长方体（Reset 给 4×3×4），无 Rigidbody，除 Overlap 外不产生碰撞；可在场景自由摆放、缩放。枚举 `Indoor` / `Underwater`，Scene 视图按类型画蓝/青线框。检测 `Player` 标签或 `PlayerController` 父节点进出。")
+    bullet(doc, "**室内**：BGM 声源增益平滑降到 `IndoorVolumeScale=2/3`（smoothstep + 可配 fade，默认 1.2s）；只改 `AudioSource.volume`，从不写 `AudioListener.volume`，因此全局音效设置仍是最终总闸，只改变玩家听感。")
+    bullet(doc, "**水下**：在 BGM 声源上挂 `AudioLowPassFilter`，截止频率平滑压到 `UnderwaterCutoffHz=700`、`Q=1.2` 做常规闷响；离开恢复 22000Hz。多区重叠用栈，取最后进入者生效。")
+    bullet(doc, "**MusicZoneDirector**：`RuntimeInitializeOnLoadMethod(AfterSceneLoad)` 自动建常驻对象，跨场景保留；接管 `BackgroundMusic.CurrentSource`，在 `BaseVolume` 上乘缩放系数。MCP 实测 BASE 1.000 → 室内 0.667 → 水下 cutoff 700 → 离开 1.000/22000，`AudioListener.volume` 全程 1；把 Trigger 放到玩家身上后物理步进自动把 `ActiveZoneCount` 变为 1。")
+
+    h(doc, "20.9.2　地形草被玩家挤开", 3)
+    bullet(doc, "**现状调研**：地形 detailPrototypes=0，草是 6 个 Tree Prototype（P_Grass_01/03_Summer_*，共约 12090 实例），共用 `ANGRYMESH/Stylized Pack/Grass`，GPU Instancing 绘制；mesh 顶点色 R 通道根部 0 / 叶尖 1。给每株草挂 Collider/Rigidbody 不可行。")
+    bullet(doc, "**方案**：材质顶点位移。`GrassInteractionDriver` 常驻，每帧把玩家脚底世界坐标、移动方向、半径 0.95m、强度 0.26 写进全局 Shader 参数；shader 顶点阶段按世界距离做 smoothstep 径向推开，叶尖权重取顶点色 R，与原有风摆叠加互不影响。9 个 pass（Forward/ShadowCaster/DepthOnly/DepthNormals/GBuffer 等）统一注入，保证阴影与本体一致。")
+    bullet(doc, "**验证**：MCP 实机截图对比 pushStrength 0 / 0.6 / 0.26，差异热图确认变化集中在玩家附近草丛、呈以一点为中心向外倒伏形态；默认参数下轻微分开、无穿模翻转。`grass.isSupported=True`；新增 `WorldSystemsTests`（5 例：Trigger 形态、室内 2/3 不动总音量、水下低通与恢复、草参数写入通路、shader 9 pass 注入），全套 PlayMode 36/36 通过。")
+
     h(doc, "附录 C　修订记录", 1, rule=True)
     table(doc,
           ["版本", "日期", "内容"],
           [
+              ["**v2.22**", "2026-12-10", "**全局音乐场与草地交互**（用户新提两项全局系统）：\n"
+                            "① 新增 `MusicZone`（BoxCollider 纯 Trigger，Indoor/Underwater 两型，可自由摆放缩放，无刚体无物理阻挡）+ `MusicZoneDirector`（常驻、跨场景、多区栈）：室内 BGM 平滑降到 2/3 且只改声源 volume、不碰 AudioListener.volume，全局音效设置仍是总闸；水下挂 AudioLowPassFilter 压到 700Hz，离开恢复 22000Hz。MCP 实测音量 1→0.667→1、cutoff 22000→700→22000，Trigger 物理触发生效\n"
+                            "② 草地交互：确认草是地形 Tree Prototype（12090 实例）+ ASE 共享 shader，采用材质顶点位移而非逐株物理。`GrassInteractionDriver` 每帧写玩家坐标/方向/半径到全局参数，`S_Grass.shader` 9 个 pass 统一注入径向推开函数（叶尖权重取顶点色 R），与风摆叠加。实机截图对比确认草丛向外倒伏、默认参数效果自然\n"
+                            "③ 新增 `WorldSystemsTests`（5 例覆盖 Trigger 形态/室内音量/水下低通恢复/草参数写入/shader 注入），全套 PlayMode 36/36 通过，编辑器保持打开\n"],
               ["**v2.21**", "2026-12-09", "**交付后复测三项调整**：\n"
                             "① 进局背景按用户口径改为与人物对话系统同构的纯 UI：删除 `MiniGameBackdrop` 的抓帧 / RenderTexture / 两级模糊 RawImage / vignette，只留一张 alpha 0.20 的 `Dim` 负排序画布；相机与后景一概不碰，交互前画面原样保留，只多一层压暗。MCP 实机截图与相机 transform 前后比对确认\n"
                             "② T7 待放置框改半透明黑底白字：`TestimonyBoard` 空槽 `(0,0,0,0.66)`、填充 `(0.14,0.11,0.02,0.68)`、完成 `(0.02,0.16,0.08,0.68)`，槽名纯白；右栏仍沿用便签色系。背景图透出来且文字可读，Q08 实机截图确认\n"
