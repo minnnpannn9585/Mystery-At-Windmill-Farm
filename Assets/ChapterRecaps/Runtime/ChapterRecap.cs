@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -52,6 +54,33 @@ namespace EggRescue.Recaps
         public int Solved { get; private set; }
         public Clue Current => Solved < clues.Length ? clues[Solved] : null;
         public bool Waiting => Current != null && Position >= Current.time;
+
+        // Optional A/B preview. Capture only this canvas's paper inks, never the masks or the host UI.
+        public const string CrayonShader = "Windmill/Recaps/Crayon";
+        Dictionary<Image, Material> savedInks;
+        public bool OriginalColors => savedInks != null;
+
+        public void SetOriginalColors(bool original)
+        {
+            if (original == OriginalColors || !Application.isPlaying) return;
+            if (original)
+            {
+                savedInks = new Dictionary<Image, Material>();
+                foreach (var image in GetComponentsInChildren<Image>(true))
+                {
+                    var material = image.material;
+                    if (!material || !material.shader || material.shader.name != CrayonShader) continue;
+                    savedInks.Add(image, material);
+                    image.material = null;
+                }
+            }
+            else
+            {
+                foreach (var pair in savedInks)
+                    if (pair.Key) pair.Key.material = pair.Value;
+                savedInks = null;
+            }
+        }
 
         PlayableGraph graph;
         AnimationClipPlayable strip;

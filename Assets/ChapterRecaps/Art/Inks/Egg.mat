@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Egg
+  m_Shader: {fileID: 4800000, guid: 0bef1d9f611a140cc9d586f141936ef5, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Amount: 0.91
+    - _ColorMask: 15
+    - _Grain: 1.11
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _Ink0: {r: 1, g: 0.8666667, b: 0.75686276, a: 1}
+    - _Ink1: {r: 1, g: 0.9529412, b: 0.85490197, a: 1}
+    - _Ink2: {r: 0.8509804, g: 0.23529412, b: 0.1882353, a: 1}
+    - _Ink3: {r: 0.8352941, g: 0.6509804, b: 0.47843137, a: 1}
+    - _Ink4: {r: 0.6901961, g: 0.5019608, b: 0.35686275, a: 1}
+    - _Ink5: {r: 0, g: 0, b: 0, a: 1}
+    - _Ink6: {r: 0, g: 0, b: 0, a: 1}
+    - _Ink7: {r: 0, g: 0, b: 0, a: 1}
+    - _Source0: {r: 0.95686275, g: 0.80784315, b: 0.7058824, a: 0.16862746}
+    - _Source1: {r: 0.972549, g: 0.9137255, b: 0.827451, a: 0.09019608}
+    - _Source2: {r: 0.8352941, g: 0.2509804, b: 0.1882353, a: 0.25882354}
+    - _Source3: {r: 0.80784315, g: 0.6431373, b: 0.49019608, a: 0.16862746}
+    - _Source4: {r: 0.6313726, g: 0.47058824, b: 0.3254902, a: 0.13333334}
+    - _Source5: {r: 0, g: 0, b: 0, a: 0}
+    - _Source6: {r: 0, g: 0, b: 0, a: 0}
+    - _Source7: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []

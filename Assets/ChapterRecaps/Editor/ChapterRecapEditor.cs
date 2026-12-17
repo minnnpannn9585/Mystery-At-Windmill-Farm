@@ -18,6 +18,8 @@ namespace EggRescue.Recaps
                     string status = player.IsFinished ? "放映结束" : player.Waiting ?
                         player.Current.area.name : $"播放中  {player.Position:0.00} s";
                     EditorGUI.ProgressBar(EditorGUILayout.GetControlRect(), player.Position / player.film.length, status);
+                    if (GUILayout.Button(player.OriginalColors ? "切回减色版" : "对照上一版原色"))
+                        player.SetOriginalColors(!player.OriginalColors);
                     if (GUILayout.Button("从头重播")) player.Replay();
                 }
                 else

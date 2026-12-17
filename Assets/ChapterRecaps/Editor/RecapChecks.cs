@@ -54,6 +54,18 @@ namespace EggRescue.Recaps
                 Require(player.speaker && player.click && player.backdrop && player.listener, "检查相机、监听和音效");
                 Require(player.repeat && player.hand && player.spark, "缺少重播或点击提示");
 
+                var shaders = new HashSet<Shader>();
+                foreach (var image in player.GetComponentsInChildren<Image>(true))
+                {
+                    if (!image.sprite || image.GetComponent<Mask>() ||
+                        !AssetDatabase.GetAssetPath(image.sprite).StartsWith("Assets/ChapterRecaps/Art/Paper/")) continue;
+                    var material = image.material;
+                    Require(material && material.shader && material.shader.name == ChapterRecap.CrayonShader,
+                        image.name + " / " + image.sprite.name + " 缺少剪片配色");
+                    if (shaders.Add(material.shader))
+                        Require(!ShaderUtil.ShaderHasError(material.shader), material.shader.name + " 编译失败");
+                }
+
                 float previous = -1;
                 Require(player.clues.Length > 0, "没有点击线索");
                 foreach (var cue in player.clues)
