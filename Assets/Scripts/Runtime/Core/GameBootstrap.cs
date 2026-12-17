@@ -15,6 +15,8 @@ namespace EggRescue
         static void AutoBoot()
         {
             if (SceneManager.GetActiveScene().name == GameSession.MenuSceneName) return;
+            // 直接预览章节回顾时，不创建农场玩家、手帐或存档系统。
+            if (SceneManager.GetActiveScene().path.StartsWith("Assets/ChapterRecaps/Scenes/", System.StringComparison.Ordinal)) return;
             if (FindObjectOfType<GameBootstrap>() != null) return;
             var go = new GameObject("EggRescue_Runtime");
             go.AddComponent<GameBootstrap>();
