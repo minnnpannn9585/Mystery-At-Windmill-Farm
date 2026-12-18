@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!1001 &5891943482590662779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 814872183560533831, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4965916575920653999, guid: b001156c57e214635bcc5184129693c6, type: 2}
+    - target: {fileID: 3652031728644052146, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -4701178928819098927, guid: b001156c57e214635bcc5184129693c6, type: 2}
+    - target: {fileID: 5782798991545954600, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: b001156c57e214635bcc5184129693c6, type: 2}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168358541364871817, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8425584797845770044, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6673442400565435010, guid: b001156c57e214635bcc5184129693c6, type: 2}
+    - target: {fileID: 8795537203286808627, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
+      propertyPath: m_Name
+      value: LoftOak
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5c064c32e2f93064ba0226fbc70b0520, type: 3}
