@@ -1,0 +1,557 @@
+fileFormatVersion: 2
+guid: Bn0WvXiqUnjsLLM2mp3CxZ7VymjXAOOBvDuvriQ/Qn3aJ7M06ZzbYVk=
+ModelImporter:
+  serializedVersion: 22361
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fieldstone
+    second: {fileID: 2100000, guid: 3ed02dae6889f46d4b4830e1ededebf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Highland
+    second: {fileID: 2100000, guid: 4a9269a48b9ce4e3a8ae0cbea3790b4f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Joinery
+    second: {fileID: 2100000, guid: 1033eabc6718846ccb10523dfabfded2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LimeAndClay
+    second: {fileID: 2100000, guid: d609bbe0f2b2f4ecc855a95228c102c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Meadow
+    second: {fileID: 2100000, guid: 51a0aecd1d9ce482aa9fdcdbbf9d9825, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PanTiles
+    second: {fileID: 2100000, guid: 69d15ad22b6514add90fd18eb362cb29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Sunwash
+    second: {fileID: 2100000, guid: a2fc75d41b9fc45ad9daa0b464716522, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_VillageOak
+    second: {fileID: 2100000, guid: 3a40acd41b060413ba0c2d3a60f2ed99, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    aCLCompressionLevel: 3
+    aCLCurvePrecision: 0.01
+    aCLFastSampleMode: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+    tuanjieGIEnable: 0
+    tuanjieGIGenSDFFactor: 1
+    tuanjieGIGenSDFBias: 0.25
+    tuanjieGIDoubleSidedMode: 0
+    tuanjieGIGenFacetNums: 12
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    totalVerticesCount: 465567
+    totalTrianglesCount: 303350
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  virtualGeometry:
+    virtualGeometry: 0
+    useTransparent: 0
+    setVGForeachMesh: 0
+    isFirstUse: 1
+    virtualGeometrySettings:
+      generateGeometryBuffer: 0
+      surfaceCompensation: 0
+      allMeshUse: 1
+      ignoreSimpleMesh: 0
+      transformScaleState: 0
+      isPossibleOverflow: 0
+      hasBoneData: 0
+      isBoneCountOverflow: 0
+    virtualGeometryPlatformSettings:
+    - serializedVersion: 0
+      overridden: 0
+      ignorePlatformSupport: 0
+      buildTarget: DefaultVirtualGeometryPlatform
+      positionPrecision: -2147483648
+      normalPrecision: -2147483648
+      tangentPrecision: -2147483648
+      boneWeightPrecision: -2147483648
+      detailedTriangleCount: 0
+      detailedVertexCount: 0
+      rootPageSize: 0
+      streamablePageSize: 0
+      reserveTrianglePercent: 100
+      reserveDetailLevel: 0
+    - serializedVersion: 0
+      overridden: 0
+      ignorePlatformSupport: 0
+      buildTarget: Standalone
+      positionPrecision: -2147483648
+      normalPrecision: -2147483648
+      tangentPrecision: -2147483648
+      boneWeightPrecision: -2147483648
+      detailedTriangleCount: 0
+      detailedVertexCount: 0
+      rootPageSize: 0
+      streamablePageSize: 0
+      reserveTrianglePercent: 100
+      reserveDetailLevel: 0
+    - serializedVersion: 0
+      overridden: 0
+      ignorePlatformSupport: 0
+      buildTarget: iPhone
+      positionPrecision: -2147483648
+      normalPrecision: -2147483648
+      tangentPrecision: -2147483648
+      boneWeightPrecision: -2147483648
+      detailedTriangleCount: 0
+      detailedVertexCount: 0
+      rootPageSize: 0
+      streamablePageSize: 0
+      reserveTrianglePercent: 100
+      reserveDetailLevel: 0
+    - serializedVersion: 0
+      overridden: 0
+      ignorePlatformSupport: 0
+      buildTarget: Android
+      positionPrecision: -2147483648
+      normalPrecision: -2147483648
+      tangentPrecision: -2147483648
+      boneWeightPrecision: -2147483648
+      detailedTriangleCount: 0
+      detailedVertexCount: 0
+      rootPageSize: 0
+      streamablePageSize: 0
+      reserveTrianglePercent: 100
+      reserveDetailLevel: 0
+    selectedVGMeshes:
+    - index: 0
+      meshName: Apron
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: Attic_Truss
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: Back_Porch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: Back_Wall
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: Bread_Wing
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: Cat_Awning
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: Climbing_Shelves
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: Gablet_Tiles
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: Garden_Entry
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: Hearth_Stack
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: Highest_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: Honey_Glass
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: Jetty
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: Long_Wall
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: Orchard_Hoods
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: Orchard_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: Plaster_and_Corbels
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: Porch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: Porch_Hip
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: Ramblers
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: Resting_Linen
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: Resting_Rose
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: Resting_Spars
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: Roof_Paths
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: Rose_House_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: Rose_Light
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: Second_Light
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: Side_Lights
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: Side_Return
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: Sill_and_Drapes
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: Smokehouse_Barrel
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: Stack_Base
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: Stack_Top
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: Timber_Crib
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: Tipped_Pitch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: Upper_Casements
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: Walkboards
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: Window_Paths
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: WindowsFrameClose
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: WindowsFrameOpen
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    supportVGMeshes:
+    - index: 0
+      meshName: Apron
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 1
+      meshName: Attic_Truss
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 2
+      meshName: Back_Porch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 3
+      meshName: Back_Wall
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 4
+      meshName: Bread_Wing
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 5
+      meshName: Cat_Awning
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 6
+      meshName: Climbing_Shelves
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 7
+      meshName: Gablet_Tiles
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 8
+      meshName: Garden_Entry
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 9
+      meshName: Hearth_Stack
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 10
+      meshName: Highest_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 11
+      meshName: Honey_Glass
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 12
+      meshName: Jetty
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 13
+      meshName: Long_Wall
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 14
+      meshName: Orchard_Hoods
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 15
+      meshName: Orchard_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 16
+      meshName: Plaster_and_Corbels
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 17
+      meshName: Porch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 18
+      meshName: Porch_Hip
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 19
+      meshName: Ramblers
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 20
+      meshName: Resting_Linen
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 21
+      meshName: Resting_Rose
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 22
+      meshName: Resting_Spars
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 23
+      meshName: Roof_Paths
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 24
+      meshName: Rose_House_Roof
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 25
+      meshName: Rose_Light
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 26
+      meshName: Second_Light
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 27
+      meshName: Side_Lights
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 28
+      meshName: Side_Return
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 29
+      meshName: Sill_and_Drapes
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 30
+      meshName: Smokehouse_Barrel
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 31
+      meshName: Stack_Base
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 32
+      meshName: Stack_Top
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 33
+      meshName: Timber_Crib
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 34
+      meshName: Tipped_Pitch
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 35
+      meshName: Upper_Casements
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 36
+      meshName: Walkboards
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 37
+      meshName: Window_Paths
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 38
+      meshName: WindowsFrameClose
+      lodLevel: 0
+      meshGeometryBuffer: 0
+    - index: 39
+      meshName: WindowsFrameOpen
+      lodLevel: 0
+      meshGeometryBuffer: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  overrideDefaultPose: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    namedPoseList:
+    - name: Default
+      skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    defaultPoseIndex: -1
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
