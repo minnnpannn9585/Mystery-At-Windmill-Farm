@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public static class CheesePrefabFactory
 {
-    public const string PrefabPath = "Assets/Prefabs/CheesePickupPlaceholder.prefab";
+    public const string PrefabPath = "Assets/Prefabs/Gameplay/CheesePickupPlaceholder.prefab";
     private const string LuaPath = "Assets/luaScripts/CheesePickup.lua";
 
     [MenuItem("EggRescue/Mouse/Create Cheese Pickup Prefab")]
@@ -55,6 +55,11 @@ public static class CheesePrefabFactory
         if (!AssetDatabase.IsValidFolder("Assets/Prefabs"))
         {
             AssetDatabase.CreateFolder("Assets", "Prefabs");
+        }
+
+        if (!AssetDatabase.IsValidFolder("Assets/Prefabs/Gameplay"))
+        {
+            AssetDatabase.CreateFolder("Assets/Prefabs", "Gameplay");
         }
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);

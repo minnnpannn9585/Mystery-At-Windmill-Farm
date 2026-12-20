@@ -34,7 +34,7 @@ namespace EggRescue
             cheesePrefab = Resources.Load<GameObject>("CheesePickup");
 #if UNITY_EDITOR
             if (cheesePrefab == null)
-                cheesePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/CheesePickup.prefab");
+                cheesePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/CheesePickup.prefab");
 #endif
         }
 

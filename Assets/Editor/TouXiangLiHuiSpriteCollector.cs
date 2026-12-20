@@ -13,7 +13,7 @@ using UnityEngine;
 public static class TouXiangLiHuiSpriteCollector
 {
     private const string ScenePath = "Assets/Scenes/Mechanics_Code.unity";
-    private const string PrefabPath = "Assets/Prefabs/DialogueManager.prefab";
+    private const string PrefabPath = "Assets/Prefabs/UI/DialogueManager.prefab";
     private const string PortraitRoot = "Assets/Res/Sprites/DialoguePortrait";
     private const int ExpectedSpriteCount = 21;
 

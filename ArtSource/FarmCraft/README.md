@@ -4,7 +4,11 @@
 
 ## 场景与源文件
 
-在主场景的 `environment` 下可以直接选中这些预制体。坐标按团结引擎的世界空间记录，单位为米。各根节点均为零旋转和单位缩放。
+主场景的 `environment` 下按建筑、桥与水系、庭院与道路、地形与植被、灯光与特效分组。相机、音乐和场景管理放在 `Scene Systems`，界面放在 `Interface`，出生点和剧情触发物放在 `Spawn and Story`。角色和线索分别保留在 `characters` 和 `InteractionPoint`。启动对象 `EggRescue_Runtime` 和泡沫特效 `PlayerFoam` 保持在根层级。
+
+新版场景预制体在 `Assets/Prefabs/FarmCraft`。其他环境预制体按用途放在 `Assets/Prefabs/Environment`，玩法和界面预制体分别在 `Gameplay` 和 `UI`。旧版合并模型在 `Assets/Res/Model/Environment`，地形在 `Assets/Res/Terrain`，测试场景在 `Assets/Scenes/Tests`。`Assets/ExportedFBX` 中部分文件使用相对贴图路径，保留原导出目录。
+
+下表记录团结引擎的世界坐标，单位为米。各预制体的根节点均为零旋转和单位缩放。
 
 | 预制体 | Blender 源文件 | 世界坐标 X, Y, Z |
 | --- | --- | --- |
@@ -21,9 +25,17 @@
 | HillMill（山顶风车楼） | Farm_HillMill.blend | −78.00, 13.81, −16.35 |
 
 - `WindmillBarn/Art` 的十组名称与 Blender 的集合对应。帆面和格架在 `09 Windshaft/Sail Lattice`，原点在轮毂中心。门窗、屋顶和草捆可以分组调整。屋面保留了原来能通往阁楼的开口。
-- `WindmillBarn/Collision` 按用途和方向归并原碰撞体。桥的六段坡面在 `CreekBridge/Walkable Deck`。旧桥远端的台阶会卡住步行返回的角色。新桥在 `05 Crest` 和 `06 Far Ramp` 原有坡面的交线处拼接木板，只改了两个碰撞盒在接缝侧的长度和中心偏移，两岸落点、宽度和坡度不变。石路仍由原有地面支撑。调整外观时保留这些独立的通行面。
+- `WindmillBarn/Collision` 按用途和方向归并原碰撞体。石路仍由原有地面支撑。
 - `FarmyardProps` 收纳原先混在谷仓层级里的其他院落道具。大黄、可借用的梯子、乌鸦、假蛋和其他交互点仍由原对象控制。
-- `Assets/terrain/Mechanics_Code_Grove.asset` 是主场景独立的地形数据。它沿用原高度图和植被落点。LoftOak 只收拢一棵栎树伸入阁楼的枝叶。梯脚的 135 丛草、倒扣水桶旁的 5 丛草和靴印附近的 13 丛草保留了根部位置，草叶高度已调低。备份继续使用 `New Terrain2.asset`。
+- `Assets/Res/Terrain/Mechanics_Code_Grove.asset` 是主场景独立的地形数据。它沿用原高度图和植被落点。LoftOak 只收拢一棵栎树伸入阁楼的枝叶。梯脚的 135 丛草、倒扣水桶旁的 5 丛草和靴印附近的 13 丛草保留了根部位置，草叶高度已调低。备份继续使用 `New Terrain2.asset`。
+
+## 溪桥
+
+在 `environment/02 Bridge and Water/CreekBridge` 下，`Walkable Deck` 用一张连续的静态碰撞网格连接两岸。36 块木板沿同一条拱线铺设，木板缝和钉帽不参与碰撞。`Rail Guides` 控制两边的通行边界，桥中段净宽 3.28 米，入口向外展开。桥下 48 丛草和 1 株花保留原位置，已降低高度以免穿过木板。
+
+主场景在 `environment/GYB/Collider/Pool` 上用预制体覆盖停用旧侧墙 `Cube (6)` 和 `Cube (7)` 的碰撞，并缩短 `Cube (5)`、`Cube (8)`、`Cube (11)` 和 `Cube (13)` 靠桥的一端。保留这些覆盖，避免池岸边角再次伸进通道。近岸剧情触发器在 `Spawn and Story/近岸 · 第一块桥板`，与通行面分开。
+
+重新导出 `Farm_CreekBridge.blend` 时，显示 `Collision` 集合中隐藏的 `Walkable_Deck` 和 `Rail_Guides`，与十个可见网格一起导出。两张碰撞网格均以桥根节点为原点，只供预制体的 MeshCollider 使用。改坡度后，从两岸沿中线和两侧各步行、跑步过桥一次，复查桥头接地和剧情触发。
 
 ## 瀑布和池塘
 
@@ -58,7 +70,7 @@
 
 ## 继续编辑
 
-源文件由 Blender 5.1.2 保存，已内嵌贴图。运行时使用 `Assets/Res/Model/FarmCraft` 里的 FBX、Materials 和 Textures。对应预制体在 `Assets/Prefabs/FarmCraft`。实际色彩请在团结引擎 2022.3.62t16 的运行模式下确认。
+源文件由 Blender 5.1.2 保存，已内嵌贴图。运行时使用 `Assets/Res/Model/FarmCraft` 里的 FBX、Materials 和 Textures。对应预制体在 `Assets/Prefabs/FarmCraft`。实际色彩请在工程指定版本的团结引擎运行模式下确认。
 
 1. 保留对象、网格和材质名称，以及各部件原点。单位使用公制，比例为 1。若要移动整个分组，在预制体中调整分组节点。
 2. 导出 FBX 时只选网格，对象类型选 Mesh，前向 −Z，上向 Y，缩放模式 FBX Units Scale，开启 Apply Unit、Apply Transform 和 Triangulate Faces。关闭动画、摄像机和灯光。法线使用 Normals Only，路径模式用 Strip Path，顶点色使用 Linear。四栋建筑按选择分别导出，近景文件名为 `Farm_名称.fbx`，只选 `11 Distance` 中的 `名称_Vale` 网格时导出为 `Farm_名称_Distance.fbx`。

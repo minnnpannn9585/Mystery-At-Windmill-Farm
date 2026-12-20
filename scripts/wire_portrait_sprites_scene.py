@@ -49,7 +49,7 @@ def main() -> int:
     guids = collect_guids()
     if len(guids) != 21:
         print(f"WARN: expected 21 portraits, found {len(guids)}")
-    prefab = ROOT / "Assets/Prefabs/DialogueManager.prefab"
+    prefab = ROOT / "Assets/Prefabs/UI/DialogueManager.prefab"
     ok = patch_yaml_file(prefab, guids)
     if SCENE.exists():
         ok = patch_yaml_file(SCENE, guids) and ok

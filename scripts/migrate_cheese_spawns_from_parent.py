@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFAB = ROOT / "Assets/Prefabs/Min/cheese_parent.prefab"
+PREFAB = ROOT / "Assets/Prefabs/Gameplay/cheese_parent.prefab"
 SCENE = ROOT / "Assets/Scenes/Mechanics_Code.unity"
 FACTORY = ROOT / "Assets/Editor/MouseSceneFactory.cs"
 
