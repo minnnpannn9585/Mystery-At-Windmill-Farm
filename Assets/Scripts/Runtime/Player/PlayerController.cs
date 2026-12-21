@@ -102,9 +102,11 @@ namespace EggRescue
 #endif
 
         public Transform CameraPivot { get { return cameraPivot; } }
+        internal bool OnFoot => _cc && _cc.enabled && _cc.isGrounded && !IsSwimming;
 
         public void Teleport(Vector3 position, float yaw)
         {
+            CrowTowerLeap.Cancel(this);
             CancelSwimExit();
             _velocity = Vector3.zero;
             if (_cc != null) _cc.enabled = false;
@@ -130,6 +132,7 @@ namespace EggRescue
 
         void OnDisable()
         {
+            CrowTowerLeap.Cancel(this);
             // 蹬岸途中被禁用会把 CC 永远留在关闭状态，这里兜底恢复
             CancelSwimExit();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -207,6 +210,7 @@ namespace EggRescue
 
         void Update()
         {
+            if (CrowTowerLeap.IsPlaying) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Input.GetKeyDown(KeyCode.F8))
             {
@@ -305,6 +309,12 @@ namespace EggRescue
 
             if (_grounded && (Input.GetKeyDown(KeyCode.Space) || Input.GetButtonDown("Jump")))
             {
+                if (CrowTowerLeap.TryJump(this))
+                {
+                    _velocity = Vector3.zero;
+                    _jumpAnimLock = 0f;
+                    return;
+                }
                 _velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 _jumpAnimLock = 0.12f;
                 if (_animator != null) _animator.SetTrigger(JumpId);
@@ -570,6 +580,7 @@ namespace EggRescue
 
         public void Teleport(Vector3 position, Quaternion rotation)
         {
+            CrowTowerLeap.Cancel(this);
             CancelSwimExit();
             _cc.enabled = false;
             transform.SetPositionAndRotation(position, FlattenYaw(rotation));

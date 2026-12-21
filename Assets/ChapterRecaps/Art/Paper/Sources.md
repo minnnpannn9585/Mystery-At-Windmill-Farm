@@ -1,6 +1,6 @@
 # 剪纸版美术来源
 
-本目录的 34 张 PNG 由内置 image_gen 参照用户提供的四张拼贴图和游戏原画绘制。118 个 Sprite 的边界、名称和本地 ID 都在同名 .meta 中。切片直接在团结引擎中完成。角色、纸条、底页和装饰各有独立图层，文案、标题字和手帐印文用项目字体单独排版，可切换中英文。
+本目录的 35 张 PNG 由内置 image_gen 参照用户提供的四张拼贴图和游戏原画绘制。119 个 Sprite 的边界、名称和本地 ID 都在同名 .meta 中。切片直接在团结引擎中完成。角色、纸条、底页和装饰各有独立图层，文案、标题字和手帐印文用项目字体单独排版，可切换中英文。
 
 角色的轮廓、眼神、动作和关键道具沿用原设计。原项目素材、首版绘制记录和音效路径见[上一层的来源表](../Sources.md)。录像 `ArtSource/ld57_egg_202504.mp4` 用作交互、构图和节奏参考，未打入关卡。
 
@@ -20,7 +20,8 @@
 | [Frogs.png](Frogs.png) | 蛙和猫薄荷鱼 | `Frog`、`FrogTalk`、`FrogJump`、`Fish` |
 | [Hound.png](Hound.png) | 大黄 | `DogAwake`、`DogOnDuty`、`DogSleeping`、`Sniff` |
 | [Crows.png](Crows.png) | 乌鸦与两张扇翅 | `Crow`、`CrowCaw`、`FlightA`、`FlightB` |
-| [Buildings.png](Buildings.png) | 鸡舍、谷仓、红顶屋和拖拉机 | `Coop`、`Barn`、`RedRoof`、`Tractor` |
+| [Buildings.png](Buildings.png) | 鸡舍、谷仓、红顶屋和停用的旧车切片 | `Coop`、`Barn`、`RedRoof`、`Tractor` |
+| [Handcart.png](Handcart.png) | 第三章白粉坑旁的木推车 | `Handcart` |
 | [Orchard.png](Orchard.png) | 树木与围栏 | `Oak`、`Bush`、`Fence`、`Logs` |
 | [Water.png](Water.png) | 荷叶、芦苇、桥和石块 | `Pad`、`Reeds`、`Bridge`、`Rocks` |
 | [Trinkets.png](Trinkets.png) | 涂鸦、梯子、谷物水和乌鸦巢 | `Monster`、`Ladder`、`Water`、`Nest` |
@@ -548,6 +549,19 @@ A transparent game atlas of FOUR INDEPENDENT isolated paper cutouts to overlay e
 ```text
 Game asset: a square 2 x 2 sprite sheet, real transparent background. The first two images A and B are STYLE references only. Subsequent references give exact shapes and pose information. Exactly four fully visible, separate paper cutouts, one centered as large as possible in each quadrant. Each cutout has a thin irregular ivory hand-cut margin 1–2% of its width all around, variable like torn paper, some print showing through. Clean transparent gutters along both center axes. All four fit inside the canvas with clean air between. No grid lines. No ground shadows, no scenery, no floating dots. Sharp texture at full size.
 We need final tiny clues and a large window, all different and absolutely flat, straight-on. Use the provided game motifs converted to cutouts like the boot print in E. TOP LEFT: exactly ONE cloven hoofprint. Two side-by-side, mirror image, fat rounded dark chocolate brown teardrop shapes, pointed tips nearly meeting at top, round bottoms far apart, a thin slit between them. Both made from torn umber mulberry paper with yellow ochre dry streaks, dark stamped ink and rough print grain. TOP RIGHT: ONE single very dark three-toed baby chick footprint exactly like silhouette C. Three short DARK toes pointing upwards in a fan above the little round pad, one short spur pointing down, all dark black-brown with little linocut ink imperfections. Thin off-white paper margin, very readable at small size. BOTTOM LEFT: three independent vertical diagonal ivory scratches like E, a cat's claw marks on a tree. Three slim tall jagged parallel tapering slashes of light creamy torn paper, with ochre highlights and inner shadows. No tree or other background. BOTTOM RIGHT: ONE perfectly ROUND CLOSED ATTIC WINDOW from the red-roofed house at lower left in D. Large circular window straight on, happy yellow ochre light in the glass, strongly delineated crossbars made from cut reddish brown woodgrain paper, one vertical and one horizontal strip forming a plus, a thick outer ring of mahogany paper, a few speckled gouache highlights. No building or wall around the window. All FOUR objects completely separate, never overlap. No scene, no signage, no lines or symbols other than those four cut-outs.
+```
+
+</details>
+
+## 第三章木推车
+
+[Handcart.png](Handcart.png) 是内置 image_gen 以 [Buildings.png](Buildings.png) 为纸张风格参考绘制的独立透明剪片。第三章场景将剪片放入原纸铰链，保留动画绑定的层名、停顿和点击区。原图集里的旧车切片不再用于回顾。
+
+<details>
+<summary>木推车绘图提示词</summary>
+
+```text
+A single transparent PNG sprite, a rustic hand-pushed wooden farm cart for a children's picture-book chapter recap. Match the material and cut-paper collage technique in the reference Buildings.png, with layered painted paper, grainy fibrous gouache, tiny cut edges, very thin warm cream deckle along silhouette. Only ONE object, the cart. No buildings, backdrop or tractor. Direct flat SIDE ELEVATION, large dark-brown wooden spoked wheel just left of center, open air between spokes, small ochre round hub. A sturdy pair of slim wooden push handles projecting toward the RIGHT, short wooden rest under them. Warm honey oak plank cart box with pale peacock teal edge boards and two brown braces. In it two small sheaves of golden wheat with caramel twine and one tied pale oatmeal sack, a little wicker basket. Graphic chunky shapes, charming and very simple. No modern technology, no motor, no tires, no metal machinery, no characters, no ground or shadow, no text or symbols. Cart outline roughly 1.4 times as wide as tall, entire object contained within tight padding, isolated on genuinely transparent background.
 ```
 
 </details>

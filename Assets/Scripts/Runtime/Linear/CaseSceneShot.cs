@@ -22,8 +22,10 @@ namespace EggRescue
                 foreach (var point in Object.FindObjectsOfType<Interactable>())
                     if (point.linearTarget == target) { eaves = point.transform; break; }
                 if (!eaves) return;
-                eye = eaves.TransformPoint(new Vector3(-.64f,1.59f,-2.04f));
-                look = eaves.TransformPoint(new Vector3(0f,2.46f,.71f));
+                var scenery = eaves.GetComponent<ClearingStoryScenery>();
+                var perch = scenery && scenery.visual ? scenery.visual.transform.position : eaves.position;
+                eye = perch + eaves.rotation * new Vector3(-1.16f, .96f, -1.46f);
+                look = perch + Vector3.up * .32f;
             }
             else
             {

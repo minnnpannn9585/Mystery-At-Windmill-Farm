@@ -11604,6 +11604,7 @@ GameObject:
   - component: {fileID: 8021402444670084601}
   - component: {fileID: 3460279529011987373}
   - component: {fileID: 1449028705590491641}
+  - component: {fileID: 6913872033815578944}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Plane 05
@@ -11730,8 +11731,29 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.26673487, y: 0.73519254, z: 2.8276358}
-  m_Center: {x: -0.0052110506, y: -5.507201, z: -1.4678006}
+  m_Size: {x: 0.26673487, y: 0.73519254, z: 0.637}
+  m_Center: {x: -0.0052110506, y: -5.507201, z: -0.3723}
+--- !u!65 &6913872033815578944
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5738622099053661379}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.26673487, y: 0.73519254, z: 0.469}
+  m_Center: {x: -0.0052110506, y: -5.507201, z: -2.6471}
 --- !u!1 &5830543912236619579
 GameObject:
   m_ObjectHideFlags: 0

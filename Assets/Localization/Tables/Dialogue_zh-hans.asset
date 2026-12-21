@@ -2467,7 +2467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 284156408
-    m_Localized: "\u4E00\u5C0F\u5806\u53D1\u9175\u82F9\u679C\u6E23\uFF0C\u751C\u9178\u6C14\u5473\u5F88\u91CD\uFF0C\u6E23\u5806\u91CC\u9732\u7740\u51E0\u9897\u88AB\u5543\u5F97\u5F88\u5F7B\u5E95\u7684\u82F9\u679C\u6838\u3002"
+    m_Localized: "\u8C37\u4ED3\u5899\u89D2\u7684\u6728\u6876\u91CC\uFF0C\u51E0\u7247\u82F9\u679C\u6F02\u5728\u7425\u73C0\u8272\u7684\u9152\u6DB2\u4E0A\uFF0C\u6876\u6CBF\u8FD8\u5192\u7740\u7EC6\u5C0F\u7684\u6C14\u6CE1\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 284156409
@@ -4631,7 +4631,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350659
-    m_Localized: "黛西，我在拖拉机旁捡到这根尾羽。你认得吗？"
+    m_Localized: "黛西，我在木推车旁捡到这根尾羽。你认得吗？"
     m_Metadata:
       m_Items: []
   - m_Id: 288350660
@@ -4919,7 +4919,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350731
-    m_Localized: "走外边。拖拉机旁那团白的，你再踩一脚，粉都要扬到我脸上了。"
+    m_Localized: "走外边。木推车旁那团白的，你再踩一脚，粉都要扬到我脸上了。"
     m_Metadata:
       m_Items: []
   - m_Id: 288350732
@@ -4935,7 +4935,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350735
-    m_Localized: "昨晚你在拖拉机旁练舞？"
+    m_Localized: "昨晚你在木推车旁练舞？"
     m_Metadata:
       m_Items: []
   - m_Id: 288350736
@@ -5239,11 +5239,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350811
-    m_Localized: "看看墙根的果渣"
+    m_Localized: "看看墙角的木桶"
     m_Metadata:
       m_Items: []
   - m_Id: 288350812
-    m_Localized: "一股发酵的苹果味。难怪大黄刚才打嗝。"
+    m_Localized: "桶里的苹果都泡出酒来了！难怪大黄醉成那样。"
     m_Metadata:
       m_Items: []
   - m_Id: 288350813
@@ -5451,7 +5451,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350864
-    m_Localized: "别站院子当中，风一吹就只剩咕咕声。靠着鸡舍墙往檐角去，听得清字儿了，就停在那儿。"
+    m_Localized: "院子里风大，只听得见咕咕声。你从翠花旁边跳上去，拐个弯，跳到阿飞歇脚的檐角，准能听清。"
     m_Metadata:
       m_Items: []
   - m_Id: 288350865

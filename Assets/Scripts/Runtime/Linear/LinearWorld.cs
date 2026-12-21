@@ -383,6 +383,8 @@ namespace EggRescue
                 glint.color=new Color(1f,1f,.95f,pulse);
             }
             var player = PlayerController.Instance;
+            // This drop is intentional, even when the player leaves before meeting the crow.
+            if (CrowTowerLeap.IsPlaying) hasLanding = false;
             if (!initialized || !player || LinearCase.Busy || GameEvents.InputLocked) return;
             if (!playerBody) playerBody = player.GetComponent<CharacterController>();
             var body = playerBody ? playerBody.bounds : new Bounds(player.transform.position + Vector3.up * .7f, Vector3.one);

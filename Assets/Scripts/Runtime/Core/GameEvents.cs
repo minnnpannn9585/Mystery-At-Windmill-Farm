@@ -21,7 +21,7 @@ namespace EggRescue
         public static bool Paused { get; private set; }
         public static bool InputLocked
         {
-            get { return DialogueActive || NotebookOpen || Paused; }
+            get { return DialogueActive || NotebookOpen || Paused || CrowTowerLeap.IsPlaying; }
         }
 
         public static void SetPaused(bool paused)

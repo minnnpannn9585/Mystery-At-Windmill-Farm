@@ -21,11 +21,12 @@ namespace WindmillFarm.Water
         {
             RendererBounds,
             Raycast,
-            Explicit
+            Explicit,
+            Mesh
         }
 
-        [Tooltip("水面高度取法。RendererBounds = 取水面网格包围盒顶面（水面是一张水平面时最省事）；" +
-                 "Raycast = 从上方打射线；Explicit = 纯手填高度")]
+        [Tooltip("RendererBounds 取包围盒顶面，Raycast 向下检测指定层，Explicit 使用指定高度。" +
+                 "Mesh 仅检测本物体的 MeshCollider，适用于弯曲、有落差的河道。")]
         public SurfaceMode mode = SurfaceMode.RendererBounds;
 
         [Tooltip("留空则用本物体上的 Renderer")]
@@ -67,6 +68,7 @@ namespace WindmillFarm.Water
         }
 
         Renderer _r;
+        MeshCollider _surfaceMesh;
 
         Renderer GetRenderer()
         {
@@ -111,6 +113,10 @@ namespace WindmillFarm.Water
                 case SurfaceMode.Explicit:
                     return overrideSurfaceY + surfaceOffset;
 
+                case SurfaceMode.Mesh:
+                    if (TryMeshHeight(worldPos, out float meshY)) return meshY;
+                    break;
+
                 case SurfaceMode.Raycast:
                 {
                     Ray ray = new Ray(new Vector3(worldPos.x, worldPos.y + 200f, worldPos.z), Vector3.down);
@@ -128,6 +134,7 @@ namespace WindmillFarm.Water
         /// <summary>该世界坐标是否落在这片水的水平范围内（XZ 判定）。</summary>
         public bool Contains(Vector3 worldPos)
         {
+            if (mode == SurfaceMode.Mesh) return TryMeshHeight(worldPos, out _);
             Renderer r = GetRenderer();
             if (r == null) return true;
 
@@ -135,6 +142,31 @@ namespace WindmillFarm.Water
             Bounds b = r.bounds;
             return worldPos.x >= b.min.x - pad && worldPos.x <= b.max.x + pad
                 && worldPos.z >= b.min.z - pad && worldPos.z <= b.max.z + pad;
+        }
+
+        // 河道的包围盒也包住了院子。只射向水面自身，桥下仍能采到正确水位。
+        bool TryMeshHeight(Vector3 point, out float y)
+        {
+            y = 0f;
+            if (_surfaceMesh == null && !TryGetComponent(out _surfaceMesh)) return false;
+            if (!_surfaceMesh.enabled) return false;
+            Bounds bounds = _surfaceMesh.bounds;
+            point.y = bounds.center.y;
+            if (!bounds.Contains(point)) return false;
+            point.y = bounds.max.y + 1f;
+            if (!_surfaceMesh.Raycast(new Ray(point, Vector3.down), out RaycastHit hit, bounds.size.y + 2f))
+                return false;
+            y = hit.point.y + surfaceOffset;
+            return true;
+        }
+
+        bool TryHeight(Vector3 point, out float y)
+        {
+            if (mode == SurfaceMode.Mesh) return TryMeshHeight(point, out y);
+            y = 0f;
+            if (!Contains(point)) return false;
+            y = GetSurfaceY(point);
+            return true;
         }
 
         /// <summary>
@@ -154,9 +186,7 @@ namespace WindmillFarm.Water
             {
                 WaterSurface w = s_all[i];
                 if (w == null || !w.isActiveAndEnabled) continue;
-                if (!w.Contains(worldPos)) continue;
-
-                float y = w.GetSurfaceY(worldPos);
+                if (!w.TryHeight(worldPos, out float y)) continue;
                 float dist = Mathf.Abs(y - worldPos.y);
                 if (!found || dist < bestDist) { bestY = y; bestDist = dist; found = true; }
             }
@@ -235,9 +265,9 @@ namespace WindmillFarm.Water
             {
                 WaterSurface w = s_all[i];
                 if (w == null || !w.isActiveAndEnabled) continue;
-                if (!w.Contains(worldPos)) continue;
+                if (!w.TryHeight(worldPos, out float y)) continue;
 
-                float dist = Mathf.Abs(w.GetSurfaceY(worldPos) - worldPos.y);
+                float dist = Mathf.Abs(y - worldPos.y);
                 if (best == null || dist < bestDist) { best = w; bestDist = dist; }
             }
             return best;

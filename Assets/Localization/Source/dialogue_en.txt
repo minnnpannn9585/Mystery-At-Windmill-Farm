@@ -610,7 +610,7 @@ A few gray-brown fine hairs.
 A tuft of fine soft black fur.
 I didn't know crows had fur?
 The straw by the coop threshold is trodden flat. Stems bent different ways. Some marks new, some old.
-A small pile of fermented apple mash. A heavy sweet-sour smell. A few apple cores gnawed clean stick out of the pile.
+In the barrel at the corner of the barn, a few apple slices float in amber cider. Tiny bubbles rise along the rim.
 A few old eggshells pressed in the corner, edges worn smooth, paler than the other shell bits in the coop.
 A lot of chicks have already hatched.
 A winding slime trail. The straight distance from start to end is no wider than a leaf.
@@ -1130,7 +1130,7 @@ A strange bird left tracks outside, and someone's hidden its feather in the nest
 Shh. It was Quill, the carrier pigeon from town. He gave me the feather. If the owner saw him here, he'd chase him off.
 Tilly, is this the hoof you land on when you dance?
 Daisy made a point of telling me to keep off that powder. Let's see if she recognizes this tail feather.
-Daisy, I found this tail feather by the tractor. Do you recognize it?
+Daisy, I found this tail feather by the wooden cart. Do you recognize it?
 Let me see the tip. Oh, that white mud took me all morning to comb out!
 Tilly heard someone scream last night. She's afraid she stepped on the egg and broke it.
 That white ball was Daisy. She was covered in beauty mud, and your hoof landed right on her tail feathers.
@@ -1202,11 +1202,11 @@ I stood under this window so long last night my legs went numb. Did you put that
 It's well hidden. You got to fly back to town and sleep. I had to get up and lay an egg! These past two days I could've fallen asleep standing in front of the rankings.
 Oh, there was a yellow light across the bridge last night. Any idea what it's for?
 In town we call that tanning. A yellower light gives you a more even tan.
-Go around the outside. One more step on that white stuff by the tractor and I'll have powder all over my face.
+Go around the outside. One more step on that white stuff by the wooden cart and I'll have powder all over my face.
 What made that big dent in the middle? I'll take a look.
 Inspect the middle of the white powder
 Looks like something rolled away along here. The deepest mark is in the middle. Two halves… a sheep's hoof.
-Were you dancing by the tractor last night?
+Were you dancing by the wooden cart last night?
 I spun all the way around with my eyes shut. When I landed on the last beat, I felt something soft under my hoof. Then it shrieked and rolled away.
 When I opened my eyes, there was white powder everywhere. Did I… did I crush Mabel's egg?
 Whatever it was rolled away before you opened your eyes. Remember which way it went?
@@ -1282,8 +1282,8 @@ Examine the round impression on the bank
 Someone set something down here. The mud still smells of pondweed.
 Look inside the empty kennel
 The kennel's empty. But I can hear someone snoring over there…
-Examine the fruit mash by the wall
-Fermented apples. No wonder Buster had the hiccups.
+Examine the barrel in the corner
+The apples in that barrel turned into hard cider! No wonder Buster got so drunk.
 Listen to the call from the roof ridge
 Listen to the call from up high
 Look at the flash of color
@@ -1335,7 +1335,7 @@ Where did Trinket take off from?
 Ever seen a funny face like this?
 Hang on. See how the mouth's shorter on this side? Monty drew a face on the back of our ledger once. Same crooked mouth.
 Where can I hear what they're saying under the eaves?
-Out in the yard, all you hear is cooing when the wind picks up. Follow the coop wall to the corner of the eaves. Stop when you can make out the words.
+All you hear in this wind is cooing. Start by Clover, hop up the platforms and round the corner to the ledge where Quill's perched. You'll hear every word.
 I've checked the powder pit. Where else should I look?
 Seen the hoofprints? Follow that scrape away from the pit. Where the trail breaks off, brush aside the dust along the edge.
 The door won't budge. Where else can I look?

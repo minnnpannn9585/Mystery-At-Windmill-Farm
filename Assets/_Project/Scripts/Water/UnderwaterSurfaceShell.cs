@@ -110,19 +110,27 @@ namespace WindmillFarm.Water
 
                 if (b.size.y > maxVolumeHeight) continue;   // 瀑布这类竖直水体跳过
 
-                float y = ws.GetSurfaceY(b.center) - surfaceDrop;
-
                 var go = new GameObject("UnderwaterShell");
-                go.transform.SetParent(transform, true);
-                go.transform.position = new Vector3(b.center.x, y, b.center.z);
-                go.transform.rotation = Quaternion.identity;
-                go.transform.localScale = new Vector3(
-                    b.size.x / Mathf.Max(1e-4f, Mathf.Abs(parentScale.x)),
-                    1f,
-                    b.size.z / Mathf.Max(1e-4f, Mathf.Abs(parentScale.z)));
-
                 var mf = go.AddComponent<MeshFilter>();
-                mf.sharedMesh = _quad;
+                if (ws.mode == WaterSurface.SurfaceMode.Mesh && ws.TryGetComponent(out MeshCollider surface))
+                {
+                    // 水下看向弯曲的河道时也使用同一条岸线和坡度。
+                    go.transform.SetParent(ws.transform, false);
+                    go.transform.position += Vector3.up * (ws.surfaceOffset - surfaceDrop);
+                    mf.sharedMesh = surface.sharedMesh;
+                }
+                else
+                {
+                    float y = ws.GetSurfaceY(b.center) - surfaceDrop;
+                    go.transform.SetParent(transform, true);
+                    go.transform.position = new Vector3(b.center.x, y, b.center.z);
+                    go.transform.rotation = Quaternion.identity;
+                    go.transform.localScale = new Vector3(
+                        b.size.x / Mathf.Max(1e-4f, Mathf.Abs(parentScale.x)),
+                        1f,
+                        b.size.z / Mathf.Max(1e-4f, Mathf.Abs(parentScale.z)));
+                    mf.sharedMesh = _quad;
+                }
 
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sharedMaterial = material;

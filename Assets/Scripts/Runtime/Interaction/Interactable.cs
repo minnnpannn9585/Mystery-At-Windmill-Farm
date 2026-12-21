@@ -7,6 +7,8 @@ namespace EggRescue
         [SerializeField] string prompt = "E 交互";
         [SerializeField] float maxDistance = 3.2f;
         [SerializeField] bool enabledInteraction = true;
+        [Tooltip("指定落脚面时，玩家需要站稳在该碰撞体上才能交互。")]
+        [SerializeField] Collider requiredLanding;
         [Tooltip("Optional world-space attachment for the interaction prompt, for example above an NPC's head.")]
         [SerializeField] Transform promptAnchor;
         [Tooltip("World-space offset above the anchor or automatic object bounds.")]
@@ -21,7 +23,15 @@ namespace EggRescue
         public float MaxDistance { get { return maxDistance; } }
         public bool InteractionEnabled { get { return isActiveAndEnabled && (LinearCase.Active
             ? !string.IsNullOrEmpty(linearTarget) && LinearCase.Prompt(linearTarget) != null
-            : enabledInteraction); } }
+            : enabledInteraction) && (!requiredLanding || StandingOnLanding()); } }
+
+        bool StandingOnLanding()
+        {
+            var player = PlayerController.Instance;
+            if (!player || !player.OnFoot) return false;
+            var body = player.GetComponent<CharacterController>().bounds;
+            return requiredLanding.Raycast(new Ray(body.center, Vector3.down), out _, body.extents.y + .15f);
+        }
 
         // Multi-stage interactions may offer a new action after their initial clue was inspected.
         public bool ShowPromptAfterDiscovery { get; set; }

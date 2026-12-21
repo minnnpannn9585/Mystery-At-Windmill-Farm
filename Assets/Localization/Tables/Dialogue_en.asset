@@ -2545,8 +2545,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 284156408
-    m_Localized: A small pile of fermented apple mash. A heavy sweet-sour smell.
-      A few apple cores gnawed clean stick out of the pile.
+    m_Localized: In the barrel at the corner of the barn, a few apple slices float in amber cider.
+      Tiny bubbles rise along the rim.
     m_Metadata:
       m_Items: []
   - m_Id: 284156409
@@ -4777,7 +4777,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350659
-    m_Localized: "Daisy, I found this tail feather by the tractor. Do you recognize it?"
+    m_Localized: "Daisy, I found this tail feather by the wooden cart. Do you recognize it?"
     m_Metadata:
       m_Items: []
   - m_Id: 288350660
@@ -5065,7 +5065,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350731
-    m_Localized: "Go around the outside. One more step on that white stuff by the tractor and I'll have powder all over my face."
+    m_Localized: "Go around the outside. One more step on that white stuff by the wooden cart and I'll have powder all over my face."
     m_Metadata:
       m_Items: []
   - m_Id: 288350732
@@ -5081,7 +5081,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350735
-    m_Localized: "Were you dancing by the tractor last night?"
+    m_Localized: "Were you dancing by the wooden cart last night?"
     m_Metadata:
       m_Items: []
   - m_Id: 288350736
@@ -5385,11 +5385,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350811
-    m_Localized: "Examine the fruit mash by the wall"
+    m_Localized: "Examine the barrel in the corner"
     m_Metadata:
       m_Items: []
   - m_Id: 288350812
-    m_Localized: "Fermented apples. No wonder Buster had the hiccups."
+    m_Localized: "The apples in that barrel turned into hard cider! No wonder Buster got so drunk."
     m_Metadata:
       m_Items: []
   - m_Id: 288350813
@@ -5597,7 +5597,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 288350864
-    m_Localized: "Out in the yard, all you hear is cooing when the wind picks up. Follow the coop wall to the corner of the eaves. Stop when you can make out the words."
+    m_Localized: "All you hear in this wind is cooing. Start by Clover, hop up the platforms and round the corner to the ledge where Quill's perched. You'll hear every word."
     m_Metadata:
       m_Items: []
   - m_Id: 288350865

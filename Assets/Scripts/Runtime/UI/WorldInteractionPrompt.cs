@@ -13,6 +13,8 @@ namespace EggRescue
         RectTransform _card;
         TMP_Text _action;
 
+        internal RectTransform Card => _card;
+
         public void SetTarget(Interactable target)
         {
             _target = target;
@@ -118,7 +120,7 @@ namespace EggRescue
             _action.rectTransform.offsetMax = new Vector2(-16f, 0f);
         }
 
-        static RectTransform Rect(string name, Transform parent, Vector2 size)
+        internal static RectTransform Rect(string name, Transform parent, Vector2 size)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
             rect.SetParent(parent, false);
@@ -127,7 +129,7 @@ namespace EggRescue
             return rect;
         }
 
-        static TMP_Text Label(string name, Transform parent, TMP_FontAsset font, float size, Color color)
+        internal static TMP_Text Label(string name, Transform parent, TMP_FontAsset font, float size, Color color)
         {
             var rect = Rect(name, parent, Vector2.zero);
             rect.anchorMin = Vector2.zero;

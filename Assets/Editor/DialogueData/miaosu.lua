@@ -543,13 +543,13 @@ DialogueConfig[47] = {
     Next = -1
 }
 
--- E26 · 谷仓墙根发酵苹果渣
+-- E26 · 谷仓墙角的苹果酒桶
 DialogueConfig[48] = {
     Type = "Normal",
     DocTag = "E26",
     NpcName = "描述",
     NpcSprite = "",
-    Dialogue = "一小堆发酵苹果渣，甜酸气味很重，渣堆里露着几颗被啃得很彻底的苹果核。",
+    Dialogue = "谷仓墙角的木桶里，几片苹果漂在琥珀色的酒液上，桶沿还冒着细小的气泡。",
     Next = -1
 }
 

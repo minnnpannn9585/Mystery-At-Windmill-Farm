@@ -74,6 +74,44 @@ namespace EggRescue.EditorTools
             Check(selected==charcoal && charcoal.InteractionEnabled, "proximity search selects the newly opened charcoal point");
             Move(original);
             Give("dogSober","ladderBorrow","ladderSet");
+            CheckTakeoff();
+            step=1;
+        }
+
+        static void CheckTakeoff()
+        {
+            var player=PlayerController.Instance;
+            var body=player.GetComponent<CharacterController>();
+            var edge=Object.FindObjectOfType<CrowTowerLeap>().transform.position;
+            var jump=typeof(CrowTowerLeap).GetMethod("TryJump",BindingFlags.Static|BindingFlags.NonPublic);
+            bool TryJump() => (bool)jump.Invoke(null,new object[]{player});
+            Check(!TryJump(),"ordinary jump outside tower");
+            Move(edge+new Vector3(1.48f,.45f,0f));
+            for(int i=0;i<15;i++)body.Move(new Vector3(-.15f,-.065f,0f));
+            WorldTick();
+            Check(body.isGrounded && Mathf.Abs(player.transform.position.x-edge.x)<.25f,"walk through skylight and stop at edge");
+            Check(TryJump() && GameEvents.InputLocked && !body.enabled && !ThirdPersonCamera.Instance.enabled,
+                "crow tower jump takes control");
+        }
+
+        static void CheckLanding()
+        {
+            WorldTick();
+            var player=PlayerController.Instance;
+            var hay=Object.FindObjectOfType<CrowTowerLeap>().transform.Find("Haystack");
+            var body=player.GetComponent<CharacterController>();
+            Check(body.enabled && ThirdPersonCamera.Instance.enabled && !GameEvents.InputLocked,"return movement and camera after jump");
+            body.Move(Vector3.down*.12f);
+            var foot=player.transform.position;
+            foot.y=body.bounds.min.y;
+            Check(body.isGrounded && Vector3.Distance(foot,hay.position)<.15f && !LinearCase.Done("crowMeet"),
+                "land on straw without fall recovery or advancing the crow encounter");
+        }
+
+        static void CheckRestOfScene()
+        {
+            Move(original);
+            var window=At("E20 · 打开二层窗");
             var dog=At("大黄").GetComponent<DaHuangController>();
             Check(dog.soberDog.activeInHierarchy && !dog.sleepDog.activeInHierarchy && !At("pingmuti").activeInHierarchy && At("limuati gai").activeInHierarchy,"sober dog, borrowed and placed ladders");
             CheckDogPerformance();
@@ -98,7 +136,7 @@ namespace EggRescue.EditorTools
             WorldTick();
             Check(LinearCase.Busy && GameEvents.NotebookOpen && ending.gameObject.activeInHierarchy && !LinearCase.Done("comicDone"), "actual crossing opens and locks the comic before commit");
             ending.fadeDuration=.04f;
-            step=1;
+            step=2;
         }
 
         static void CheckDogPerformance()
@@ -175,6 +213,13 @@ namespace EggRescue.EditorTools
                 if(EditorApplication.timeSinceStartup-started>120) throw new TimeoutException("World probe step "+step+" pages "+pages);
                 if(!LinearCase.Active || !PlayerController.Instance || Time.frameCount<4) return;
                 if(step==0) { CheckScene(); return; }
+                if(step==1)
+                {
+                    if(CrowTowerLeap.IsPlaying) return;
+                    CheckLanding();
+                    CheckRestOfScene();
+                    return;
+                }
                 string phase=(string)typeof(EndingController).GetField("_phase",Private).GetValue(ending);
                 if(phase=="waitClick" && Time.realtimeSinceStartup>lastPage+.08f)
                 {

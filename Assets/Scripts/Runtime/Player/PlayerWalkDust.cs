@@ -57,7 +57,7 @@ namespace EggRescue
             _lastPos = now;
             delta.y = 0f;
             var dist = delta.magnitude;
-            if (dist > 1.5f)
+            if (!_cc.enabled || dist > 1.5f)
             {
                 _step = 0f;
                 return;
