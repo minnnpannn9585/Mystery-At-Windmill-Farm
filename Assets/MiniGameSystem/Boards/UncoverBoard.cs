@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,15 +7,16 @@ using UnityEngine.UI;
 namespace EggRescue.MiniGame.Boards
 {
     /// <summary>
-    /// T2 拨开遮挡（§7）。Q10 / Q12 的前半段。
+    /// T2 寻找线索（§7）。Q10 / Q12 的前半段。
     ///
-    /// 草束是「可反悔」的：拖进停放区算挪开，拖出来就复原——和 T6 的「按下即夹、松手即放」是两种性格（§7.10）。
-    /// 判定以「草束中心到没到停放区」为准，不做位移阈值；弹回由骨架负责，弹回本身就是反馈，不弹文案。
-    /// 目标被揭开后**还要点一下**才算查验（§7.5）：「看见」和「查验」是两个动作。
+    /// 《任务表单》2026-12-11 第 5 项定稿：
+    /// · 被遮挡物**始终显示**，只是被上层障碍物挡住；障碍物一经挪开就能直接看到，
+    ///   没有「挪到停放区 → 逐渐淡入」这一步；
+    /// · **取消停放区**：障碍物丢在画面任意位置即可，就地留下；
+    /// · 每个目标周围有一个**判定框**，初始压在框内的障碍物都算阻碍；
+    ///   障碍物移出框就减少一个阻碍，全部移出后目标可点击（§7.5 的「看见 / 查验」仍是两步）。
     ///
-    /// 「有没有被盖住」每帧按**实际矩形相交**重算，不用「挪过哪些草」这种记账式判断：
-    /// 一个目标常常同时被两三束草压着，记账式会在挪走第一束时就把它点亮，
-    /// 而那时其余草还实实在在挡在上面。
+    /// 判定框不是可见 UI，只是交互几何；目标节点在障碍物之前创建，天然被盖在下面。
     /// </summary>
     public sealed class UncoverBoard : MiniGameBoard
     {
@@ -23,6 +25,7 @@ namespace EggRescue.MiniGame.Boards
             public string Id;
             public RectTransform Rect;
             public MiniGamePiece Piece;
+            public Vector2 Origin;
             public bool Moved;
         }
 
@@ -33,23 +36,27 @@ namespace EggRescue.MiniGame.Boards
             public Button Button;
             public CanvasGroup Group;
             public RectTransform Rail;
+            public Vector2 GuardCenter;
+            public Vector2 GuardSize;
+            public readonly List<BundleView> Blockers = new List<BundleView>();
             public bool Revealed;
             public bool Confirmed;
         }
 
-        /// <summary>遮罩淡入淡出的时长（§7.5 的「回弹一下」在 M2 退化成 0.25s 补间）。</summary>
-        const float RevealDuration = 0.25f;
+        /// <summary>判定框在目标热区外再留的一圈边距（Body 局部像素）。</summary>
+        const float GuardPadding = 44f;
+        /// <summary>只把目标附近这一半径内的草束纳入判定框，远处无关草束不误伤。</summary>
+        const float BlockerCaptureRadius = 340f;
 
         readonly List<BundleView> _bundles = new List<BundleView>();
         readonly List<TargetView> _targets = new List<TargetView>();
-        string _parkId;
-        int _movedCount;
+        readonly List<BundleView> _scratchBlockers = new List<BundleView>();
 
-        protected override string FooterText { get { return Def!=null && Def.Id=="L05"?"拨开 ｜ 拖动薄粉 · 点击显露处":"拨开 ｜ 拖动草束 · 点击显露处"; } }
+        protected override string FooterText { get { return Def!=null && Def.Id=="L05"?"拨开 ｜ 拖动薄粉 · 点击显露处":"拨开 ｜ 拖动障碍 · 点击显露处"; } }
 
         protected override void BuildBoard()
         {
-            // 目标：先隐着（alpha 0、不可点），被揭开才淡入 —— 像被掀开的东西回弹一下（§7.5）
+            // 目标一开始就完全不透明、可渲染；只是因为创建顺序在障碍物之前，视觉上被盖住。
             for (var i = 0; i < Content.Targets.Length; i++)
             {
                 var spec = Content.Targets[i];
@@ -63,7 +70,7 @@ namespace EggRescue.MiniGame.Boards
                 mark.text = spec.Label;
 
                 var group = rect.gameObject.AddComponent<CanvasGroup>();
-                group.alpha = 0f;
+                group.alpha = 1f;
                 group.blocksRaycasts = false;
 
                 var button = rect.gameObject.AddComponent<Button>();
@@ -79,10 +86,11 @@ namespace EggRescue.MiniGame.Boards
                     Button = button,
                     Group = group,
                     Rail = AddRailSlot(spec.Label, i, hiddenUntilFound: true),
+                    GuardCenter = rect.anchoredPosition,
                 });
             }
 
-            // 草束：位置来自 Content.Segments（T2 借用它装草束的框）
+            // 障碍物：位置来自 Content.Segments（T2 借用它装草束的框）。建在目标之后 = 盖在目标上。
             for (var i = 0; i < Content.Segments.Length; i++)
             {
                 var seg = Content.Segments[i];
@@ -93,51 +101,56 @@ namespace EggRescue.MiniGame.Boards
                     MiniGameTheme.Alpha(new Color(0.72f, 0.62f, 0.32f), 0.95f), 14f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, seg.Size);
 
-                if(Def.Id=="L03" || Def.Id=="L05")
+                if (Def.Id == "L03" || Def.Id == "L05")
                 {
-                    rect.GetComponent<Image>().color=Def.Id=="L05"?new Color(.89f,.84f,.74f):new Color(.73f,.60f,.35f);
-                    var caption=MiniGameUIKit.Label(rect,"遮挡物",25,MiniGameTheme.Deep);
-                    MiniGameUIKit.Stretch(caption.rectTransform);caption.text=seg.Label;
+                    rect.GetComponent<Image>().color = Def.Id == "L05"
+                        ? new Color(.89f, .84f, .74f)
+                        : new Color(.73f, .60f, .35f);
+                    var caption = MiniGameUIKit.Label(rect, "遮挡物", 25, MiniGameTheme.Deep);
+                    MiniGameUIKit.Stretch(caption.rectTransform);
+                    caption.text = seg.Label;
                 }
+
                 var piece = AddPiece(seg.Id, rect, home);
                 _bundles.Add(new BundleView
                 {
                     Id = seg.Id,
                     Rect = rect,
                     Piece = piece,
+                    Origin = home,
                 });
             }
 
-            // 停放区（一局只有一个）
-            if (Content.Slots.Length > 0)
+            // 判定框：以目标热区为核，扩展到能容纳初始压住它的每一束障碍。
+            // 例如 Q12 的三束巢草横向铺开，中间那束才真正压在石头上，
+            // 但文档要求三束都挪开，所以框必须把三束的初始位置都圈进去。
+            for (var t = 0; t < _targets.Count; t++)
             {
-                var park = Content.Slots[0];
-                _parkId = park.Id;
-
-                var frame = MiniGameUIKit.Panel(Body, "Park", MiniGameTheme.Alpha(MiniGameTheme.Cream, 0.35f), 14f);
-                MiniGameUIKit.Place(frame, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                    BodyPoint(park.Pos.x, park.Pos.y), park.Size);
-                var hint = MiniGameUIKit.Label(frame, "Hint", 20f, MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.5f));
-                MiniGameUIKit.Place(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                    new Vector2(0f, 24f), new Vector2(park.Size.x - 24f, 32f));
-                hint.text = "停放区";
-
-                AddTarget(new DropTarget
+                var target = _targets[t];
+                var size = target.Rect.rect.size + Vector2.one * GuardPadding * 2f;
+                for (var b = 0; b < _bundles.Count; b++)
                 {
-                    Id = park.Id,
-                    Shape = DropShape.Rect,
-                    Center = new Vector2(park.Pos.x + park.Size.x * 0.5f, -park.Pos.y - park.Size.y * 0.5f),
-                    Rect = new Rect(park.Pos.x, -park.Pos.y - park.Size.y, park.Size.x, park.Size.y),
-                });
+                    var bundle = _bundles[b];
+                    if (Vector2.Distance(bundle.Rect.anchoredPosition, target.GuardCenter) >
+                        BlockerCaptureRadius) continue;
+                    var needX = Mathf.Abs(bundle.Rect.anchoredPosition.x - target.GuardCenter.x)
+                                + bundle.Rect.rect.size.x * 0.5f + GuardPadding;
+                    var needY = Mathf.Abs(bundle.Rect.anchoredPosition.y - target.GuardCenter.y)
+                                + bundle.Rect.rect.size.y * 0.5f + GuardPadding;
+                    size.x = Mathf.Max(size.x, needX * 2f);
+                    size.y = Mathf.Max(size.y, needY * 2f);
+                    target.Blockers.Add(bundle);
+                }
+                target.GuardSize = size;
             }
 
             Judge.Total = Mathf.Max(1, _targets.Count);
-            RefreshCoverage(0f);
+            RefreshCoverage();
         }
 
         // ---------------- 覆盖判定 ----------------
 
-        /// <summary>两块矩形是否有**真实重叠**（边缘相切不算）。留 0.5px 容差挡住浮点噪声。</summary>
+        /// <summary>两块矩形是否有真实重叠（边缘相切不算）。留 0.5px 容差挡住浮点噪声。</summary>
         static bool Overlaps(Vector2 centerA, Vector2 sizeA, Vector2 centerB, Vector2 sizeB)
         {
             var dx = Mathf.Abs(centerA.x - centerB.x) - (sizeA.x + sizeB.x) * 0.5f;
@@ -145,107 +158,57 @@ namespace EggRescue.MiniGame.Boards
             return dx < -0.5f && dy < -0.5f;
         }
 
-        BundleView FindCoveringBundle(TargetView target)
+        /// <summary>当前仍压在该目标判定框里的障碍。</summary>
+        List<BundleView> CurrentBlockers(TargetView target)
         {
-            var ts = target.Rect.rect.size;
-            var tc = (Vector2)target.Rect.anchoredPosition;
-            for (var i = 0; i < _bundles.Count; i++)
+            _scratchBlockers.Clear();
+            for (var i = 0; i < target.Blockers.Count; i++)
             {
-                var b = _bundles[i];
+                var b = target.Blockers[i];
                 if (b.Rect == null) continue;
-                if (Overlaps(b.Rect.anchoredPosition, b.Rect.rect.size, tc, ts)) return b;
+                if (Overlaps(b.Rect.anchoredPosition, b.Rect.rect.size,
+                        target.GuardCenter, target.GuardSize))
+                    _scratchBlockers.Add(b);
             }
-            return null;
+            return _scratchBlockers;
         }
 
         /// <summary>
-        /// 每帧按草束**当前**位置重算：还剩任何一束压在目标上，目标就保持隐藏且不可点。
-        /// 好处是「拖走 → 露出 → 再拖回来 → 重新盖住」全都自动成立，不用额外写反悔分支。
+        /// 每帧按障碍**当前**位置重算：框里还剩任何一束，目标就不可点。
+        /// 目标本身不淡入淡出——它一直画在下面，挪开上层自然就看见了。
         /// </summary>
-        bool NestGrassParked()
+        void RefreshCoverage()
         {
-            if (Def.Id != "Q12") return true;
-            if (_movedCount != _bundles.Count || Content.Slots.Length == 0) return false;
-            var bay=Content.Slots[0];
-            var bounds=new Rect(bay.Pos.x,-bay.Pos.y-bay.Size.y,bay.Size.x,bay.Size.y);
-            foreach (var bundle in _bundles)
-                if (!bundle.Moved || !bounds.Contains(bundle.Rect.anchoredPosition)) return false;
-            return true;
-        }
-
-        void RefreshCoverage(float dt)
-        {
-            var step = dt <= 0f ? 1f : dt / RevealDuration;
-
             for (var t = 0; t < _targets.Count; t++)
             {
                 var target = _targets[t];
                 if (target.Confirmed) continue;
 
-                var covered = FindCoveringBundle(target) != null;
-                var want = !covered && NestGrassParked();
-
-                if (want && !target.Revealed)
+                var clear = CurrentBlockers(target).Count == 0;
+                if (target.Revealed == clear)
                 {
-                    target.Revealed = true;
-                    target.Group.blocksRaycasts = true;
-                    target.Button.interactable = true;
-                }
-                else if (!want && target.Revealed)
-                {
-                    target.Revealed = false;
-                    target.Group.blocksRaycasts = false;
-                    target.Button.interactable = false;
+                    // 首次进入也要把 Button 状态刷一遍（Revealed 初值 false、clear 多为 false 时不必改）
+                    if (!clear && !target.Button.interactable) continue;
                 }
 
-                var goal = want ? 1f : 0f;
-                if (!Mathf.Approximately(target.Group.alpha, goal))
-                {
-                    var a = Mathf.MoveTowards(target.Group.alpha, goal, step);
-                    target.Group.alpha = a;
-                    // 揭开时 0.92 → 1 轻微放大，盖回去时反向缩回，读起来像被掀/被盖
-                    var s = Mathf.Lerp(0.92f, 1f, a);
-                    target.Rect.localScale = new Vector3(s, s, 1f);
-                }
+                target.Revealed = clear;
+                target.Group.alpha = 1f;
+                target.Group.blocksRaycasts = clear;
+                target.Button.interactable = clear;
+                target.Rect.localScale = Vector3.one;
             }
         }
 
         protected override void TickBoard(float dt)
         {
-            RefreshCoverage(dt);
+            RefreshCoverage();
         }
 
         // ---------------- 交互 ----------------
 
-        protected override bool OnDrop(DropTarget target, CarryHandle handle)
-        {
-            if (target == null || handle == null) return false;
-            if (target.Id != _parkId) return false;
-
-            var bundle = FindBundle(handle.Id);
-            if (bundle == null) return false;
-
-            // 进停放区：按挪开顺序在框内竖排，留出实物感（草束留在画面里，不飞出）
-            var slotY = 70f + (Def.Id=="Q12" ? _bundles.IndexOf(bundle) : _movedCount) * 130f;
-            var home = BodyPoint(Content.Slots[0].Pos.x + Content.Slots[0].Size.x * 0.5f,
-                Content.Slots[0].Pos.y + slotY);
-            bundle.Piece.HomePos = home;
-            bundle.Piece.Placed = false;                // 可反悔：再拖得出来（§7.10-7）
-            // 吸附到框内槽位：不吸附的话几束草会叠在各自松手的位置上
-            bundle.Piece.Handle.SyncTo(home);
-            if (!bundle.Moved)
-            {
-                bundle.Moved = true;
-                _movedCount++;
-            }
-
-            RefreshCoverage(Time.unscaledDeltaTime);
-            return true;
-        }
-
         protected override JudgeResult OnJudge()
         {
-            // 挪草束不计分：计分只发生在点击确认（§7.5）
+            // 挪障碍不计分：计分只发生在点击确认（§7.5）
             return JudgeResult.No("uncover-nudge");
         }
 
@@ -266,6 +229,7 @@ namespace EggRescue.MiniGame.Boards
 
             MarkRailDone(target);
             Judge.Advance();
+            RefreshCoverage();
         }
 
         void MarkRailDone(TargetView target)
@@ -291,22 +255,16 @@ namespace EggRescue.MiniGame.Boards
         {
             if (level < 2) return;
 
-            // 二级：先指出「还压着东西的那束草」，都挪开了再指未确认的目标
+            // 二级：障碍和目标**同时**发光。此前只亮其中一个，玩家看不出「挪哪个、看哪里」。
+            // ShowHighlight 在父类每次新建独立实例，多目标连调不会互相顶掉。
             for (var i = 0; i < _targets.Count; i++)
             {
                 var target = _targets[i];
-                if (target.Confirmed || target.Revealed) continue;
-                var bundle = FindCoveringBundle(target);
-                if (bundle != null)
-                {
-                    ShowHighlight(bundle.Rect, MiniGameTheme.Yellow, 3f);
-                    return;
-                }
-            }
-            for (var i = 0; i < _targets.Count; i++)
-            {
-                var target = _targets[i];
-                if (!target.Revealed || target.Confirmed) continue;
+                if (target.Confirmed) continue;
+
+                var blockers = CurrentBlockers(target);
+                for (var b = 0; b < blockers.Count; b++)
+                    ShowHighlight(blockers[b].Rect, MiniGameTheme.Yellow, 3f);
                 ShowHighlight(target.Rect, MiniGameTheme.Blue, 3f);
                 return;
             }
@@ -314,28 +272,45 @@ namespace EggRescue.MiniGame.Boards
 
         // ---------------- 进度 ----------------
 
+        /// <summary>
+        /// 存档记每个障碍的当前坐标。取消停放区后不能再用「是否已进停放区」反推位置，
+        /// 所以把 x/y 直接写进 MaskBase64；旧存档的纯 id 形式仍兼容，回退到框外默认位。
+        /// </summary>
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
             SyncJudgeFromProgress(progress);
 
-            // "b1,b2|t1"
             var raw = MagnifierBoard.Csv(progress.MaskBase64);
             var parts = raw.Split('|');
-            if (parts.Length > 0 && parts[0].Length > 0 && Content.Slots.Length > 0)
+            if (parts.Length > 0 && parts[0].Length > 0)
             {
-                var moved = parts[0].Split(',');
-                for (var i = 0; i < moved.Length; i++)
+                var tokens = parts[0].Split(',');
+                for (var i = 0; i < tokens.Length; i++)
                 {
-                    var bundle = FindBundle(moved[i]);
-                    if (bundle == null || bundle.Moved) continue;
-                    var slotY = 70f + (Def.Id=="Q12" ? _bundles.IndexOf(bundle) : _movedCount) * 130f;
-                    var home = BodyPoint(Content.Slots[0].Pos.x + Content.Slots[0].Size.x * 0.5f,
-                        Content.Slots[0].Pos.y + slotY);
-                    bundle.Piece.HomePos = home;
-                    bundle.Piece.Handle.SyncTo(home);
-                    bundle.Moved = true;
-                    _movedCount++;
+                    var bundle = FindBundle(tokens[i]);
+                    if (bundle == null) continue;
+                    var at = tokens[i].IndexOf('@');
+                    if (at < 0)
+                    {
+                        // 旧存档：没有坐标，统一放到判定框外的左下角
+                        bundle.Rect.anchoredPosition = new Vector2(150f + i * 120f, -80f);
+                    }
+                    else
+                    {
+                        var id = tokens[i].Substring(0, at);
+                        bundle = FindBundle(id);
+                        if (bundle == null) continue;
+                        var xy = tokens[i].Substring(at + 1).Split(':');
+                        float x, y;
+                        if (xy.Length == 2 &&
+                            float.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out x) &&
+                            float.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out y))
+                            bundle.Rect.anchoredPosition = new Vector2(x, y);
+                    }
+                    bundle.Piece.HomePos = bundle.Rect.anchoredPosition;
+                    bundle.Piece.Handle.SyncTo(bundle.Rect.anchoredPosition);
+                    bundle.Moved = (bundle.Rect.anchoredPosition - bundle.Origin).sqrMagnitude > 1f;
                 }
             }
             if (parts.Length > 1 && parts[1].Length > 0)
@@ -361,23 +336,27 @@ namespace EggRescue.MiniGame.Boards
                 }
             }
 
-            // 草束归位后，剩下的显隐交给每帧的覆盖判定，不必在这里再点一遍
-            RefreshCoverage(0f);
+            RefreshCoverage();
         }
 
         public override MiniGameProgress CaptureProgress()
         {
             var progress = NewProgress();
-            var moved = new List<string>();
+            var bundles = new List<string>();
             for (var i = 0; i < _bundles.Count; i++)
-                if (_bundles[i].Moved) moved.Add(_bundles[i].Id);
+            {
+                var b = _bundles[i];
+                var p = b.Rect != null ? b.Rect.anchoredPosition : b.Origin;
+                bundles.Add(b.Id + "@" + p.x.ToString("F1", CultureInfo.InvariantCulture)
+                            + ":" + p.y.ToString("F1", CultureInfo.InvariantCulture));
+            }
 
             var confirmed = new List<string>();
             for (var i = 0; i < _targets.Count; i++)
                 if (_targets[i].Confirmed) confirmed.Add(_targets[i].Spec.Id);
 
             progress.MaskBase64 = MagnifierBoard.Encode(
-                string.Join(",", moved.ToArray()) + "|" + string.Join(",", confirmed.ToArray()));
+                string.Join(",", bundles.ToArray()) + "|" + string.Join(",", confirmed.ToArray()));
             return progress;
         }
     }

@@ -160,10 +160,13 @@ namespace EggRescue.MiniGame.Boards
             var item = FindItem(handle.Id);
             if (item == null) return false;
 
-            // 落入盘心：多件按索引错开，任意放不要求对应位置（§11.5）
-            var index = PlacedCount();
-            var offset = (index - 1) * 46f;
-            var home = _dishCenter + new Vector2(offset, 0f);
+            // 《任务表单》2026-12-11 第 4 项：放下后不要排列，松开鼠标时物体在哪个坐标
+            // 就停在哪个坐标，只要释放点在观察区内即可。取 handle 的当前位置，
+            // 仅当贴边越界时夹回盘内，避免放大后露到盘外。
+            var home = handle.LocalPosition;
+            var half = new Vector2(_dish.width * 0.5f, _dish.height * 0.5f);
+            home.x = Mathf.Clamp(home.x, _dishCenter.x - half.x, _dishCenter.x + half.x);
+            home.y = Mathf.Clamp(home.y, _dishCenter.y - half.y, _dishCenter.y + half.y);
             item.Home = home;
             item.Inside = true;
             item.Piece.HomePos = home;

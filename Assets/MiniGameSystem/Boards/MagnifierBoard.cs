@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EggRescue.MiniGame.Boards
 {
@@ -18,13 +19,28 @@ namespace EggRescue.MiniGame.Boards
             public MiniGameTarget Spec;
             public RectTransform Dot;
             public RectTransform Rail;
+            public RectTransform RailIcon;
+            public TMP_Text RailLabel;
             public bool Confirmed;
         }
 
-        static readonly Vector2 LensSize = new Vector2(240f, 240f);
+        // 镜片 PNG 是 300×320，圆心约在 (175,105)、外圈直径约 200px。
+        // 镜片内容层只占内圈 176×176，正好盖住 PNG 自带的浅蓝玻璃，露出外框与手柄。
+        static readonly Vector2 LensFrameSize = new Vector2(300f, 320f);
+        static readonly Vector2 LensGlassSize = new Vector2(176f, 176f);
+        static readonly Vector2 LensGlassOffset = new Vector2(175f, 105f);
+        const float LensZoom = 2.4f;
+        const string LensFrameResource = "MiniGameArt/SP_W01_magnifier";
+        const string LensMaterialResource = "MiniGameArt/MAT_MagnifierGlass";
+
+        // 判定用的覆盖半径按外圈算（不是整张 PNG 的宽）。
+        static readonly Vector2 LensSize = new Vector2(200f, 200f);
 
         readonly List<TargetView> _targets = new List<TargetView>();
         MiniGamePiece _lens;
+        RectTransform _glass;
+        Material _glassMat;
+        Image _backdrop;
         float _lastMissAt = -10f;
 
         protected override string FooterText { get { return "调查 ｜ 拖动镜片 · 对准后点一下"; } }
@@ -46,27 +62,87 @@ namespace EggRescue.MiniGame.Boards
                 MiniGameUIKit.Place(dot, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
                     BodyPoint(spec.Pos.x, spec.Pos.y), new Vector2(36f, 36f));
 
+                var rail = AddRailSlot(spec.Label, i, hiddenUntilFound: true);
+                // 《任务表单》第 8 项：已发现控件显示「物件图」而不是文字。
+                // 当前阶段先用目标点那个半透明圆点作为图像占位，后续换正式素材只改这里。
+                var icon = MiniGameUIKit.Panel(rail, "FoundImage",
+                    dot.GetComponent<UnityEngine.UI.Image>().color, 24f);
+                MiniGameUIKit.Place(icon, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                    Vector2.zero, new Vector2(56f, 56f));
+                icon.gameObject.SetActive(false);
+                var label = rail != null ? rail.GetComponentInChildren<TMP_Text>() : null;
+                if (label != null) label.text = "";
+
                 _targets.Add(new TargetView
                 {
                     Spec = spec,
                     Dot = dot,
-                    Rail = AddRailSlot(spec.Label, i, hiddenUntilFound: true),
+                    Rail = rail,
+                    RailIcon = icon,
+                    RailLabel = label,
                 });
             }
 
-            // 镜片：一个可拖的圆，起手放在主区底部中间
-            var lens = MiniGameUIKit.Panel(Body, "Lens",
-                MiniGameTheme.Alpha(MiniGameTheme.Blue, 0.18f), 120f, true);
-            var home = BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height - 130f);
-            MiniGameUIKit.Place(lens, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, LensSize);
-            var rim = MiniGameUIKit.Label(lens, "Rim", 20f, MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.5f));
-            MiniGameUIKit.Stretch(rim.rectTransform);
-            rim.text = "镜片";
+            // 镜片：PNG 外框 + 手柄（可拖），内圈换成 shader 放大层。
+            var lens = MiniGameUIKit.SpriteArt(Body, "Lens", LensFrameResource, Color.white);
+            lens.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
+            var home = BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height - 190f);
+            MiniGameUIKit.Place(lens, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, LensFrameSize);
+
+            var bg = Body.Find("BodyBackdrop");
+            _backdrop = bg != null ? bg.GetComponent<UnityEngine.UI.Image>() : null;
+            if (_backdrop != null && _backdrop.sprite != null)
+            {
+                var matRes = Resources.Load<Material>(LensMaterialResource);
+                if (matRes != null) _glassMat = new Material(matRes);
+                else
+                {
+                    var shader = Shader.Find("EggRescue/UI/MagnifierGlass");
+                    if (shader != null) _glassMat = new Material(shader);
+                }
+            }
+            if (_glassMat != null)
+            {
+                var go = new GameObject("LensGlass", typeof(RectTransform), typeof(CanvasRenderer),
+                    typeof(UnityEngine.UI.Image));
+                go.transform.SetParent(lens, false);
+                _glass = (RectTransform)go.transform;
+                var glassImage = go.GetComponent<UnityEngine.UI.Image>();
+                glassImage.sprite = _backdrop.sprite;
+                glassImage.material = _glassMat;
+                glassImage.raycastTarget = false;
+                // 子节点锚 (0,1) 相对 PNG 左上角；圆心偏移按 300×320 原稿给。
+                MiniGameUIKit.Place(_glass, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
+                    new Vector2(LensGlassOffset.x, -LensGlassOffset.y), LensGlassSize);
+            }
 
             _lens = AddPiece("lens", lens, home);
             _lens.MinHitSize = 96f;
 
             Judge.Total = Mathf.Max(1, _targets.Count);
+            UpdateLensShader();
+        }
+
+        /// <summary>每帧把镜心 / 镜片尺寸换算成背景图 UV，交给 shader 做 2.4× 取样。</summary>
+        void UpdateLensShader()
+        {
+            if (_glass == null || _glassMat == null || _backdrop == null) return;
+            var bgRect = _backdrop.rectTransform.rect;
+            if (bgRect.width <= 0f || bgRect.height <= 0f) return;
+
+            var local = Body.InverseTransformPoint(_glass.position);
+            _glassMat.SetVector("_LensCenter", new Vector4(
+                (local.x - bgRect.xMin) / bgRect.width,
+                (local.y - bgRect.yMin) / bgRect.height, 0f, 0f));
+            _glassMat.SetVector("_LensSize", new Vector4(
+                _glass.rect.width / bgRect.width,
+                _glass.rect.height / bgRect.height, 0f, 0f));
+            _glassMat.SetFloat("_Zoom", LensZoom);
+        }
+
+        protected override void TickBoard(float dt)
+        {
+            UpdateLensShader();
         }
 
         // ---------------- 交互 ----------------
@@ -144,18 +220,18 @@ namespace EggRescue.MiniGame.Boards
             var image = target.Dot.GetComponent<UnityEngine.UI.Image>();
             if (image != null) image.color = MiniGameTheme.Yellow;
 
-            if (target.Rail != null)
-            {
-                RevealRail(target.Rail);
-                var label = target.Rail.GetComponentInChildren<TMP_Text>();
-                if (label != null)
-                {
-                    label.text = "✓ " + target.Spec.Label;
-                    label.color = MiniGameTheme.DarkGreen;
-                }
-            }
+            ShowFoundImage(target);
 
             Judge.Advance();
+        }
+
+        /// <summary>右栏已发现项：渐显图像、文字留空（任务表单第 8 项）。</summary>
+        void ShowFoundImage(TargetView target)
+        {
+            if (target == null || target.Rail == null) return;
+            RevealRail(target.Rail);
+            if (target.RailLabel != null) target.RailLabel.text = "";
+            if (target.RailIcon != null) target.RailIcon.gameObject.SetActive(true);
         }
 
         /// <summary>未命中反馈。同一句 3s 内不重复弹（§6.6 防连点刷屏）。</summary>
@@ -228,16 +304,7 @@ namespace EggRescue.MiniGame.Boards
                     t.Confirmed = true;
                     var image = t.Dot.GetComponent<UnityEngine.UI.Image>();
                     if (image != null) image.color = MiniGameTheme.Yellow;
-                    if (t.Rail != null)
-                    {
-                        RevealRail(t.Rail);
-                        var label = t.Rail.GetComponentInChildren<TMP_Text>();
-                        if (label != null)
-                        {
-                            label.text = "✓ " + t.Spec.Label;
-                            label.color = MiniGameTheme.DarkGreen;
-                        }
-                    }
+                    ShowFoundImage(t);
                     break;
                 }
             }

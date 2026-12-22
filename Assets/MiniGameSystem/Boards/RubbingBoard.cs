@@ -18,7 +18,9 @@ namespace EggRescue.MiniGame.Boards
     public sealed class RubbingBoard : MiniGameBoard
     {
         const int MaskSize = 128;
-        const float BrushRadius = 28f;      // 1920 设计空间（§10.3）
+        // 《任务表单》2026-12-11 第 8 项：拓印范围增加 150%。
+        // 28 × (1 + 150%) = 70；笔刷变宽后仍是「只判覆盖率、不判笔画」。
+        const float BrushRadius = 70f;      // 1920 设计空间（§10.3）
         const float Threshold = 0.80f;
         const float SampleInterval = 0.1f;  // 覆盖率 0.1s 采样一次
 

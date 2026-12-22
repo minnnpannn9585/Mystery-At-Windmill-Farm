@@ -90,7 +90,6 @@ namespace EggRescue.MiniGame
 
         CarryHandle _carry;
         MiniGamePiece _carryPiece;
-        TargetHighlight _activeHighlight;
         Vector2 _pressScreen;
         bool _pressWasInside;
 
@@ -467,9 +466,13 @@ namespace EggRescue.MiniGame
                 RailSlotTopLeft(index, columns), size);
 
             // 便签内卡只有 124 宽，两列时单槽约 59：字号与留白跟着缩，别再溢出槽外。
-            var text = MiniGameUIKit.Label(slot, "Label", 15f, MiniGameTheme.Deep, TextAlignmentOptions.Left);
-            MiniGameUIKit.Place(text.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                new Vector2(7f, 0f), new Vector2(size.x - 10f, 32f));
+            // 用户反馈：Q2 等局的「已发现」文案过长会横向出格。这里在父类统一开自动换行，
+            // 覆盖所有任务的已发现控件，不只改 Q2 一处；高度用满槽、垂直居上，超长再省略号兜底。
+            var text = MiniGameUIKit.Label(slot, "Label", 15f, MiniGameTheme.Deep, TextAlignmentOptions.TopLeft);
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Ellipsis;
+            MiniGameUIKit.Place(text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(7f, -6f), new Vector2(size.x - 12f, size.y - 12f));
             text.text = label;
 
             // 已发现线索槽：开局隐藏，玩家发现对应线索后才渐显（用户口径）。
@@ -519,9 +522,13 @@ namespace EggRescue.MiniGame
             float margin = 6f)
         {
             if (target == null) return null;
-            if (_activeHighlight == null) _activeHighlight = NewHighlight();
-            _activeHighlight.Show(target, color, duration, margin);
-            return _activeHighlight;
+            // 每次新建独立实例：多个模板的二级提示是「答案 + 目标」连调两次
+            // （T7 卡+槽 / T4 块+格 / T3 件+物 / T2 束+目标）。旧实现共用一个
+            // _activeHighlight，第二次 Show 把同一个描边圈挪走，第一次的高亮就消失了——
+            // 于是玩家只看到槽/目标发光、看不到正确答案。改为各自一个圈，同时发光。
+            var hl = NewHighlight();
+            hl.Show(target, color, duration, margin);
+            return hl;
         }
 
         protected void FlashHighlight(RectTransform target, Color color,
@@ -615,7 +622,8 @@ namespace EggRescue.MiniGame
 
         protected void HideHighlight()
         {
-            if (_activeHighlight != null) _activeHighlight.Hide();
+            for (var i = 0; i < _highlights.Count; i++)
+                if (_highlights[i] != null) _highlights[i].Hide();
         }
 
         protected TargetHighlight NewHighlight(string name = "Highlight")

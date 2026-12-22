@@ -147,12 +147,12 @@ namespace EggRescue.MiniGame
         {
             switch (template)
             {
-                case MiniGameTemplate.Magnifier: return "T1 放大镜调查";
-                case MiniGameTemplate.Uncover: return "T2 拨开遮挡";
+                case MiniGameTemplate.Magnifier: return "T1 镜片调查";
+                case MiniGameTemplate.Uncover: return "T2 寻找线索";
                 case MiniGameTemplate.Rotate: return "T3 翻转查验";
-                case MiniGameTemplate.Jigsaw: return "T4 观察图拼合";
+                case MiniGameTemplate.Jigsaw: return "T4 线索拼合";
                 case MiniGameTemplate.Rubbing: return "T5 痕迹拓印";
-                case MiniGameTemplate.Tweezer: return "T6 镊取物证";
+                case MiniGameTemplate.Tweezer: return "T6 证物分析";
                 case MiniGameTemplate.Testimony: return "T7 证词归位";
                 default: return "自检";
             }
@@ -284,13 +284,14 @@ namespace EggRescue.MiniGame
         {
             switch (template)
             {
-                case MiniGameTemplate.Magnifier: return "微观调查";
-                case MiniGameTemplate.Uncover: return "拨开遮挡";
-                case MiniGameTemplate.Rotate: return "翻转查验";
-                case MiniGameTemplate.Jigsaw: return "观察图拼合";
-                case MiniGameTemplate.Rubbing: return "痕迹拓印";
-                case MiniGameTemplate.Tweezer: return "镊取物证";
-                case MiniGameTemplate.Testimony: return "证词要点归位";
+                // 7 种子标题按《任务表单》口径（2026-12-11）：名称 + "|" + 玩法说明，逐字照搬。
+                case MiniGameTemplate.Magnifier: return "镜片调查|拖动放大镜点击调查可疑的地方";
+                case MiniGameTemplate.Uncover: return "寻找线索|拨开障碍并找到真正的线索";
+                case MiniGameTemplate.Rotate: return "翻转查验|翻转可疑物体并点击线索";
+                case MiniGameTemplate.Jigsaw: return "线索拼合|完成线索拼图";
+                case MiniGameTemplate.Rubbing: return "痕迹拓印|拖动碳条把线索拓印出来";
+                case MiniGameTemplate.Tweezer: return "证物分析|镊取可疑证物拖动至右侧观察盘进行分析";
+                case MiniGameTemplate.Testimony: return "证词归位|拖动卡片至对应区域完成推理";
                 default: return "小游戏";
             }
         }

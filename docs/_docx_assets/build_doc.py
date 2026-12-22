@@ -36,7 +36,7 @@ def main():
     hp = sec.header.paragraphs[0]
     hp.text = ""
     hp.alignment = 1
-    r = hp.add_run("《风车农场悬案》　MiniGameSystem 设计案　v2.22（全局音乐场 / 草地被玩家挤开）")
+    r = hp.add_run("《风车农场悬案》　MiniGameSystem 设计案　v2.23（七模板子标题口径 / T1 镜片 shader / T2 判定框 / T6 原地放下 / T5 拓印范围）")
     set_run_font(r, size=8.5, color=_C(0x9A, 0xA3, 0xAA))
     para_bottom_border(hp, "E3EAEE", 4)
 
