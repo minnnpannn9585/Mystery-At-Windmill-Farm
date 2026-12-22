@@ -1,15 +1,5 @@
 {
   "dependencies": {
-    "cn.tuanjie.codely.bridge": {
-      "version": "1.0.87",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.ext.nunit": "1.0.6",
-        "com.unity.ugui": "1.0.0"
-      },
-      "url": "https://packages.tuanjie.cn"
-    },
     "com.autodesk.fbx": {
       "version": "4.2.1",
       "depth": 1,
