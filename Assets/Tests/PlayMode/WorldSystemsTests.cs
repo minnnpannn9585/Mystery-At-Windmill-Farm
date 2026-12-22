@@ -68,18 +68,25 @@ namespace EggRescue.Tests.PlayMode
             var listenerBefore = AudioListener.volume;
 
             var go = new GameObject("TEST_Indoor");
+            // 必须远离原点：测试场景会自动启动 GameBootstrap，玩家生成在原点附近并下坠；
+            // 若音乐场摆在原点，玩家掉出盒子会触发 OnTriggerExit → 音量开始回弹，
+            // 断言就会截到回弹中途（0.6958 这类值），而不是稳态的 2/3。
+            go.transform.position = new Vector3(0f, 500f, 0f);
             var mz = go.AddComponent(MusicZoneType);
             MusicZoneType.GetField("kind", Inst).SetValue(mz, 0); // Indoor
             MusicZoneType.GetField("fadeSeconds", Inst).SetValue(mz, 0.1f);
             DirectorType.GetMethod("Enter", Stat).Invoke(null, new object[] { mz });
             yield return new WaitForSeconds(0.4f);
 
+            Assert.AreEqual(1, (int)DirectorType.GetProperty("ActiveZoneCount", Inst).GetValue(d, null),
+                "0.4s 后测试音乐场应仍处于激活态（未被其它 Enter/Exit 干扰）");
             Assert.AreEqual(2f / 3f, src.volume, 0.02f, "室内应渐变到原音量的 2/3");
             Assert.AreEqual(listenerBefore, AudioListener.volume, 0.0001f,
                 "不得改动 AudioListener.volume——全局音效设置须保持");
 
             DirectorType.GetMethod("Exit", Stat).Invoke(null, new object[] { mz });
-            yield return new WaitForEndOfFrame();
+            // 注意：batchmode（-runTests）下 WaitForEndOfFrame 不会恢复，会 180s 超时；用 yield return null 等一帧。
+            yield return null;
             DirectorType.GetMethod("ClearAll", Stat).Invoke(null, null);
             UnityEngine.Object.Destroy(go);
         }
@@ -96,6 +103,8 @@ namespace EggRescue.Tests.PlayMode
             Assert.Greater(filter.cutoffFrequency, 20000f, "离开音乐场后低通应处于全开");
 
             var go = new GameObject("TEST_Water");
+            // 同 IndoorZone：挪离原点，避免测试场景自动启动的玩家掉出触发盒触发 Exit。
+            go.transform.position = new Vector3(0f, 500f, 0f);
             var mz = go.AddComponent(MusicZoneType);
             MusicZoneType.GetField("kind", Inst).SetValue(mz, 1); // Underwater
             MusicZoneType.GetField("fadeSeconds", Inst).SetValue(mz, 0.1f);
@@ -120,7 +129,7 @@ namespace EggRescue.Tests.PlayMode
             var playerObj = pt.GetProperty("Instance", Stat).GetValue(null) as Component;
             Assert.IsNotNull(playerObj, "玩家不存在");
 
-            yield return new WaitForEndOfFrame();
+            yield return null; // batchmode 下不能等 WaitForEndOfFrame，等一帧即可让驱动 Update 写完全局参数
 
             // 验证写入通路：全局参数必须与驱动当前记录的推挤中心一致。
             // 这里不直接和玩家实时坐标比——测试框架下玩家位置会随其它用例漂移，
