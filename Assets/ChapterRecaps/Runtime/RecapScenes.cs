@@ -44,7 +44,6 @@ namespace EggRescue.Recaps
             {
                 var options = new LoadSceneParameters(LoadSceneMode.Additive);
 #if UNITY_EDITOR
-                // Play from an isolated project before the release build list is updated.
                 yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(path, options);
 #else
                 if (!Application.CanStreamedLevelBeLoaded(path))
@@ -57,10 +56,10 @@ namespace EggRescue.Recaps
                 foreach (var root in scene.GetRootGameObjects())
                     if (root.TryGetComponent(out player)) break;
 
-                if (player == null)
+                if (!player || !player.isActiveAndEnabled || !player.Ready)
                 {
                     yield return SceneManager.UnloadSceneAsync(scene);
-                    throw new InvalidOperationException("Missing ChapterRecap in " + path);
+                    throw new InvalidOperationException("Invalid ChapterRecap in " + path);
                 }
 
                 while (player && player.isActiveAndEnabled && !player.IsFinished)

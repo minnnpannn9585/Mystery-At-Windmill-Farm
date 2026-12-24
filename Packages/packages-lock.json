@@ -8,7 +8,7 @@
       "url": "https://packages.tuanjie.cn"
     },
     "com.ivanmurzak.unity.mcp": {
-      "version": "2.0.1",
+      "version": "2.1.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {

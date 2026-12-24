@@ -50,6 +50,7 @@ namespace EggRescue.Recaps
         public event Action<ChapterRecap> Finished;
         public float Position { get; private set; }
         public bool IsFinished { get; private set; }
+        internal bool Ready { get; private set; }
         public bool Hovering { get; private set; }
         public int Solved { get; private set; }
         public Clue Current => Solved < clues.Length ? clues[Solved] : null;
@@ -104,6 +105,15 @@ namespace EggRescue.Recaps
 
         void OnEnable()
         {
+            if (!stage || !film || !speaker || !spark || !hand || !repeat ||
+                clues == null || clues.Length == 0 || sounds == null ||
+                Array.Exists(clues, clue => clue == null || !clue.area ||
+                    clue.time < 0 || clue.time >= film.length))
+            {
+                Debug.LogWarning("[Recap] Incomplete scene: "+gameObject.scene.path);
+                enabled = false;
+                return;
+            }
             previousLock = Cursor.lockState;
             previousVisible = Cursor.visible;
             Cursor.lockState = CursorLockMode.None;
@@ -120,10 +130,12 @@ namespace EggRescue.Recaps
             AnimationPlayableOutput.Create(graph, "Recap", projector).SetSourcePlayable(strip);
             graph.Play();
             Replay();
+            Ready = true;
         }
 
         void OnDisable()
         {
+            Ready = false;
             if (graph.IsValid()) graph.Destroy();
             if (!ownsCursor) return;
             Cursor.lockState = previousLock;
@@ -151,6 +163,7 @@ namespace EggRescue.Recaps
 
         void Update()
         {
+            if (!Ready) return;
             var point = (Vector2)Input.mousePosition;
             bool down = Input.GetMouseButtonDown(0);
             if (Input.touchCount > 0)

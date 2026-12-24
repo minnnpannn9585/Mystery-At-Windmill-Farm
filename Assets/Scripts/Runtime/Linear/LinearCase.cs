@@ -1,11 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using EggRescue.Recaps;
 using UnityEngine;
 using EggRescue.MiniGame;
 
 namespace EggRescue
 {
-    // The fact log is part of the normal save file. Only Commit writes story or purchase facts.
+    // The fact log is part of the normal save file. Gameplay writes story or purchase facts through Commit.
     public sealed class LinearCase : MonoBehaviour
     {
         static LinearCase current;
@@ -142,7 +144,7 @@ namespace EggRescue
                 GameState.SetInt("CheeseCount",GameState.GetInt("CheeseCount")-a.price);
                 Commit(a);
             }
-            if(a.id=="comicDone") { LinearWorld.PlayComic(()=>{ Commit(a); Say(a.after,Release); }); return; }
+            if(a.id=="comicDone") { LinearWorld.PlayComic(()=>{ Commit(a); Say(a.after,()=>EndAction(a.id)); }); return; }
             Say(a.lines,()=>{
                 if (a.answers!=null && a.answers.Length>0) { Ask(a); return; }
                 if (!string.IsNullOrEmpty(a.puzzle)) { Puzzle(a); return; }
@@ -190,27 +192,101 @@ namespace EggRescue
         void Finish(CaseAction a)
         {
             if(a.price==0) Commit(a);
-            if(a.target=="bridge") Say(a.after,()=>view.HoldBridge(Release));
+            if(a.target=="bridge") Say(a.after,()=>view.HoldBridge(()=>EndAction(a.id)));
             else Say(a.after,()=>{
                 // Stay at the witness when a second piece is already in hand, or the frog
                 // is still asking questions. The player may close the menu between replies.
                 string next = a.id=="bucketTold"?"bootsTold":a.id=="bootsTold"?"bucketTold":
                     a.id=="frogStart"?"frogRound1":a.id=="frogRound1"?"frogRound2":a.id=="frogRound2"?"frogRound3":null;
                 if(next!=null && open.TryGetValue(a.target,out var choices) && choices.Exists(x=>x.id==next)) view.Pick(choices);
-                else Release();
+                else EndAction(a.id);
             });
         }
+
+        // Only the successful action path arrives here, after dialogue and any bridge hold.
+        // Commit already saved the milestone. Restoring a save never queues a recap.
+        void EndAction(string id)
+        {
+            RecapChapter chapter;
+            switch(id)
+            {
+                case "roofLook":      chapter=RecapChapter.Coop; break;
+                case "chicksConfess": chapter=RecapChapter.Crow; break;
+                case "bridgeStep":    chapter=RecapChapter.Feathers; break;
+                case "comicDone":     chapter=RecapChapter.RedRoof; break;
+                case "caseClosed":    chapter=RecapChapter.Home; break;
+                default: Release(); return;
+            }
+            if (GameEvents.InputLocked || RecapScenes.IsPlaying)
+            {
+                Debug.LogWarning("[Recap] Another modal owns input at "+id);
+                Release();
+                return;
+            }
+            StartCoroutine(PlayRecap(chapter));
+        }
+
+        IEnumerator PlayRecap(RecapChapter chapter)
+        {
+            // Keep pending until unload. Drive the iterator here to catch scene load failures.
+            var playback=RecapScenes.Play(chapter);
+            try
+            {
+                GameEvents.RaiseNotebookOpened();
+                while (true)
+                {
+                    bool more;
+                    try { more=playback.MoveNext(); }
+                    catch (Exception e)
+                    {
+                        Debug.LogWarning("[Recap] "+chapter+" skipped. "+e);
+                        break;
+                    }
+                    if (!more) break;
+                    yield return playback.Current;
+                }
+            }
+            finally
+            {
+                (playback as IDisposable)?.Dispose();
+                GameEvents.RaiseNotebookClosed();
+                Release();
+            }
+        }
+
         void Commit(CaseAction a)
         {
             if(Done(a.id)) return;
-            Mark(a.id);
-            if(a.grants!=null) foreach(var k in a.grants) Mark(k);
-            if(a.notes!=null) for(int i=0;i<a.notes.Length;i++)
-                if(CaseAction.ReadLine(a.notes[i],Done)!=null) Mark("note/"+a.id+"/"+i);
+            RecordFacts(a);
             LinearWorld.OnActionCommitted(a.id);
             Changed();
             SaveService.Save();
         }
+        // Also used by editor checkpoints. No effects, input or disk writes here.
+        internal static void RecordFacts(CaseAction a)
+        {
+            Mark(a.id);
+            if(a.grants!=null) foreach(var k in a.grants) Mark(k);
+            if(a.notes!=null) for(int i=0;i<a.notes.Length;i++)
+                if(CaseAction.ReadLine(a.notes[i],Done)!=null) Mark("note/"+a.id+"/"+i);
+        }
+
+#if UNITY_EDITOR
+        internal static void DebugPreview(RecapChapter chapter)
+        {
+            if (!Active || Busy || RecapScenes.IsPlaying) return;
+            current.pending = true;
+            current.StartCoroutine(current.PlayRecap(chapter));
+        }
+
+        internal static void DebugStartFinale(CaseAction action)
+        {
+            if (!Active || Busy || !action.Available(Done)) return;
+            if (action.id == "roofLook") LinearWorld.DebugLookAtRoof();
+            LinearWorld.BeforeInteract(action.target);
+            current.Begin(action);
+        }
+#endif
         internal void Release() { CaseSceneShot.End(); pending=false; blockedFrame=Time.frameCount; }
         void FinishSpeech()
         {

@@ -4,7 +4,7 @@
 
 双击 `Scenes` 下任一场景，按 Play。在画面里点击闪光旁的物件，或直接点星光。每次只需一下。动画会在下一条线索处等你，停留一会儿会有小手指向物件。单独运行时，结束后可以点右上角的手帐再看一遍。
 
-分章依据为 `scripts/dialogue_workbook.py` 中的 `CHAPTERS`。内容依据为 `Assets/Resources/GameData/linear_case.json` 的主线记录。下表的时长不含等候点击的时间。最后一列供以后接入使用，当前没有自动触发。
+分章依据为 `scripts/dialogue_workbook.py` 中的 `CHAPTERS`。内容依据为 `Assets/Resources/GameData/linear_case.json` 的主线记录。下表的时长不含等候点击的时间。最后一列是主线成功完成对应动作后自动播放的时机。
 
 | 章节 | 场景 | 依次点击 | 动画时长 | 建议播放时机 |
 | --- | --- | --- | ---: | --- |
@@ -18,11 +18,15 @@
 
 ## 接入游戏
 
-主场景、启动菜单、漫画流程和打包场景列表保持原样。目录外的 `GameBootstrap.AutoBoot` 增加了本场景目录的判断，单独按 Play 时跳过农场玩家与 HUD 的创建。文件夹改名时要同步调整这一判断和 `RecapScenes.Folder`。
+主场景沿用原启动和漫画流程。五个回顾场景已按章节顺序加入默认打包列表，排在开始菜单和主场景之后。目录外的 `GameBootstrap.AutoBoot` 增加了本场景目录的判断，单独按 Play 时跳过农场玩家与 HUD 的创建。文件夹改名时要同步调整这一判断和 `RecapScenes.Folder`。
+
+主线使用 LinearCase.EndAction，仅在成功动作的后续对白结束后派发。桥头要先按“继续”，漫画要先读完离屋对白。回顾期间维持输入锁，卸载后再归还控制。缺场景或无效播放器时记录警告并继续主线。沿用已经保存的 caseB/ 进度，读档不补播，中途退出也不会强制重看。拒绝、放弃小游戏和重听证词均不会触发。
+
+LinearCasePlaySmoke 在隔离工程跑完整路线和付费分支时，会依次点完五段回顾及分支重走的最后两段，检查顺序、场景、输入锁和结束事件。
 
 在常驻的主流程协程里可调用 `yield return RecapScenes.Play(RecapChapter.Coop);`。枚举按表格顺序为 `Coop`、`Crow`、`Feathers`、`RedRoof`、`Home`。入口以 Additive 方式加载，保留当前活动场景，等最后一帧停留结束才卸载回顾并返回。一次播放一段，宿主协程应持续到卸载结束。
 
-- 编辑器可以直接按路径测试。发布前，在所用的 Build Settings / Build Profile 中勾选以上五个场景。默认工程的打包列表尚未加入这五项。
+- 编辑器可以直接按路径测试。发布前，在所用的 Build Settings / Build Profile 中勾选以上五个场景。切换自定义 Build Profile 时再核对该列表。
 - 由宿主管理主角、镜头和快捷键的输入锁。若已处于主流程的对话、过桥或手帐锁中，请沿用原来的锁，等卸载完毕后再释放。播放器支持 `Time.timeScale == 0`，自身不更改全局时间或暂停状态。
 - 独立的演出画布盖住原 UI，使用原项目的鼠标和触摸输入。按下时只检测当前热区、星光和提示手。无需额外 EventSystem。加载到已有相机和监听器的场景时停用预览相机和监听器。
 - 如需自己管理加载，可以通过 `RecapScenes.PathFor` 取得路径，从新场景的根节点取 `ChapterRecap`，监听 `Finished` 或 Inspector 里的 `onFinished`。每次完整播放触发一次。自行加载时由调用方卸载。独立预览的回放入口只在单场景运行时显示。

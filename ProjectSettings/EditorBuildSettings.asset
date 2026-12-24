@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Mechanics_Code.unity
     guid: c03254a9edb1e4de9a9a5f4496d0ef45
+  - enabled: 1
+    path: Assets/ChapterRecaps/Scenes/Recap01_Coop.unity
+    guid: c4092e31a72ec41c0941618ff34329f2
+  - enabled: 1
+    path: Assets/ChapterRecaps/Scenes/Recap02_Crow.unity
+    guid: 053e238d8f8ad44adb03c30f2ca32e34
+  - enabled: 1
+    path: Assets/ChapterRecaps/Scenes/Recap03_Feathers.unity
+    guid: f670ee32c01fe4c009c3ab701b7c33f2
+  - enabled: 1
+    path: Assets/ChapterRecaps/Scenes/Recap04_RedRoof.unity
+    guid: bf1816dbbfaad49f9912b02a8d1e7d77
+  - enabled: 1
+    path: Assets/ChapterRecaps/Scenes/Recap05_Home.unity
+    guid: 8b37c105adbe74f4ab2d5e66ea104d7f
   m_BuildProfiles: []
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: c2a1503215ad44098bfd033198fb11f0, type: 2}
