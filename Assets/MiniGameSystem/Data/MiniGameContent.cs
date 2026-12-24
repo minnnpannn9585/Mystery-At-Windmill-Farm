@@ -12,9 +12,7 @@ namespace EggRescue.MiniGame
         public Vector2 Pos;
         public float Radius = 60f;
         /// <summary>
-        /// 可选：Resources 路径的目标贴图（T6 镊取局的绒毛 / 兽毛等）。
-        /// 有值时模板在目标点铺这张图，夹起后放大展示便于辨认轮廓（19 文档 §11.2）。
-        /// 留空则用色块占位。
+        /// 目标图资源。T1 用作发现缩略图，T2 用于独立物证，T6 用于夹取物。
         /// </summary>
         public string SpritePath;
 
@@ -96,6 +94,7 @@ namespace EggRescue.MiniGame
         public string Label;
         public Vector2 Pos;
         public Vector2 Size;
+        public string SpritePath;
 
         public MiniGameSegment() { }
 
@@ -145,6 +144,7 @@ namespace EggRescue.MiniGame
         public Vector2 Size = new Vector2(460f, 400f);
         /// <summary>可选：Resources 下的 Sprite 路径；留空则用 Shape + Color 程序化画。</summary>
         public string SpritePath;
+        public string BackSpritePath;
         public Color Color = Color.white;
         /// <summary>程序化形状，供无贴图时区分炭块 / 叶片 / 石子。</summary>
         public FlipShape Shape = FlipShape.Rect;
@@ -247,6 +247,7 @@ namespace EggRescue.MiniGame
         /// 多物体局（FlipObjects 非空）忽略此字段，各物件用自己的 SpritePath。
         /// </summary>
         public string ObjectSpritePath;
+        public string ObjectBackSpritePath;
 
         /// <summary>
         /// T3 多物体翻转布局（§8.10）。非空时 RotateBoard 走多物体路径；
@@ -300,6 +301,7 @@ namespace EggRescue.MiniGame
                 Segments = (MiniGameSegment[])Segments.Clone(),
                 Faces = (MiniGameFace[])Faces.Clone(),
                 ObjectSpritePath = ObjectSpritePath,
+                ObjectBackSpritePath = ObjectBackSpritePath,
                 FlipObjects = (MiniGameFlipObject[])FlipObjects.Clone(),
             };
         }

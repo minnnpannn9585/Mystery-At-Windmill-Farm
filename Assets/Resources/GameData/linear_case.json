@@ -86,7 +86,7 @@
       ],
       "puzzle": "Q02",
       "until": [
-        "chicksMonster"
+        "chicksConfess"
       ]
     },
     {
@@ -106,7 +106,7 @@
       ],
       "puzzle": "Q03",
       "until": [
-        "chicksMonster"
+        "chicksConfess"
       ]
     },
     {
@@ -130,7 +130,7 @@
       ],
       "puzzle": "Q04",
       "until": [
-        "chicksMonster"
+        "chicksConfess"
       ]
     },
     {
@@ -729,7 +729,7 @@
       ],
       "puzzle": "Q14",
       "until": [
-        "catReveal"
+        "windowOpen"
       ]
     },
     {
@@ -748,7 +748,7 @@
       ],
       "puzzle": "Q15",
       "until": [
-        "catReveal"
+        "windowOpen"
       ]
     },
     {
@@ -761,14 +761,14 @@
       ],
       "after": [
         "芦笛　这撮毛真软，跟旁边那根硬草一捏就能分出来。",
-        "[nestBlackFur]芦笛　跟巢边那撮毛一个颜色。乌鸦什么时候长毛了？"
+        "[nestBlackFur][!catReveal]芦笛　跟巢边那撮毛一个颜色。乌鸦什么时候长毛了？"
       ],
       "notes": [
         "门廊有一撮柔软的深色细毛。"
       ],
       "puzzle": "Q16",
       "until": [
-        "catReveal"
+        "windowOpen"
       ]
     },
     {
@@ -787,7 +787,7 @@
       ],
       "puzzle": "Q17",
       "until": [
-        "catReveal"
+        "windowOpen"
       ]
     },
     {

@@ -6,6 +6,34 @@ using UnityEngine.UI;
 
 namespace EggRescue.MiniGame.Boards
 {
+    // 拨开、证词与镊取共用 id@x:y。旧存档只有 id 时由模板提供默认位置。
+    internal static class SavedPiecePosition
+    {
+        public static string Encode(string id, Vector2 point)
+        {
+            return id + "@" + point.x.ToString("R", CultureInfo.InvariantCulture)
+                + ":" + point.y.ToString("R", CultureInfo.InvariantCulture);
+        }
+
+        public static bool TryRead(string token, out string id, out Vector2? point)
+        {
+            point = null;
+            int at = token.IndexOf('@');
+            id = at < 0 ? token : token.Substring(0, at);
+            if (string.IsNullOrEmpty(id)) return false;
+            if (at < 0) return true;
+            var xy = token.Substring(at + 1).Split(':');
+            float x, y;
+            if (xy.Length != 2 ||
+                !float.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out x) ||
+                !float.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out y) ||
+                float.IsNaN(x) || float.IsNaN(y) || float.IsInfinity(x) || float.IsInfinity(y))
+                return false;
+            point = new Vector2(x, y);
+            return true;
+        }
+    }
+
     /// <summary>
     /// T2 寻找线索（§7）。Q10 / Q12 的前半段。
     ///
@@ -61,13 +89,17 @@ namespace EggRescue.MiniGame.Boards
             {
                 var spec = Content.Targets[i];
                 var rect = MiniGameUIKit.Panel(Body, "Target_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Yellow, 0.85f), 16f, true);
+                    Color.clear, 16f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                    BodyPoint(spec.Pos.x, spec.Pos.y), new Vector2(120f, 120f));
+                    BodyPoint(spec.Pos.x, spec.Pos.y), Vector2.one * Mathf.Max(120f, spec.Radius * 2f));
 
-                var mark = MiniGameUIKit.Label(rect, "Mark", 22f, MiniGameTheme.Deep);
-                MiniGameUIKit.Stretch(mark.rectTransform);
-                mark.text = spec.Label;
+                // 灰羽与泥羽由绵羊章绘制，Q10 两处痕迹在底图里。独立白石放在草束下。
+                if (!string.IsNullOrEmpty(spec.SpritePath))
+                {
+                    var art = MiniGameUIKit.SpriteArt(rect, "Evidence", spec.SpritePath, Color.white);
+                    MiniGameUIKit.Place(art, Vector2.one * .5f, Vector2.one * .5f,
+                        Vector2.zero, Vector2.one * (spec.Radius * 2f));
+                }
 
                 var group = rect.gameObject.AddComponent<CanvasGroup>();
                 group.alpha = 1f;
@@ -76,6 +108,7 @@ namespace EggRescue.MiniGame.Boards
                 var button = rect.gameObject.AddComponent<Button>();
                 button.targetGraphic = rect.GetComponent<Image>();
                 button.interactable = false;
+                if (DefId == "L03" || DefId == "L05") HoverArtwork(rect, Body.Find("羽枝") as RectTransform);
                 var captured = i;
                 button.onClick.AddListener(() => OnTargetClicked(captured));
 
@@ -101,15 +134,8 @@ namespace EggRescue.MiniGame.Boards
                     MiniGameTheme.Alpha(new Color(0.72f, 0.62f, 0.32f), 0.95f), 14f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, seg.Size);
 
-                if (Def.Id == "L03" || Def.Id == "L05")
-                {
-                    rect.GetComponent<Image>().color = Def.Id == "L05"
-                        ? new Color(.89f, .84f, .74f)
-                        : new Color(.73f, .60f, .35f);
-                    var caption = MiniGameUIKit.Label(rect, "遮挡物", 25, MiniGameTheme.Deep);
-                    MiniGameUIKit.Stretch(caption.rectTransform);
-                    caption.text = seg.Label;
-                }
+                if (!string.IsNullOrEmpty(seg.SpritePath))
+                    MiniGameUIKit.SetArtwork(rect, seg.SpritePath);
 
                 var piece = AddPiece(seg.Id, rect, home);
                 _bundles.Add(new BundleView
@@ -162,12 +188,14 @@ namespace EggRescue.MiniGame.Boards
         List<BundleView> CurrentBlockers(TargetView target)
         {
             _scratchBlockers.Clear();
-            for (var i = 0; i < target.Blockers.Count; i++)
+            for (var i = 0; i < _bundles.Count; i++)
             {
-                var b = target.Blockers[i];
+                var b = _bundles[i];
                 if (b.Rect == null) continue;
+                // 干扰草束不扩大判定框，但拖到羽毛上时也会重新遮挡证物。
+                var guard = target.Blockers.Contains(b) ? target.GuardSize : target.Rect.rect.size;
                 if (Overlaps(b.Rect.anchoredPosition, b.Rect.rect.size,
-                        target.GuardCenter, target.GuardSize))
+                        target.GuardCenter, guard))
                     _scratchBlockers.Add(b);
             }
             return _scratchBlockers;
@@ -185,11 +213,7 @@ namespace EggRescue.MiniGame.Boards
                 if (target.Confirmed) continue;
 
                 var clear = CurrentBlockers(target).Count == 0;
-                if (target.Revealed == clear)
-                {
-                    // 首次进入也要把 Button 状态刷一遍（Revealed 初值 false、clear 多为 false 时不必改）
-                    if (!clear && !target.Button.interactable) continue;
-                }
+                if (target.Revealed == clear && target.Button.interactable == clear) continue;
 
                 target.Revealed = clear;
                 target.Group.alpha = 1f;
@@ -206,6 +230,11 @@ namespace EggRescue.MiniGame.Boards
 
         // ---------------- 交互 ----------------
 
+        protected override void OnPieceClick(MiniGamePiece piece)
+        {
+            if (piece != null) piece.Handle.SyncTo(piece.DragOrigin);
+        }
+
         protected override JudgeResult OnJudge()
         {
             // 挪障碍不计分：计分只发生在点击确认（§7.5）
@@ -214,9 +243,9 @@ namespace EggRescue.MiniGame.Boards
 
         void OnTargetClicked(int index)
         {
-            if (index < 0 || index >= _targets.Count) return;
+            if (InputLocked || index < 0 || index >= _targets.Count) return;
             var target = _targets[index];
-            if (!target.Revealed || target.Confirmed) return;
+            if (!target.Revealed || target.Confirmed || CurrentBlockers(target).Count != 0) return;
 
             target.Confirmed = true;
             target.Button.interactable = false;
@@ -225,7 +254,7 @@ namespace EggRescue.MiniGame.Boards
             target.Rect.localScale = Vector3.one;
             FlashHighlight(target.Rect, MiniGameTheme.Yellow, 3);
             var image = target.Rect.GetComponent<Image>();
-            if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.85f);
+            if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.2f);
 
             MarkRailDone(target);
             Judge.Advance();
@@ -264,10 +293,40 @@ namespace EggRescue.MiniGame.Boards
 
                 var blockers = CurrentBlockers(target);
                 for (var b = 0; b < blockers.Count; b++)
+                {
                     ShowHighlight(blockers[b].Rect, MiniGameTheme.Yellow, 3f);
+                    ShowDragDirection(blockers[b].Rect);
+                }
                 ShowHighlight(target.Rect, MiniGameTheme.Blue, 3f);
                 return;
             }
+        }
+
+        void ShowDragDirection(RectTransform obstacle)
+        {
+            // 初始障碍均可向左移出判定框。箭头画在草束上沿，不盖住目标。
+            var anchor = MiniGameUIKit.Node(obstacle, "DragLeft");
+            MiniGameUIKit.Place(anchor, new Vector2(.5f, 1f), Vector2.one * .5f,
+                new Vector2(0f, -14f), Vector2.zero);
+            ArrowStroke(anchor, Vector2.zero, 93f, 0f);
+            ArrowStroke(anchor, new Vector2(-35, 10), 32f, 44f);
+            ArrowStroke(anchor, new Vector2(-35, -10), 32f, -44f);
+            StartCoroutine(HideArrow(anchor));
+        }
+
+        System.Collections.IEnumerator HideArrow(RectTransform anchor)
+        {
+            yield return new WaitForSecondsRealtime(3f);
+            if (anchor != null) Destroy(anchor.gameObject);
+        }
+
+        static void ArrowStroke(RectTransform anchor, Vector2 center, float width, float angle)
+        {
+            var edge = MiniGameUIKit.Panel(anchor, "Edge", MiniGameTheme.Deep, 7f);
+            MiniGameUIKit.Place(edge, Vector2.one * .5f, Vector2.one * .5f, center, new Vector2(width + 4, 14));
+            edge.localRotation = Quaternion.Euler(0, 0, angle);
+            var fill = MiniGameUIKit.Panel(edge, "Arrow", MiniGameTheme.Yellow, 5f);
+            MiniGameUIKit.Place(fill, Vector2.one * .5f, Vector2.one * .5f, Vector2.zero, new Vector2(width, 9));
         }
 
         // ---------------- 进度 ----------------
@@ -279,7 +338,6 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
 
             var raw = MagnifierBoard.Csv(progress.MaskBase64);
             var parts = raw.Split('|');
@@ -288,28 +346,13 @@ namespace EggRescue.MiniGame.Boards
                 var tokens = parts[0].Split(',');
                 for (var i = 0; i < tokens.Length; i++)
                 {
-                    var bundle = FindBundle(tokens[i]);
+                    string id;
+                    Vector2? position;
+                    if (!SavedPiecePosition.TryRead(tokens[i], out id, out position)) continue;
+                    var bundle = FindBundle(id);
                     if (bundle == null) continue;
-                    var at = tokens[i].IndexOf('@');
-                    if (at < 0)
-                    {
-                        // 旧存档：没有坐标，统一放到判定框外的左下角
-                        bundle.Rect.anchoredPosition = new Vector2(150f + i * 120f, -80f);
-                    }
-                    else
-                    {
-                        var id = tokens[i].Substring(0, at);
-                        bundle = FindBundle(id);
-                        if (bundle == null) continue;
-                        var xy = tokens[i].Substring(at + 1).Split(':');
-                        float x, y;
-                        if (xy.Length == 2 &&
-                            float.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out x) &&
-                            float.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out y))
-                            bundle.Rect.anchoredPosition = new Vector2(x, y);
-                    }
-                    bundle.Piece.HomePos = bundle.Rect.anchoredPosition;
-                    bundle.Piece.Handle.SyncTo(bundle.Rect.anchoredPosition);
+                    bundle.Piece.HomePos = position ?? new Vector2(130f + i * 52f, -80f);
+                    bundle.Piece.Handle.SyncTo(bundle.Piece.HomePos);
                     bundle.Moved = (bundle.Rect.anchoredPosition - bundle.Origin).sqrMagnitude > 1f;
                 }
             }
@@ -329,7 +372,7 @@ namespace EggRescue.MiniGame.Boards
                         target.Button.interactable = false;
                         target.Rect.localScale = Vector3.one;
                         var image = target.Rect.GetComponent<Image>();
-                        if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.85f);
+                        if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.2f);
                         MarkRailDone(target);
                         break;
                     }
@@ -337,6 +380,10 @@ namespace EggRescue.MiniGame.Boards
             }
 
             RefreshCoverage();
+            // 以去重后的真实调查项恢复。旧进度里的陈旧计数不能单独触发提交。
+            int count = 0;
+            foreach (var item in _targets) if (item.Confirmed) count++;
+            Judge.SetDone(count);
         }
 
         public override MiniGameProgress CaptureProgress()
@@ -347,8 +394,7 @@ namespace EggRescue.MiniGame.Boards
             {
                 var b = _bundles[i];
                 var p = b.Rect != null ? b.Rect.anchoredPosition : b.Origin;
-                bundles.Add(b.Id + "@" + p.x.ToString("F1", CultureInfo.InvariantCulture)
-                            + ":" + p.y.ToString("F1", CultureInfo.InvariantCulture));
+                bundles.Add(SavedPiecePosition.Encode(b.Id, p));
             }
 
             var confirmed = new List<string>();

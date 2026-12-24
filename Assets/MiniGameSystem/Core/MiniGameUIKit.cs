@@ -95,6 +95,22 @@ namespace EggRescue.MiniGame
             return rect;
         }
 
+        // 只替换图形，保留按钮、拖放物与格子的 RectTransform 和拾取范围。
+        public static void SetArtwork(RectTransform rect, string path, bool sliced = false)
+        {
+            var sprite = Resources.Load<Sprite>(path);
+            if (sprite == null)
+            {
+                Debug.LogWarning("调查图缺失 " + path);
+                return;
+            }
+            var image = rect.GetComponent<Image>();
+            image.sprite = sprite;
+            image.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
+            image.pixelsPerUnitMultiplier = 1f;
+            image.color = Color.white;
+        }
+
         public static TMP_Text Label(Transform parent, string name, float size, Color color,
             TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
@@ -104,6 +120,12 @@ namespace EggRescue.MiniGame
             var font = MiniGameTheme.Font;
             if (font != null) text.font = font;
             text.fontSize = size;
+            if (GameLocale.IsEnglish && size >= 12f)
+            {
+                text.enableAutoSizing = true;
+                text.fontSizeMin = Mathf.Max(11f, size * .7f);
+                text.fontSizeMax = size;
+            }
             text.alignment = align;
             text.color = color;
             text.enableWordWrapping = false;
@@ -146,7 +168,7 @@ namespace EggRescue.MiniGame
             {
                 var label = Label(go.transform, "Caption", fontSize, ink);
                 Stretch(label.rectTransform);
-                label.text = caption;
+                label.text = MiniGameText.T(caption);
             }
             return button;
         }

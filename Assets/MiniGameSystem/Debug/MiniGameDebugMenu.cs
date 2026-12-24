@@ -136,7 +136,7 @@ namespace EggRescue.MiniGame.EditorTools
                     : "未打开";
 
             var board = MiniGameHost.IsOpen ? FindObjectOfType<TestimonyBoard>() : null;
-            var t7 = board != null;
+            var t7 = board != null && !MiniGameHost.InputLocked;
             if (_add != null) _add.interactable = t7;
             if (_remove != null) _remove.interactable = t7 && board.CardCount > 1;
         }
@@ -144,7 +144,7 @@ namespace EggRescue.MiniGame.EditorTools
         /// <summary>先关掉当前局（收尾是协程），等关干净再开目标局，避免 "already open"。</summary>
         void JumpTo(string id)
         {
-            if (_jumping || _choosingChapter || Recaps.RecapScenes.IsPlaying) return;
+            if (MiniGameHost.InputLocked || _jumping || _choosingChapter || Recaps.RecapScenes.IsPlaying) return;
             StartCoroutine(JumpRoutine(id));
         }
 

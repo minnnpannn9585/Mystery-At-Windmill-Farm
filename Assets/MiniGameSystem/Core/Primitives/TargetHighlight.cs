@@ -30,7 +30,8 @@ namespace EggRescue.MiniGame
             var image = go.GetComponent<Image>();
             image.raycastTarget = false;
             image.type = Image.Type.Sliced;
-            HudPaperStyle.ApplyShape(image, 24f);
+            HudPaperStyle.ApplyShape(image, 4f);
+            image.fillCenter = false;
             var highlight = go.AddComponent<TargetHighlight>();
             highlight._ring = image;
             highlight._ringRect = (RectTransform)go.transform;

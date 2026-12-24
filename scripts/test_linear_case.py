@@ -105,6 +105,20 @@ class CaseDataTests(unittest.TestCase):
                 self.assertTrue(body.strip())
                 self.assertNotIn(reply, a.get('lines', []) + a.get('after', []))
 
+    def test_extra_clues_stay_available_until_their_story_deadlines(self):
+        for group, gate, limit in ((TRACES, 'chicksMonster', 'chicksConfess'),
+                                   (RESIDENT, 'catReveal', 'windowOpen')):
+            for taken in itertools.combinations(group, 2):
+                options = set(group) - set(taken)
+                ready = before(gate).difference(group).union(taken)
+                state = step(ready, gate)
+                self.assertTrue(options <= playable(state))
+                state = before(limit).difference(group).union(taken)
+                self.assertTrue(options <= playable(state))
+                self.assertFalse(options & playable(step(state, limit)))
+        self.assertFalse(open_('catMarks', before('doorTried')))
+        self.assertFalse(open_('bootsFound', before('catTasks')))
+
     def test_opening_and_case_gates(self):
         self.assertEqual({'commission'}, {x for x in playable(set()) if not BY_ID[x].get('optional')})
         self.assertFalse(stock(set()))

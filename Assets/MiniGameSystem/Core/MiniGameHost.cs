@@ -17,6 +17,8 @@ namespace EggRescue.MiniGame
             get { return _runner != null && _runner.IsOpen; }
         }
 
+        internal static bool InputLocked => IsOpen && _runner.InputLocked;
+
         public static string CurrentId
         {
             get { return _runner != null ? _runner.CurrentId : null; }
@@ -39,6 +41,11 @@ namespace EggRescue.MiniGame
 
         public static bool Open(MiniGameDef def, Action onReturn = null)
         {
+            return OpenWithCommit(def, onReturn, null);
+        }
+
+        internal static bool OpenWithCommit(MiniGameDef def, Action onReturn, Action commit)
+        {
             if (def == null) { Debug.LogError("[MiniGame] null def"); return false; }
             if (IsOpen)
             {
@@ -56,7 +63,7 @@ namespace EggRescue.MiniGame
             // 注册表 / 样例返回的是共享内容。模板运行时会改写 Cards（T7 的 Debug 增减卡），
             // 不隔离的话上一局的改动会带进下一局。每局拿自己那份浅拷贝。
             content = content.Clone();
-            var ok = Runner.OpenDef(def, content, onReturn);
+            var ok = Runner.OpenDef(def, content, onReturn, commit);
             // 开局成败各留一行：M1 自检全靠这行判断「按了键到底有没有开起来」，
             // 只报错不报成功的话，失败和「键没生效」在控制台里长得一模一样。
             if (ok) Debug.Log("[MiniGame] opened " + def.Id + " (" + def.Template + ")");
@@ -119,6 +126,8 @@ namespace EggRescue.MiniGame
         MiniGameBoard _board;
         MiniGameBackdrop _backdrop;
         Action _onReturn;
+        Action _commit;
+        internal bool InputLocked => _board != null && _board.InputLocked;
         float _prevTimeScale = 1f;
         bool _closing;
         bool _dialogueWasHidden;
@@ -147,10 +156,22 @@ namespace EggRescue.MiniGame
             go.AddComponent<StandaloneInputModule>();
         }
 
-        public bool OpenDef(MiniGameDef def, MiniGameContent content, Action onReturn)
+        public bool OpenDef(MiniGameDef def, MiniGameContent content, Action onReturn, Action commit = null)
         {
             if (_board != null) return false;
 
+            _onReturn = onReturn;
+            _commit = commit;
+            _closing = false;
+
+            if (!Attach(def)) return false;
+            BeginSession();
+            _board.Initialize(def, content, (RectTransform)_board.transform);
+            return true;
+        }
+
+        bool Attach(MiniGameDef def)
+        {
             var go = new GameObject("Board_" + def.Id, typeof(RectTransform));
             var rect = (RectTransform)go.transform;
             rect.SetParent(_root, false);
@@ -165,11 +186,24 @@ namespace EggRescue.MiniGame
             }
 
             _board = board;
-            _onReturn = onReturn;
-            _closing = false;
 
             board.OnSubmit += HandleSubmit;
             board.OnExit += HandleExit;
+            return true;
+        }
+
+        void Detach()
+        {
+            if (_board == null) return;
+            _board.OnSubmit -= HandleSubmit;
+            _board.OnExit -= HandleExit;
+            _board.gameObject.SetActive(false);
+            Destroy(_board.gameObject);
+            _board = null;
+        }
+
+        void BeginSession()
+        {
 
             // 全屏小游戏期间把对白界面藏起来，否则它会和小游戏 UI 叠在一起。
             // 只藏表现、不动对白状态机——证词局的 gate 还要在收尾时 ResumeGate 接回剧情。
@@ -189,9 +223,6 @@ namespace EggRescue.MiniGame
             _backdrop.Begin(this);
 
             EnterLock();
-
-            board.Initialize(def, content, rect);
-            return true;
         }
 
         /// <summary>模板 → 板子（§18.1 M2：七块板一一落地，不再回落 Debug）。</summary>
@@ -227,25 +258,31 @@ namespace EggRescue.MiniGame
 
         // ---------------- 提交 ----------------
 
-        /// <summary>本局成功后要无缝接上的续段（Q12 → Q12B）。仅在提交完成时设置。</summary>
-        MiniGameDef _pendingContinuation;
-
         void HandleSubmit(MiniGameBoard board)
         {
+            if (_closing || board != _board) return;
             var def = board.Definition;
             RecordSubmission(def);
-            SaveService.Save();
-
-            // §7.8 Q12「拨开 + 翻面同一局」：拨草段完成先记住续段，等入册演出 + 拆板子后再开。
-            // 续段本身已完成时不接（读档 / 重复进入直接回原出口）。
-            _pendingContinuation = null;
             if (!string.IsNullOrEmpty(def.ContinuationId))
             {
                 var next = MiniGameRegistry.Get(def.ContinuationId);
-                if (next != null && !IsSubmitted(next) && MiniGameRegistry.Content(next) != null)
-                    _pendingContinuation = next;
+                if (next != null && !IsSubmitted(next))
+                {
+                    // 只保存拨草检查点。沿用同一画布、遮罩、暂停和回调，直接进入推镜。
+                    SaveService.Save();
+                    var content = MiniGameRegistry.Content(next);
+                    if (content == null) { Teardown(false); return; }
+                    Detach();
+                    if (!Attach(next)) { Teardown(false); return; }
+                    _board.Initialize(next, content.Clone(), (RectTransform)_board.transform);
+                    return;
+                }
             }
-
+            // 写盘时同时包含小游戏提交标志、线性事实和笔记。演出结束只负责恢复现场。
+            var commit = _commit;
+            _commit = null;
+            commit?.Invoke();
+            SaveService.Save();
             MiniGameResultFlight.Play(_canvas, board, () => Teardown(true));
         }
 
@@ -268,7 +305,7 @@ namespace EggRescue.MiniGame
             if (def == null) return;
             var firstTime = !IsSubmitted(def);
 
-            if (!string.IsNullOrEmpty(def.SubmitVar))
+            if (firstTime && !string.IsNullOrEmpty(def.SubmitVar))
             {
                 if (def.SubmitIsInt) GameState.SetInt(def.SubmitVar, def.IntSubmitValue);
                 else GameState.SetBool(def.SubmitVar, true);
@@ -281,7 +318,7 @@ namespace EggRescue.MiniGame
         public static bool IsSubmitted(MiniGameDef def)
         {
             if (def == null || string.IsNullOrEmpty(def.SubmitVar)) return false;
-            if (def.SubmitIsInt) return GameState.GetInt(def.SubmitVar) == def.IntSubmitValue;
+            if (def.SubmitIsInt) return GameState.GetInt(def.SubmitVar) >= def.IntSubmitValue;
             return GameState.GetBool(def.SubmitVar);
         }
 
@@ -293,7 +330,9 @@ namespace EggRescue.MiniGame
             if (exit != MiniGameExit.Completed)
             {
                 // 退出要留档：进度保留，线索不发（§4.4 Exit 行）
-                MiniGameSave.Capture(board.CaptureProgress());
+                var progress = board.CaptureProgress();
+                progress.InProgress = true;
+                MiniGameSave.Capture(progress);
                 SaveService.Save();
             }
             Teardown(exit == MiniGameExit.Completed);
@@ -319,14 +358,7 @@ namespace EggRescue.MiniGame
 
         void FinishTeardown(bool submitted)
         {
-            if (_board != null)
-            {
-                _board.OnSubmit -= HandleSubmit;
-                _board.OnExit -= HandleExit;
-                Destroy(_board.gameObject);
-                _board = null;
-            }
-
+            Detach();
             if (_backdrop != null)
             {
                 Destroy(_backdrop.gameObject);
@@ -349,17 +381,7 @@ namespace EggRescue.MiniGame
             _onReturn = null;
             _closing = false;
 
-            // 续段优先：按住原 callback（回场景出口），先无缝开续段；
-            // 续段关闭时再把 callback 交给它，保证「两次交互、一次回场景」。
-            var continuation = _pendingContinuation;
-            _pendingContinuation = null;
-            if (continuation != null && submitted)
-            {
-                var returnToScene = callback;
-                if (MiniGameHost.Open(continuation, () => { if (returnToScene != null) returnToScene(); }))
-                    return;
-            }
-
+            _commit = null;
             if (callback != null) callback();
         }
 

@@ -35,13 +35,18 @@ namespace EggRescue.MiniGame.Boards
         string _dishId;
 
         RectTransform _tweezer;
+        Sprite _openTool;
+        Sprite _closedTool;
+        Image _toolArt;
         RectTransform _dishRect;
         float _tweezerAngle;
         float _lastPointerX;
         bool _emptyShown;
         float _emptyUntil;
+        ItemView _pausedGrip;
 
         JudgeMode Mode { get { return Def != null ? Def.Mode : JudgeMode.Discrete; } }
+        protected override bool KeepOnEmpty { get { return false; } }
 
         protected override string FooterText
         {
@@ -63,7 +68,7 @@ namespace EggRescue.MiniGame.Boards
                 _dish = new Rect(dish.Pos.x, -dish.Pos.y - dish.Size.y, dish.Size.x, dish.Size.y);
                 _dishCenter = new Vector2(dish.Pos.x + dish.Size.x * 0.5f, -dish.Pos.y - dish.Size.y * 0.5f);
 
-                var plate = MiniGameUIKit.Panel(Body, "Dish", MiniGameTheme.Alpha(MiniGameTheme.Yellow, 0.28f), 100f);
+                var plate = MiniGameUIKit.SpriteArt(Body, "Dish", "MiniGameArt/T6_dish", Color.white);
                 _dishRect = plate;
                 MiniGameUIKit.Place(plate, new Vector2(0f, 1f), new Vector2(0f, 1f),
                     BodyPoint(dish.Pos.x, dish.Pos.y), dish.Size);
@@ -96,10 +101,7 @@ namespace EggRescue.MiniGame.Boards
                 {
                     var art = MiniGameUIKit.SpriteArt(rect, "Art", spec.SpritePath, Color.white);
                     MiniGameUIKit.Stretch(art);
-                    var nameTag = MiniGameUIKit.Label(rect, "Text", 16f, MiniGameTheme.Deep);
-                    MiniGameUIKit.Place(nameTag.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                        new Vector2(0f, 2f), new Vector2(ItemSize.x, 26f));
-                    nameTag.text = spec.Label;
+                    rect.GetComponent<Image>().color = Color.clear;
                 }
                 else
                 {
@@ -118,17 +120,13 @@ namespace EggRescue.MiniGame.Boards
             }
 
             // 镊子：按住才出现，不是常驻光标（§11.4）
-            _tweezer = MiniGameUIKit.Node(Body, "Tweezer");
-            MiniGameUIKit.Place(_tweezer, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                Vector2.zero, new Vector2(70f, 70f));
-            var armL = MiniGameUIKit.Panel(_tweezer, "ArmL", MiniGameTheme.Deep, 4f);
-            MiniGameUIKit.Place(armL, new Vector2(0.5f, 0.5f), new Vector2(1f, 0f),
-                new Vector2(-2f, 0f), new Vector2(44f, 4f));
-            armL.localEulerAngles = new Vector3(0f, 0f, 28f);
-            var armR = MiniGameUIKit.Panel(_tweezer, "ArmR", MiniGameTheme.Deep, 4f);
-            MiniGameUIKit.Place(armR, new Vector2(0.5f, 0.5f), new Vector2(1f, 1f),
-                new Vector2(-2f, 0f), new Vector2(44f, 4f));
-            armR.localEulerAngles = new Vector3(0f, 0f, -28f);
+            _tweezer = MiniGameUIKit.SpriteArt(Body, "Tweezer", "MiniGameArt/SP_W_tweezers_Q03Q16", Color.white);
+            _toolArt = _tweezer.GetComponent<Image>();
+            _openTool = _toolArt.sprite;
+            _closedTool = Resources.Load<Sprite>("MiniGameArt/W06_closed");
+            // 锚定镊尖，图形不拦截鼠标，也不参与拾取或放下判定。
+            MiniGameUIKit.Place(_tweezer, new Vector2(0f, 1f), new Vector2(.17f, .07f),
+                Vector2.zero, new Vector2(100f, 150f));
             _tweezer.gameObject.SetActive(false);
 
             Judge.Total = Mode == JudgeMode.Step ? 2 : Mathf.Max(1, _items.Count);
@@ -142,6 +140,15 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void OnCarryBegin(Vector2 local)
         {
+            _emptyShown = false;
+            if (_pausedGrip != null && CarryingPiece != _pausedGrip.Piece)
+                _pausedGrip.Piece.Handle.SyncTo(_pausedGrip.Home);
+            _pausedGrip = null;
+            // 续局后盘外松手仍应退回最初的物证位置。
+            var item = CarryingPiece == null ? null : FindItem(CarryingPiece.Id);
+            if (item != null) item.Piece.DragOrigin = item.Home;
+            _toolArt.sprite = _closedTool;
+            _tweezer.SetAsLastSibling();
             _tweezer.gameObject.SetActive(true);
             _tweezer.anchoredPosition = local;
             _lastPointerX = Input.mousePosition.x;
@@ -152,26 +159,73 @@ namespace EggRescue.MiniGame.Boards
             if (Mode == JudgeMode.Step) Judge.SetDone(1);
         }
 
+        protected override void OnPieceClick(MiniGamePiece piece)
+        {
+            if (piece == null || piece.Placed) return;
+            // 轻点也有一次夹起，但没有落盘，必须同时撤销第一步和夹持状态。
+            piece.Handle.SyncTo(piece.DragOrigin);
+            OnReject(null, piece.Handle);
+        }
+
+        static Vector2 ClampTo(Rect rect, Vector2 point)
+        {
+            return new Vector2(Mathf.Clamp(point.x, rect.xMin, rect.xMax),
+                Mathf.Clamp(point.y, rect.yMin, rect.yMax));
+        }
+
+        Vector2 DishPoint(Vector2 release)
+        {
+            // 保留真实落点。与已放入的绒毛重合时才就近错开，绝不移动旧物件。
+            var p = ClampTo(_dish, release);
+            const float spacing = 78f;
+            if (HasSpace(p, spacing)) return p;
+            var best = p;
+            var distance = float.PositiveInfinity;
+            for (var i = 0; i < _items.Count; i++)
+            {
+                if (!_items[i].Inside) continue;
+                for (var j = 0; j < 24; j++)
+                {
+                    float angle = j * Mathf.PI / 12f;
+                    var point = _items[i].Home + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (spacing + 1f);
+                    float d = (point - p).sqrMagnitude;
+                    if (d >= distance || !_dish.Contains(point) || !HasSpace(point, spacing)) continue;
+                    distance = d;
+                    best = point;
+                }
+            }
+            return best;
+        }
+
+        bool HasSpace(Vector2 point, float spacing)
+        {
+            for (var i = 0; i < _items.Count; i++)
+                if (_items[i].Inside && (_items[i].Home - point).sqrMagnitude < spacing * spacing)
+                    return false;
+            return true;
+        }
+
+        void PlaceItem(ItemView item, Vector2 point)
+        {
+            item.Home = point;
+            item.Inside = true;
+            item.Piece.HomePos = point;
+            item.Piece.Placed = true;
+            item.Piece.Handle.SyncTo(point);
+            PaintRail(item, true);
+        }
+
         protected override bool OnDrop(DropTarget target, CarryHandle handle)
         {
             if (target == null || handle == null) return false;
             if (target.Id != _dishId) return false;
 
             var item = FindItem(handle.Id);
-            if (item == null) return false;
-
-            // 《任务表单》2026-12-11 第 4 项：放下后不要排列，松开鼠标时物体在哪个坐标
-            // 就停在哪个坐标，只要释放点在观察区内即可。取 handle 的当前位置，
-            // 仅当贴边越界时夹回盘内，避免放大后露到盘外。
-            var home = handle.LocalPosition;
-            var half = new Vector2(_dish.width * 0.5f, _dish.height * 0.5f);
-            home.x = Mathf.Clamp(home.x, _dishCenter.x - half.x, _dishCenter.x + half.x);
-            home.y = Mathf.Clamp(home.y, _dishCenter.y - half.y, _dishCenter.y + half.y);
-            item.Home = home;
-            item.Inside = true;
-            item.Piece.HomePos = home;
-            item.Piece.Placed = true;
-            item.Piece.Handle.SyncTo(home);
+            if (item == null || item.Inside) return false;
+            _pausedGrip = null;
+            _tweezer.gameObject.SetActive(false);
+            // 跟手缓动滞后于鼠标，以通过判定的松手点为准。
+            PlaceItem(item, DishPoint(LastHandle == handle ? LastDropPoint : handle.LocalPosition));
 
             // 任务表单 5：Count 模式（Q03）不能在这里自己 Advance。
             // 基类 ReleaseCarry 在 OnDrop 返回 true → OnJudge() 返回 Pass 后还会 Judge.Advance() 一次，
@@ -183,7 +237,6 @@ namespace EggRescue.MiniGame.Boards
             // 这里起一个协程在补间结束后再放大，保证「夹着时不放大、入盘后才放大」。
             StartCoroutine(KeepInspectScale(item.Rect));
 
-            PaintRail(item, true);
             return true;
         }
 
@@ -196,6 +249,8 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void OnReject(DropTarget target, CarryHandle handle)
         {
+            _pausedGrip = null;
+            _tweezer.gameObject.SetActive(false);
             // 盘外松手：Step 模式退回 0/2；Count 模式该件作废、不计分（§11.3 / §11.5）
             if (Mode == JudgeMode.Step) Judge.SetDone(0);
             var item = FindItem(handle != null ? handle.Id : null);
@@ -209,6 +264,8 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void TickBoard(float dt)
         {
+            // 读档时鼠标没有按住。保留夹持画面，重新按住后才继续跟手。
+            if (_pausedGrip != null) return;
             // 镊子跟随指针
             Vector2 local;
             var inside = MiniGameUIKit.TryGetLocalPoint(Body, Input.mousePosition, out local);
@@ -225,6 +282,7 @@ namespace EggRescue.MiniGame.Boards
             // 空夹：按下那一帧没夹到东西 → 夹子出现 0.15s 后淡出，本次按住不再尝试（§11.4）
             if (Input.GetMouseButtonDown(0) && CarryingPiece == null && inside && !ItemUnder(local))
             {
+                _toolArt.sprite = _openTool;
                 _tweezer.gameObject.SetActive(true);
                 _tweezer.anchoredPosition = local;
                 _emptyShown = true;
@@ -292,7 +350,7 @@ namespace EggRescue.MiniGame.Boards
             if (level < 2) return;
 
             // 分阶段给：没夹起就点亮目标，夹起了就点亮观察盘（§11.7）
-            if (CarryingPiece != null)
+            if (CarryingPiece != null || _pausedGrip != null)
             {
                 ShowHighlight(_dishRect, MiniGameTheme.Blue, 3f, 10f);
                 return;
@@ -302,6 +360,7 @@ namespace EggRescue.MiniGame.Boards
             {
                 if (_items[i].Inside) continue;
                 ShowHighlight(_items[i].Rect, MiniGameTheme.Yellow, 3f);
+                if (Mode == JudgeMode.Count) ShowHighlight(_dishRect, MiniGameTheme.Blue, 3f, 10f);
                 return;
             }
         }
@@ -310,24 +369,34 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void ApplyProgress(MiniGameProgress progress)
         {
-            if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
-
-            var ids = MagnifierBoard.Csv(progress.MaskBase64).Split(',');
+            if (progress == null) return;
+            var parts = MagnifierBoard.Csv(progress.MaskBase64).Split('|');
+            var ids = parts[0].Split(',');
+            string id;
+            Vector2? point;
             for (var i = 0; i < ids.Length; i++)
             {
-                var item = FindItem(ids[i]);
-                if (item == null) continue;
-                var index = PlacedCount();
-                var home = _dishCenter + new Vector2((index - 1) * 46f, 0f);
-                item.Home = home;
-                item.Inside = true;
-                item.Piece.HomePos = home;
-                item.Piece.Placed = true;
-                item.Piece.Handle.SyncTo(home);
+                if (!SavedPiecePosition.TryRead(ids[i], out id, out point)) continue;
+                var item = FindItem(id);
+                if (item == null || item.Inside) continue;
+                PlaceItem(item, point.HasValue ? ClampTo(_dish, point.Value) : DishPoint(_dishCenter));
                 if (item.Rect != null) item.Rect.localScale = Vector3.one * InspectScale;
-                PaintRail(item, true);
             }
+            if (parts.Length > 1 && SavedPiecePosition.TryRead(parts[1], out id, out point) && point.HasValue)
+            {
+                var item = FindItem(id);
+                if (item != null && !item.Inside)
+                {
+                    _pausedGrip = item;
+                    var p = ClampTo(Body.rect, point.Value);
+                    item.Piece.Handle.SyncTo(p);
+                    _toolArt.sprite = _closedTool;
+                    _tweezer.anchoredPosition = p;
+                    _tweezer.gameObject.SetActive(true);
+                }
+            }
+            int placed = PlacedCount();
+            Judge.SetDone(Mode == JudgeMode.Step ? (placed > 0 ? 2 : _pausedGrip != null ? 1 : 0) : placed);
         }
 
         public override MiniGameProgress CaptureProgress()
@@ -335,8 +404,10 @@ namespace EggRescue.MiniGame.Boards
             var progress = NewProgress();
             var ids = new List<string>();
             for (var i = 0; i < _items.Count; i++)
-                if (_items[i].Inside) ids.Add(_items[i].Piece.Id);
-            progress.MaskBase64 = MagnifierBoard.Encode(string.Join(",", ids.ToArray()));
+                if (_items[i].Inside) ids.Add(SavedPiecePosition.Encode(_items[i].Piece.Id, _items[i].Home));
+            var held = CarryingPiece != null ? CarryingPiece : _pausedGrip?.Piece;
+            string grip = held != null && !held.Placed ? SavedPiecePosition.Encode(held.Id, held.Rect.anchoredPosition) : "";
+            progress.MaskBase64 = MagnifierBoard.Encode(string.Join(",", ids.ToArray()) + "|" + grip);
             return progress;
         }
     }

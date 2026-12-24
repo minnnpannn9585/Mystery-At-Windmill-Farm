@@ -19,6 +19,10 @@ namespace EggRescue
         readonly Dictionary<string,List<CaseAction>> open = new Dictionary<string,List<CaseAction>>();
         void IndexActions() {
             foreach(var list in open.Values) list.Clear();
+            // 补查窗口关闭后同步移除旧档和未完成的局内进度。
+            foreach(var a in actions)
+                if (!string.IsNullOrEmpty(a.puzzle) && CaseAction.Count(a.until, Done) > 0)
+                    MiniGameSave.Clear(a.puzzle);
             foreach(var a in actions) if(a.Available(Done)) {
                 if(!open.TryGetValue(a.target,out var list)) open.Add(a.target,list=new List<CaseAction>());
                 list.Add(a);
@@ -64,9 +68,15 @@ namespace EggRescue
             string prefer = Done("caseTold") || (fishTrack && !Done("fishGiven")) ? "fish" : "case";
             for (int pass=0; pass<2; pass++)
                 foreach (var a in actions)
-                    if (!a.optional && !string.IsNullOrEmpty(a.objective) && (pass!=0 || string.IsNullOrEmpty(a.track) || a.track==prefer) && a.Available(Done))
+                    if (!a.optional && !string.IsNullOrEmpty(a.objective) && !ExtraClue(a) && (pass!=0 || string.IsNullOrEmpty(a.track) || a.track==prefer) && a.Available(Done))
                         return a.objective.Replace("{chicks}",Count("chickCharcoal","chickDown","chickEaves")).Replace("{residents}",Count("catDoor","catBowl","catFur","catMarks"));
             return "";
+        }
+        static bool ExtraClue(CaseAction a)
+        {
+            if (a.objective.Contains("{chicks}")) return Count("chickCharcoal","chickDown","chickEaves") == "2";
+            if (a.objective.Contains("{residents}")) return Count("catDoor","catBowl","catFur","catMarks") == "2";
+            return false;
         }
         static string Count(params string[] ids) { return Mathf.Min(2,CaseAction.Count(ids,Done)).ToString(); }
         void Update()
@@ -144,6 +154,11 @@ namespace EggRescue
                 GameState.SetInt("CheeseCount",GameState.GetInt("CheeseCount")-a.price);
                 Commit(a);
             }
+            if (MiniGameSave.Has(a.puzzle) || (a.puzzle=="Q12" && MiniGameHost.ReadyForContinuation("Q12")))
+            {
+                Puzzle(a);
+                return;
+            }
             if(a.id=="comicDone") { LinearWorld.PlayComic(()=>{ Commit(a); Say(a.after,()=>EndAction(a.id)); }); return; }
             Say(a.lines,()=>{
                 if (a.answers!=null && a.answers.Length>0) { Ask(a); return; }
@@ -184,10 +199,10 @@ namespace EggRescue
             var final=a.puzzle=="Q12" ? "Q12B" : a.puzzle;
             if(MiniGameHost.IsSubmitted(final)) { Finish(a); return; }
             var open=a.puzzle=="Q12" && MiniGameHost.ReadyForContinuation("Q12") ? "Q12B" : a.puzzle;
-            if(!MiniGameHost.Open(open,()=>{
+            if(!MiniGameHost.OpenWithCommit(MiniGameRegistry.Get(open),()=>{
                 if(MiniGameHost.IsSubmitted(final)) Finish(a);
                 else Release();
-            })) { Debug.LogError("无法打开调查 "+open); Release(); }
+            },()=>Commit(a,false))) { Debug.LogError("无法打开调查 "+open); Release(); }
         }
         void Finish(CaseAction a)
         {
@@ -254,13 +269,13 @@ namespace EggRescue
             }
         }
 
-        void Commit(CaseAction a)
+        void Commit(CaseAction a, bool save = true)
         {
             if(Done(a.id)) return;
             RecordFacts(a);
             LinearWorld.OnActionCommitted(a.id);
             Changed();
-            SaveService.Save();
+            if (save) SaveService.Save();
         }
         // Also used by editor checkpoints. No effects, input or disk writes here.
         internal static void RecordFacts(CaseAction a)

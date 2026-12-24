@@ -50,15 +50,20 @@ namespace EggRescue.MiniGame
             root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);
             root.pivot = new Vector2(0.5f, 0.5f);
 
-            _paper = MiniGameUIKit.Panel(root, "Paper", MiniGameTheme.Cream, 14f);
+            _paper = MiniGameUIKit.SpriteArt(root, "Paper", "MiniGameArt/F03_paper", Color.white);
             MiniGameUIKit.Place(_paper, Vector2.one * 0.5f, Vector2.one * 0.5f,
                 Vector2.zero, new Vector2(360f, 220f));
             _paperGroup = _paper.gameObject.AddComponent<CanvasGroup>();
             _paperGroup.blocksRaycasts = false;
 
-            var label = MiniGameUIKit.Label(_paper, "Mark", 30f, MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.35f));
+            var fold = MiniGameUIKit.SpriteArt(_paper, "Fold", "MiniGameArt/F01_fold", Color.white);
+            MiniGameUIKit.Place(fold, Vector2.right, Vector2.right, Vector2.zero, new Vector2(52f, 52f));
+            var badge = MiniGameUIKit.SpriteArt(_paper, "Badge", "MiniGameArt/N01_badge", Color.white);
+            MiniGameUIKit.Place(badge, Vector2.one * .5f, Vector2.one * .5f,
+                new Vector2(0f, 45f), new Vector2(28f, 28f));
+            var label = MiniGameUIKit.Label(_paper, "Mark", 30f, MiniGameTheme.Deep);
             MiniGameUIKit.Stretch(label.rectTransform);
-            label.text = "调查记录";
+            label.text = MiniGameText.T("调查记录");
 
             StartCoroutine(Run(board));
         }
@@ -122,7 +127,7 @@ namespace EggRescue.MiniGame
             var toast = MiniGameUIKit.Label(root, "Toast", 30f, MiniGameTheme.Deep);
             MiniGameUIKit.Place(toast.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(0f, -260f), new Vector2(720f, 60f));
-            toast.text = "已记入侦探笔记";
+            toast.text = MiniGameText.T("已记入侦探笔记");
             toast.alpha = 0f;
             t = 0f;
             while (t < ToastDuration)

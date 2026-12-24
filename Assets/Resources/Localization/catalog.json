@@ -5919,6 +5919,678 @@
     {
       "zh": "（未找到该段对话：{0}）",
       "en": "(Could not find the passage for {0}.)"
+    },
+    {
+      "zh": "把要找的东西和发现不见的时间放到对应位置。",
+      "en": "Match the missing item and the time it was noticed."
+    },
+    {
+      "zh": "淑芬说的蛋有特别标记，时间要找她发现窝空的那一刻。",
+      "en": "Look for a special mark. When did Mabel see the empty nest?"
+    },
+    {
+      "zh": "看看炭尖和它旁边的草叶。",
+      "en": "Check the charcoal tip and the leaf beside it."
+    },
+    {
+      "zh": "一处在木炭自己身上，一处留在它碰过的草上。",
+      "en": "One clue is on the stick. The other rubbed off on the leaf."
+    },
+    {
+      "zh": "夹出三根蓬松的黄色绒毛，放到观察盘。",
+      "en": "Lift three tufts of yellow down into the tray."
+    },
+    {
+      "zh": "找弯弯的、边缘蓬松的黄色小毛，草叶边缘更平直。",
+      "en": "Look for curved, fluffy edges. Blades of grass have straighter sides."
+    },
+    {
+      "zh": "把刚才偷听到的三句话分清。",
+      "en": "Sort the three things you overheard."
+    },
+    {
+      "zh": "谁说过什么，和他们打算怎么说，是两件事。",
+      "en": "Separate what they heard from the story they plan to tell."
+    },
+    {
+      "zh": "记下小鸡的说法，以及他们让你向谁求证。",
+      "en": "Record the chicks' story and their next witness."
+    },
+    {
+      "zh": "两张描述水怪，一张告诉你该去问谁。",
+      "en": "Two cards describe the monster. The third names a witness."
+    },
+    {
+      "zh": "看看绿边与荷叶接触的地方。",
+      "en": "Examine the green edge against the lily pad."
+    },
+    {
+      "zh": "沿着蛙身下多出来的那一层看。",
+      "en": "Follow the extra layer sticking out from under Gloom."
+    },
+    {
+      "zh": "按刚才听到的顺序，摆好三段原话。",
+      "en": "Put Gloom's three statements in order."
+    },
+    {
+      "zh": "蛙先说失去的纯净，再说器皿，最后说黑色恶魔。",
+      "en": "He mentioned purity first, then a vessel, then a black demon."
+    },
+    {
+      "zh": "记下大黄说他看见了什么。",
+      "en": "Reconstruct what Buster saw."
+    },
+    {
+      "zh": "分清谁飞走、飞到哪、留下的大黄做了什么。",
+      "en": "Who flew away, where did they go, and what did Buster catch?"
+    },
+    {
+      "zh": "看清水里漂着什么，以及液体的样子。",
+      "en": "Examine the floating grains and the liquid."
+    },
+    {
+      "zh": "先找水面的小颗粒，再看颗粒下面的水。",
+      "en": "Look for tiny grains on the surface, then inspect the water below."
+    },
+    {
+      "zh": "拨开边缘的浮草，确认留下的压痕与细毛。",
+      "en": "Move the loose straw. Check the dent and the fur."
+    },
+    {
+      "zh": "从草窝前缘露出的两端向外拨。",
+      "en": "Pull the two loose ends away from the front of the nest."
+    },
+    {
+      "zh": "找到焦黑的草尖和卷曲的毛尖。",
+      "en": "Find the burnt straw tip and the curled fur."
+    },
+    {
+      "zh": "看末端的颜色，再看毛尖有没有卷起来。",
+      "en": "Check the color of the tips. Is the fur curled?"
+    },
+    {
+      "zh": "拨开巢草，再看看这件东西的两面。",
+      "en": "Clear the straw and inspect both sides of the stone."
+    },
+    {
+      "zh": "先拨开巢草，点爱心，再左右拖动白石看另一面。",
+      "en": "Clear the straw, tap the heart, then drag the stone sideways."
+    },
+    {
+      "zh": "把这两次事件分清，记下小鸡说弟弟何时失踪。",
+      "en": "Separate the two incidents. When did the egg vanish?"
+    },
+    {
+      "zh": "真蛋被推回窝，和昨晚真蛋失踪，是两次不同的事。",
+      "en": "They put the real egg back before the night it went missing."
+    },
+    {
+      "zh": "看看小门的细小锁扣和磨亮边缘。",
+      "en": "Inspect the small latch and the worn edge."
+    },
+    {
+      "zh": "一个细节能扣住门，另一个细节被反复进出磨亮。",
+      "en": "One part holds the door shut. The other was polished by frequent use."
+    },
+    {
+      "zh": "看看碗沿图案和碗底剩下的东西。",
+      "en": "Check the pattern on the rim and the crumbs inside."
+    },
+    {
+      "zh": "沿着碗口看一圈，再朝碗里看。",
+      "en": "Look around the rim first, then tilt the bowl to see inside."
+    },
+    {
+      "zh": "夹起这一撮细软兽毛，放进观察区。",
+      "en": "Move the tuft of soft fur into the tray."
+    },
+    {
+      "zh": "找那撮细软的深色毛，夹起后移到右边空出的区域。",
+      "en": "Look for a dark, silky tuft. Carry it to the clear area on the right."
+    },
+    {
+      "zh": "沿着取样纸轻轻涂出三段抓痕。",
+      "en": "Rub the paper to reveal three claw marks."
+    },
+    {
+      "zh": "用长一点的笔触，依次涂过三段痕迹区域。",
+      "en": "Use long strokes to cover each of the three marks."
+    },
+    {
+      "zh": "看看桶里，再看看桶底沾着什么。",
+      "en": "Look inside the bucket, then check the bottom."
+    },
+    {
+      "zh": "桶口里面和倒扣时朝上的底面，各看一次。",
+      "en": "Inspect the opening and the underside of the upturned bucket."
+    },
+    {
+      "zh": "把观察图拼完整，再标出脚印通向哪里。",
+      "en": "Assemble the picture and follow the tracks."
+    },
+    {
+      "zh": "先接上斜向的宽鞋底纹，再对齐地面色块边界；拼好后再看现场方向。",
+      "en": "Match the slanted tread and soil colors. Then follow the trail."
+    },
+    {
+      "zh": "沿着小脚印，看看它们在哪里停下。",
+      "en": "Follow the little tracks. Where do they stop?"
+    },
+    {
+      "zh": "把镜心移到窗台下面。",
+      "en": "Center the lens just below the window."
+    },
+    {
+      "zh": "对照两期榜单，看看翠花的名次。",
+      "en": "Compare Clover's rank on the two lists."
+    },
+    {
+      "zh": "把镜心分别对准两张榜单上翠花的名字。",
+      "en": "Center the lens on Clover's name on each list."
+    },
+    {
+      "zh": "拨开干草，查看藏在下面的东西。",
+      "en": "Move the hay and inspect what's underneath."
+    },
+    {
+      "zh": "把草束拖到左侧，再点露出的羽轴。",
+      "en": "Drag the hay to the left and examine the exposed feather shaft."
+    },
+    {
+      "zh": "看清白粉上的两处痕迹。",
+      "en": "Examine both marks in the white powder."
+    },
+    {
+      "zh": "看看擦痕的尽头，再看中间的凹陷。",
+      "en": "Look at the end of the scuff, then the dent in the middle."
+    },
+    {
+      "zh": "沿擦痕拨开干粉，检查露出的东西。",
+      "en": "Clear the powder along the scrape. Look underneath."
+    },
+    {
+      "zh": "把干粉移到左侧，再点羽枝。",
+      "en": "Move the powder to the left, then examine the barbs of the feather."
+    },
+    {
+      "zh": "与荷叶不同的绿色垫边",
+      "en": "Green pad edge"
+    },
+    {
+      "zh": "垫在身下形成的隆起",
+      "en": "Raised layer"
+    },
+    {
+      "zh": "浮着的胀谷粒",
+      "en": "Swollen grains"
+    },
+    {
+      "zh": "浑浊液体",
+      "en": "Cloudy water"
+    },
+    {
+      "zh": "草尖焦黑",
+      "en": "Burnt straw"
+    },
+    {
+      "zh": "毛尖燎卷",
+      "en": "Singed curl"
+    },
+    {
+      "zh": "细小锁扣",
+      "en": "Tiny latch"
+    },
+    {
+      "zh": "磨亮边缘",
+      "en": "Worn edge"
+    },
+    {
+      "zh": "凹陷轮廓",
+      "en": "Dent"
+    },
+    {
+      "zh": "边缘深色细毛",
+      "en": "Dark fur"
+    },
+    {
+      "zh": "浮草左束",
+      "en": "Left straw"
+    },
+    {
+      "zh": "浮草右束",
+      "en": "Right straw"
+    },
+    {
+      "zh": "停放区",
+      "en": "Set aside"
+    },
+    {
+      "zh": "爱心面轮廓",
+      "en": "Heart outline"
+    },
+    {
+      "zh": "巢草左束",
+      "en": "Left straw"
+    },
+    {
+      "zh": "巢草中束",
+      "en": "Middle straw"
+    },
+    {
+      "zh": "巢草右束",
+      "en": "Right straw"
+    },
+    {
+      "zh": "磨平的炭尖",
+      "en": "Worn tip"
+    },
+    {
+      "zh": "蹭在草叶上的炭粉",
+      "en": "Charcoal dust"
+    },
+    {
+      "zh": "正面",
+      "en": "Front"
+    },
+    {
+      "zh": "背面",
+      "en": "Back"
+    },
+    {
+      "zh": "短木炭 M-04",
+      "en": "Charcoal stick"
+    },
+    {
+      "zh": "尖尖朝右（侧视）",
+      "en": "Side view"
+    },
+    {
+      "zh": "尖尖朝向玩家（磨平面）",
+      "en": "Worn tip"
+    },
+    {
+      "zh": "尾部树叶 M-15",
+      "en": "Leaf"
+    },
+    {
+      "zh": "叶背（盖着）",
+      "en": "Underside"
+    },
+    {
+      "zh": "叶面（炭迹）",
+      "en": "Dusty leaf"
+    },
+    {
+      "zh": "碗沿爪印",
+      "en": "Paw print"
+    },
+    {
+      "zh": "碗底余渣",
+      "en": "Crumbs"
+    },
+    {
+      "zh": "桶里是空的",
+      "en": "Empty bucket"
+    },
+    {
+      "zh": "外底粘着湿泥细沙",
+      "en": "Mud and sand"
+    },
+    {
+      "zh": "爱心",
+      "en": "Heart"
+    },
+    {
+      "zh": "鬼脸",
+      "en": "Silly face"
+    },
+    {
+      "zh": "左上",
+      "en": "Top left"
+    },
+    {
+      "zh": "中上",
+      "en": "Top middle"
+    },
+    {
+      "zh": "右上",
+      "en": "Top right"
+    },
+    {
+      "zh": "左下",
+      "en": "Bottom left"
+    },
+    {
+      "zh": "中下",
+      "en": "Bottom middle"
+    },
+    {
+      "zh": "右下",
+      "en": "Bottom right"
+    },
+    {
+      "zh": "鞋尖纹",
+      "en": "Toe tread"
+    },
+    {
+      "zh": "宽鞋底纹",
+      "en": "Wide tread"
+    },
+    {
+      "zh": "地面边界",
+      "en": "Soil edge"
+    },
+    {
+      "zh": "鞋跟纹",
+      "en": "Heel tread"
+    },
+    {
+      "zh": "斜向轮廓",
+      "en": "Diagonal edge"
+    },
+    {
+      "zh": "地面色块",
+      "en": "Soil patch"
+    },
+    {
+      "zh": "上段",
+      "en": "Top"
+    },
+    {
+      "zh": "中段",
+      "en": "Middle"
+    },
+    {
+      "zh": "下段",
+      "en": "Bottom"
+    },
+    {
+      "zh": "黄绒毛（左下）",
+      "en": "Left tuft"
+    },
+    {
+      "zh": "黄绒毛（中央）",
+      "en": "Middle tuft"
+    },
+    {
+      "zh": "黄绒毛（右上）",
+      "en": "Right tuft"
+    },
+    {
+      "zh": "观察盘",
+      "en": "Tray"
+    },
+    {
+      "zh": "细软兽毛",
+      "en": "Soft fur"
+    },
+    {
+      "zh": "观察区",
+      "en": "Tray"
+    },
+    {
+      "zh": "寻找的东西",
+      "en": "Missing item"
+    },
+    {
+      "zh": "发现不见的时间",
+      "en": "Noticed missing"
+    },
+    {
+      "zh": "画着爱心的蛋",
+      "en": "Egg with a heart"
+    },
+    {
+      "zh": "今天早上",
+      "en": "This morning"
+    },
+    {
+      "zh": "普通的蛋",
+      "en": "An ordinary egg"
+    },
+    {
+      "zh": "他们猜测的响动",
+      "en": "Their guess"
+    },
+    {
+      "zh": "他们提到青蛙说过的事",
+      "en": "Gloom's story"
+    },
+    {
+      "zh": "他们准备对外说的话",
+      "en": "Their cover story"
+    },
+    {
+      "zh": "昨晚外面那声音……肯定是水怪干的",
+      "en": "That noise last night... It had to be the swamp monster."
+    },
+    {
+      "zh": "宝珠沉下去了",
+      "en": "The jewel sank."
+    },
+    {
+      "zh": "他们形容的外形",
+      "en": "Appearance"
+    },
+    {
+      "zh": "他们说的来处",
+      "en": "Came from"
+    },
+    {
+      "zh": "下一位求证对象",
+      "en": "Next witness"
+    },
+    {
+      "zh": "池塘那只青蛙",
+      "en": "The frog at the pond"
+    },
+    {
+      "zh": "第一段",
+      "en": "First"
+    },
+    {
+      "zh": "第二段",
+      "en": "Second"
+    },
+    {
+      "zh": "第三段",
+      "en": "Third"
+    },
+    {
+      "zh": "冰冷的器皿来了。生命之源在枯竭。",
+      "en": "The cold vessel came. The source of life is drying up."
+    },
+    {
+      "zh": "一个黑色的恶魔……它带走了宝珠。",
+      "en": "A black demon... It took the jewel."
+    },
+    {
+      "zh": "他说的叼走者",
+      "en": "The thief"
+    },
+    {
+      "zh": "他说的去向",
+      "en": "Flew toward"
+    },
+    {
+      "zh": "他自己的追赶结果",
+      "en": "The chase"
+    },
+    {
+      "zh": "乌鸦……叼走了",
+      "en": "A crow... carried it off."
+    },
+    {
+      "zh": "往谷仓屋顶飞了",
+      "en": "It flew to the barn roof."
+    },
+    {
+      "zh": "只咬到一嘴空气",
+      "en": "All I bit was air."
+    },
+    {
+      "zh": "白石假蛋那次",
+      "en": "The fake egg"
+    },
+    {
+      "zh": "昨晚真蛋失踪",
+      "en": "Last night"
+    },
+    {
+      "zh": "白石画成假蛋，真蛋带出去又推回窝",
+      "en": "We painted a stone and took the egg out, then rolled it back."
+    },
+    {
+      "zh": "假石扔进草丛，后来被乌鸦叼走",
+      "en": "We tossed the stone in the grass. A crow took it later."
+    },
+    {
+      "zh": "已发现",
+      "en": "Found"
+    },
+    {
+      "zh": "提示",
+      "en": "Hint"
+    },
+    {
+      "zh": "提示 0/2",
+      "en": "Hint 0/2"
+    },
+    {
+      "zh": "继续",
+      "en": "Keep playing"
+    },
+    {
+      "zh": "退出本局",
+      "en": "Leave"
+    },
+    {
+      "zh": "已查清",
+      "en": "Solved"
+    },
+    {
+      "zh": "调查记录",
+      "en": "Case notes"
+    },
+    {
+      "zh": "已记入侦探笔记",
+      "en": "Added to your notebook"
+    },
+    {
+      "zh": "线索集",
+      "en": "Pieces"
+    },
+    {
+      "zh": "好像没什么特别的……",
+      "en": "Nothing unusual here..."
+    },
+    {
+      "zh": "点击确认",
+      "en": "Click to inspect"
+    },
+    {
+      "zh": "往鸡舍",
+      "en": "To the coop"
+    },
+    {
+      "zh": "往红顶屋",
+      "en": "To the red roof"
+    },
+    {
+      "zh": "脚印朝哪边走？",
+      "en": "Where do the tracks lead?"
+    },
+    {
+      "zh": "沿足印判断方向",
+      "en": "Follow the tracks and choose a destination."
+    },
+    {
+      "zh": "再沿足印看一次",
+      "en": "Look at the trail again."
+    },
+    {
+      "zh": "翻转 ｜ 上下拖动 · 点击细节",
+      "en": "Drag up or down to tilt. Click a detail to inspect it."
+    },
+    {
+      "zh": "翻转 ｜ 左右拖动 · 点击细节",
+      "en": "Drag left or right to turn. Click a detail to inspect it."
+    },
+    {
+      "zh": "拼合 ｜ 从线索集拖出图块 · 放进正确位置",
+      "en": "Drag each piece from the right into the picture."
+    },
+    {
+      "zh": "调查 ｜ 拖动镜片 · 对准后点一下",
+      "en": "Drag the lens into position, then click to inspect."
+    },
+    {
+      "zh": "拨开 ｜ 拖动障碍 · 点击显露处",
+      "en": "Drag the cover aside, then click what you uncover."
+    },
+    {
+      "zh": "拨开 ｜ 拖动薄粉 · 点击显露处",
+      "en": "Brush the powder aside, then click what you uncover."
+    },
+    {
+      "zh": "炭条 ｜ 按住拖动 · 覆盖痕迹",
+      "en": "Hold and drag the charcoal over each mark."
+    },
+    {
+      "zh": "镊取 ｜ 按住夹起 · 松手放入",
+      "en": "Hold to pick up. Release over the tray."
+    },
+    {
+      "zh": "镊取 ｜ 按住夹起 · 松手放入 · 放入才算",
+      "en": "Drag each tuft into the tray. Only tufts in the tray count."
+    },
+    {
+      "zh": "归位 ｜ 拖动要点 · 放入对应位置",
+      "en": "Drag each statement to its matching space."
+    },
+    {
+      "zh": "脚印停在窗下",
+      "en": "By the window"
+    },
+    {
+      "zh": "上期在前排",
+      "en": "Near the top"
+    },
+    {
+      "zh": "这期掉了名次",
+      "en": "Rank dropped"
+    },
+    {
+      "zh": "干草底的灰羽",
+      "en": "Gray feather"
+    },
+    {
+      "zh": "翻滚的擦痕",
+      "en": "Scuff mark"
+    },
+    {
+      "zh": "分瓣蹄印",
+      "en": "Cloven hoof"
+    },
+    {
+      "zh": "羽枝上凝着干泥",
+      "en": "Dried mud"
+    },
+    {
+      "zh": "干草",
+      "en": "Hay"
+    },
+    {
+      "zh": "薄粉块",
+      "en": "Powder"
+    },
+    {
+      "zh": "拖动 ｜ 按住拖动 · 松手放下 ｜ 提示 1/2",
+      "en": "Hold to drag. Release to drop."
+    },
+    {
+      "zh": "本局进度会保留，下次进来接着做。\n要现在退出吗？",
+      "en": "Your progress will be saved.\nLeave this investigation?"
     }
   ]
 }

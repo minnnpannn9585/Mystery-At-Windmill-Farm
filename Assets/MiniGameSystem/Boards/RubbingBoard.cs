@@ -28,7 +28,7 @@ namespace EggRescue.MiniGame.Boards
         {
             public MiniGameSegment Spec;
             public Rect Rect;           // Body 局部坐标
-            public RawImage Reveal;
+            public RectTransform HintArea;
             public RectTransform Rail;
             public bool Done;
         }
@@ -46,6 +46,11 @@ namespace EggRescue.MiniGame.Boards
 
         protected override string FooterText { get { return "炭条 ｜ 按住拖动 · 覆盖痕迹"; } }
 
+        void OnDestroy()
+        {
+            if (_tex != null) Destroy(_tex);
+        }
+
         protected override void BuildBoard()
         {
             var n = Mathf.Max(1, Content.Segments.Length);
@@ -62,23 +67,23 @@ namespace EggRescue.MiniGame.Boards
             _tex.SetPixels32(_pixels);
             _tex.Apply(false);
 
+            // 树皮与一整张贴纸在同一幅底画中，三道爪印只各有一层墨痕。
+            var sheet = MiniGameUIKit.Node(Body, "RubbingPaper");
+            var paperBounds = new Rect();
             for (var i = 0; i < Content.Segments.Length; i++)
             {
                 var spec = Content.Segments[i];
                 var rect = new Rect(spec.Pos.x, -spec.Pos.y - spec.Size.y, spec.Size.x, spec.Size.y);
 
-                // 底痕：浅灰常驻，让玩家看得出「这里本来有痕迹」
-                var baseLayer = MiniGameUIKit.Panel(Body, "Trace_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Grey, 0.22f), 10f);
-                MiniGameUIKit.Place(baseLayer, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                    BodyPoint(spec.Pos.x, spec.Pos.y), spec.Size);
+                var art = "MiniGameArt/T5-0" + (i + 1);
+                if (i == 0) paperBounds = rect;
+                else
+                {
+                    paperBounds.min = Vector2.Min(paperBounds.min, rect.min);
+                    paperBounds.max = Vector2.Max(paperBounds.max, rect.max);
+                }
 
-                var grain = MiniGameUIKit.Label(baseLayer, "Grain", 22f,
-                    MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.30f));
-                MiniGameUIKit.Stretch(grain.rectTransform);
-                grain.text = "— 抓痕 · " + spec.Label + " —";
-
-                // 显影层：RawImage + 该段自己的遮罩带
+                // 采样和存档仍使用原始三段遮罩。用其 alpha 裁切本段的显影图。
                 var go = new GameObject("Reveal_" + spec.Id, typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
                 go.transform.SetParent(Body, false);
                 var reveal = (RectTransform)go.transform;
@@ -88,23 +93,34 @@ namespace EggRescue.MiniGame.Boards
                 var raw = go.GetComponent<RawImage>();
                 raw.texture = _tex;
                 raw.raycastTarget = false;
-                raw.uvRect = new Rect(0f, (float)i / n, 1f, 1f / n);
+                // 取像素中心，避免双线性采样串到邻段。
+                raw.uvRect = new Rect(0f, (i * MaskSize + .5f) / _tex.height, 1f, (MaskSize - 1f) / _tex.height);
+                var mask = go.AddComponent<Mask>();
+                mask.showMaskGraphic = false;
+                var ink = MiniGameUIKit.SpriteArt(reveal, "Ink", art + "_reveal", Color.white);
+                MiniGameUIKit.Stretch(ink);
 
+                // 提示不能挂在 Mask 下，未拓印的区域会把提示一起裁掉。
+                var hintArea = MiniGameUIKit.Node(Body, "Trace_" + spec.Id);
+                MiniGameUIKit.Place(hintArea, new Vector2(0f, 1f), Vector2.one * .5f, rect.center, rect.size);
                 _segments.Add(new SegmentView
                 {
                     Spec = spec,
                     Rect = rect,
-                    Reveal = raw,
+                    HintArea = hintArea,
                     Rail = AddRailSlot(spec.Label, i),
                 });
             }
+            MiniGameUIKit.Place(sheet, new Vector2(0, 1), Vector2.one * .5f, paperBounds.center, paperBounds.size);
+            Hover(sheet, () => !Judge.IsComplete, scale: false);
 
             // 炭条光标：进主区就跟手，按下才出墨（§10.3 / §10.5）
             // 光标挂在 Body 下、锚点用左上：位置读的是 Body 局部坐标，挂 Root 下会差一个 Body 偏移
-            _chalk = MiniGameUIKit.Panel(Body, "Chalk", MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.35f), 60f);
+            _chalk = MiniGameUIKit.SpriteArt(Body, "Chalk", "MiniGameArt/W03_charcoal", Color.white);
             MiniGameUIKit.Place(_chalk, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(BrushRadius * 2f, BrushRadius * 2f));
             _chalk.gameObject.SetActive(false);
+            HoverArtwork(sheet, _chalk);
 
             Judge.Total = Mathf.Max(1, _segments.Count);
         }
@@ -163,39 +179,30 @@ namespace EggRescue.MiniGame.Boards
         {
             var band = index * MaskSize * MaskSize;
 
-            // 把这条线段转到该段的遮罩像素坐标
-            var px0 = ToMask(seg, from);
-            var px1 = ToMask(seg, to);
-            var radiusPx = BrushRadius / seg.Rect.width * MaskSize;
-
-            var minX = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(px0.x, px1.x) - radiusPx));
-            var maxX = Mathf.Min(MaskSize - 1, Mathf.CeilToInt(Mathf.Max(px0.x, px1.x) + radiusPx));
-            var minY = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(px0.y, px1.y) - radiusPx));
-            var maxY = Mathf.Min(MaskSize - 1, Mathf.CeilToInt(Mathf.Max(px0.y, px1.y) + radiusPx));
+            // 128×128 遮罩映到 968×148 的长纸带。只用遮罩坐标筛候选，
+            // 实际着墨按画面坐标量距离，否则笔刷在纵向会被压成约 11 像素。
+            var step = seg.Rect.size / MaskSize;
+            var min = Vector2.Min(from, to) - Vector2.one * BrushRadius - seg.Rect.min;
+            var max = Vector2.Max(from, to) + Vector2.one * BrushRadius - seg.Rect.min;
+            var minX = Mathf.Max(0, Mathf.FloorToInt(min.x / step.x));
+            var maxX = Mathf.Min(MaskSize - 1, Mathf.FloorToInt(max.x / step.x));
+            var minY = Mathf.Max(0, Mathf.FloorToInt(min.y / step.y));
+            var maxY = Mathf.Min(MaskSize - 1, Mathf.FloorToInt(max.y / step.y));
 
             for (var y = minY; y <= maxY; y++)
             {
                 for (var x = minX; x <= maxX; x++)
                 {
-                    var p = new Vector2(x + 0.5f, y + 0.5f);
-                    if (DistanceToSegment(p, px0, px1) > radiusPx) continue;
-
                     var slot = band + y * MaskSize + x;
                     if (_painted[slot]) continue;
+                    var p = seg.Rect.min + new Vector2((x + .5f) * step.x, (y + .5f) * step.y);
+                    if (DistanceToSegment(p, from, to) > BrushRadius) continue;
 
                     _painted[slot] = true;
                     _count[index]++;
                     _pixels[slot] = new Color32(0x19, 0x4D, 0x65, 255);
                 }
             }
-        }
-
-        /// <summary>Body 局部坐标 → 该段遮罩的像素坐标（原点在段的左下）。</summary>
-        Vector2 ToMask(SegmentView seg, Vector2 local)
-        {
-            var u = (local.x - seg.Rect.xMin) / seg.Rect.width;
-            var v = (local.y - seg.Rect.yMin) / seg.Rect.height;
-            return new Vector2(u * (MaskSize - 1), v * (MaskSize - 1));
         }
 
         static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
@@ -233,7 +240,7 @@ namespace EggRescue.MiniGame.Boards
                         label.alpha = 1f;
                     }
                 }
-                FlashHighlight(seg.Reveal.rectTransform, MiniGameTheme.Yellow, 2);
+                FlashHighlight(seg.HintArea, MiniGameTheme.Yellow, 2);
                 Judge.Advance();
             }
         }
@@ -252,8 +259,7 @@ namespace EggRescue.MiniGame.Boards
             for (var i = 0; i < _segments.Count; i++)
             {
                 if (_segments[i].Done) continue;
-                ShowHighlight(_segments[i].Reveal.rectTransform, MiniGameTheme.Blue, 3f, 10f);
-                return;
+                ShowHighlight(_segments[i].HintArea, MiniGameTheme.Blue, 3f, 4f);
             }
         }
 
@@ -262,17 +268,22 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
-
             byte[] png;
             try { png = System.Convert.FromBase64String(progress.MaskBase64); }
             catch { return; }
             if (png == null || png.Length == 0) return;
 
-            _tex.LoadImage(png);
-            _pixels = _tex.GetPixels32();
+            var saved = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!saved.LoadImage(png) || saved.width != _tex.width || saved.height != _tex.height) return;
+                _pixels = saved.GetPixels32();
+            }
+            finally { Destroy(saved); }
 
+            System.Array.Clear(_painted, 0, _painted.Length);
             var total = MaskSize * MaskSize;
+            int completed = 0;
             for (var i = 0; i < _segments.Count; i++)
             {
                 var band = i * total;
@@ -286,6 +297,7 @@ namespace EggRescue.MiniGame.Boards
                 _count[i] = count;
                 var done = count / (float)total >= Threshold;
                 _segments[i].Done = done;
+                if (done) completed++;
                 if (done && _segments[i].Rail != null)
                 {
                     var label = _segments[i].Rail.GetComponentInChildren<TMP_Text>();
@@ -297,6 +309,8 @@ namespace EggRescue.MiniGame.Boards
                 }
             }
             Flush();
+            // 避免正好在两次 0.1 秒采样之间退出，图层已完成却永远少一分。
+            Judge.SetDone(completed);
         }
 
         public override MiniGameProgress CaptureProgress()

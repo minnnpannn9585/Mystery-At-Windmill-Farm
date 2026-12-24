@@ -8,7 +8,7 @@ namespace EggRescue.MiniGame.Boards
     /// <summary>
     /// T1 放大镜调查（§6）。Q06 / Q09 / Q11 / Q14。
     ///
-    /// 判定用**镜心到目标的距离**，不用整圆相交——玩家的心理模型是「我把镜片中心对准了它」（§6.4）。
+    /// 放大采样、可点击提示与调查共用镜片的实际圆心。相邻线索独立确认。
     /// 手势沿用骨架的 8px / 点击分支：拖动只移动，原地松手才算一次「调查」。
     /// 没命中不报错，弹一句「好像没什么特别的……」，这是告诉玩家动作有效、只是这儿没有（§6.6）。
     /// </summary>
@@ -20,6 +20,7 @@ namespace EggRescue.MiniGame.Boards
             public RectTransform Dot;
             public RectTransform Rail;
             public RectTransform RailIcon;
+            public RectTransform LensNote;
             public TMP_Text RailLabel;
             public bool Confirmed;
         }
@@ -33,15 +34,16 @@ namespace EggRescue.MiniGame.Boards
         const string LensFrameResource = "MiniGameArt/SP_W01_magnifier";
         const string LensMaterialResource = "MiniGameArt/MAT_MagnifierGlass";
 
-        // 判定用的覆盖半径按外圈算（不是整张 PNG 的宽）。
-        static readonly Vector2 LensSize = new Vector2(200f, 200f);
-
         readonly List<TargetView> _targets = new List<TargetView>();
         MiniGamePiece _lens;
         RectTransform _glass;
         Material _glassMat;
         Image _backdrop;
+        Image _water;
         float _lastMissAt = -10f;
+        Vector2 _grabOffset;
+        RectTransform _clickCue;
+        Color _rim;
 
         protected override string FooterText { get { return "调查 ｜ 拖动镜片 · 对准后点一下"; } }
 
@@ -51,24 +53,58 @@ namespace EggRescue.MiniGame.Boards
         /// </summary>
         protected override bool ReturnHomeOnReject { get { return false; } }
 
+        // 主区的痕迹已在底图上。右栏优先用独立图，绵羊章按同一目标坐标裁取现场。
+        RectTransform FoundIcon(RectTransform rail, MiniGameTarget spec, int index)
+        {
+            if (DefId == "L02") return SheepChapterPuzzles.Ranking(rail, index, true);
+            if (!string.IsNullOrEmpty(spec.SpritePath))
+            {
+                var art = MiniGameUIKit.SpriteArt(rail, "FoundImage", spec.SpritePath, Color.white);
+                art.GetComponent<Image>().preserveAspect = true;
+                return art;
+            }
+            var icon = MiniGameUIKit.Node(rail, "FoundImage");
+            if (_backdrop != null && _backdrop.sprite != null)
+            {
+                var crop = icon.gameObject.AddComponent<RawImage>();
+                var w = MiniGameTheme.Body.width;
+                var h = MiniGameTheme.Body.height;
+                var r = spec.Radius;
+                crop.texture = _backdrop.sprite.texture;
+                crop.uvRect = new Rect((spec.Pos.x - r) / w, 1f - (spec.Pos.y + r) / h, 2f * r / w, 2f * r / h);
+                crop.raycastTarget = false;
+            }
+            return icon;
+        }
+
+        void OnDestroy()
+        {
+            if (_glassMat != null) Destroy(_glassMat);
+        }
+
         protected override void BuildBoard()
         {
-            // 痕迹点：M2 用色块占位，M3 换成素材（每处 20–30px，热区另算）
+            var bg = Body.Find("BodyBackdrop");
+            _backdrop = bg != null ? bg.GetComponent<Image>() : null;
+            if (DefId == "Q09")
+            {
+                var glint = MiniGameUIKit.SpriteArt(Body, "WaterGlint", "MiniGameArt/Q09_glint", Color.white);
+                MiniGameUIKit.Stretch(glint);
+                _water = glint.GetComponent<Image>();
+                _water.raycastTarget = false;
+            }
             for (var i = 0; i < Content.Targets.Length; i++)
             {
                 var spec = Content.Targets[i];
                 var dot = MiniGameUIKit.Panel(Body, "Target_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.45f), 24f);
+                    Color.clear, 24f);
                 MiniGameUIKit.Place(dot, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
                     BodyPoint(spec.Pos.x, spec.Pos.y), new Vector2(36f, 36f));
 
                 var rail = AddRailSlot(spec.Label, i, hiddenUntilFound: true);
-                // 《任务表单》第 8 项：已发现控件显示「物件图」而不是文字。
-                // 当前阶段先用目标点那个半透明圆点作为图像占位，后续换正式素材只改这里。
-                var icon = MiniGameUIKit.Panel(rail, "FoundImage",
-                    dot.GetComponent<UnityEngine.UI.Image>().color, 24f);
+                var icon = FoundIcon(rail, spec, i);
                 MiniGameUIKit.Place(icon, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                    Vector2.zero, new Vector2(56f, 56f));
+                    Vector2.zero, new Vector2(80f, 80f));
                 icon.gameObject.SetActive(false);
                 var label = rail != null ? rail.GetComponentInChildren<TMP_Text>() : null;
                 if (label != null) label.text = "";
@@ -86,11 +122,10 @@ namespace EggRescue.MiniGame.Boards
             // 镜片：PNG 外框 + 手柄（可拖），内圈换成 shader 放大层。
             var lens = MiniGameUIKit.SpriteArt(Body, "Lens", LensFrameResource, Color.white);
             lens.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
-            var home = BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height - 190f);
-            MiniGameUIKit.Place(lens, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), home, LensFrameSize);
+            var home = BodyPoint(212f, MiniGameTheme.Body.height - 232f);
+            var pivot = new Vector2(LensGlassOffset.x / LensFrameSize.x, 1f - LensGlassOffset.y / LensFrameSize.y);
+            MiniGameUIKit.Place(lens, new Vector2(0f, 1f), pivot, home, LensFrameSize);
 
-            var bg = Body.Find("BodyBackdrop");
-            _backdrop = bg != null ? bg.GetComponent<UnityEngine.UI.Image>() : null;
             if (_backdrop != null && _backdrop.sprite != null)
             {
                 var matRes = Resources.Load<Material>(LensMaterialResource);
@@ -103,6 +138,7 @@ namespace EggRescue.MiniGame.Boards
             }
             if (_glassMat != null)
             {
+                _rim = _glassMat.GetColor("_RimColor");
                 var go = new GameObject("LensGlass", typeof(RectTransform), typeof(CanvasRenderer),
                     typeof(UnityEngine.UI.Image));
                 go.transform.SetParent(lens, false);
@@ -118,6 +154,24 @@ namespace EggRescue.MiniGame.Boards
 
             _lens = AddPiece("lens", lens, home);
             _lens.MinHitSize = 96f;
+            _lens.Handle.SyncTo(home);
+            _clickCue = MiniGameUIKit.Panel(lens, "ClickCue", MiniGameTheme.Yellow, 16f);
+            MiniGameUIKit.Place(_clickCue, pivot, Vector2.one * .5f, new Vector2(0, -122), new Vector2(184, 42));
+            var cueText = MiniGameUIKit.Label(_clickCue, "Text", 21f, MiniGameTheme.Deep);
+            MiniGameUIKit.Stretch(cueText.rectTransform);
+            cueText.text = MiniGameText.T("点击确认");
+            _clickCue.gameObject.SetActive(false);
+            if (DefId == "L02")
+            {
+                for (var i = 0; i < _targets.Count; i++)
+                {
+                    // 文字来自榜单独立排版层，背景图 shader 无法直接采到。
+                    var note = SheepChapterPuzzles.Ranking(lens, i, true);
+                    MiniGameUIKit.Place(note, pivot, Vector2.one * .5f, Vector2.zero, new Vector2(112f, 104f));
+                    note.gameObject.SetActive(false);
+                    _targets[i].LensNote = note;
+                }
+            }
 
             Judge.Total = Mathf.Max(1, _targets.Count);
             UpdateLensShader();
@@ -143,9 +197,36 @@ namespace EggRescue.MiniGame.Boards
         protected override void TickBoard(float dt)
         {
             UpdateLensShader();
+            if (_water != null)
+                _water.color = new Color(1f, 1f, 1f, .55f + .32f * Mathf.Sin(Time.unscaledTime * 2f));
+            var center = _lens.Rect.anchoredPosition;
+            var focus = Focus(center);
+            bool canConfirm = focus != null && !focus.Confirmed;
+            _clickCue.gameObject.SetActive(canConfirm);
+            if (_glassMat != null)
+                _glassMat.SetColor("_RimColor", canConfirm ? MiniGameTheme.Yellow : _rim);
+            foreach (var target in _targets)
+                if (target.LensNote != null) target.LensNote.gameObject.SetActive(target == focus);
         }
 
         // ---------------- 交互 ----------------
+
+        protected override bool TryBeginCarry(Vector2 local)
+        {
+            if (_lens == null || !HitTest(_lens, local)) return false;
+            // 按住手柄或点击镜片边缘都不改变镜心。
+            var center = _lens.Rect.anchoredPosition;
+            _grabOffset = center - local;
+            BeginCarry(_lens, center);
+            return true;
+        }
+
+        protected override bool TryCarryPoint(out Vector2 local)
+        {
+            if (!base.TryCarryPoint(out local)) return false;
+            if (CarryingPiece == _lens) local += _grabOffset;
+            return true;
+        }
 
         /// <summary>
         /// T1 没有「落位」这一步——判定发生在点击（Investigate）里，进度也是那里推进的。
@@ -159,7 +240,7 @@ namespace EggRescue.MiniGame.Boards
         protected override void OnPieceClick(MiniGamePiece piece)
         {
             if (piece == null || piece != _lens) return;
-            Investigate(piece.Handle.LocalPosition);
+            Investigate(piece.Rect.anchoredPosition);
         }
 
         /// <summary>留在原地之后要兜一手：镜心必须还在主区内，否则玩家再也拿不到它。</summary>
@@ -172,48 +253,52 @@ namespace EggRescue.MiniGame.Boards
         {
             if (_lens == null || _lens.Rect == null) return;
             var area = Body.rect;
-            const float inset = 24f;
+            var inset = LensGlassSize.x * .5f;
             var p = _lens.Rect.anchoredPosition;
             p.x = Mathf.Clamp(p.x, area.xMin + inset, area.xMax - inset);
-            p.y = Mathf.Clamp(p.y, area.yMin + inset, area.yMax - inset);
-            _lens.Rect.anchoredPosition = p;
+            p.y = Mathf.Clamp(p.y, area.yMin + 150f, area.yMax - inset);
+            _lens.Handle.SyncTo(p);
             _lens.HomePos = p;
         }
 
-        void Investigate(Vector2 lensCenter)
+        TargetView Focus(Vector2 lensCenter)
         {
             TargetView best = null;
             var bestD = float.MaxValue;
 
-            // 任务表单第 6 项：判定不再要求镜心精确对准目标点。
-            // 玩家的心理模型是「我把镜片罩到那处痕迹上，再点一下镜片」——
-            // 所以只要镜片圆和目标热区有重叠（镜心距 ≤ 镜片半径 + 目标半径）就算覆盖，
-            // 触发仍是点击镜片任意位置（OnPieceClick 走这里）。
-            var lensRadius = LensSize.x * 0.5f;
+            // 已确认项也参与最近目标选择，防止原地连点穿透到相邻证物。
+            var lensRadius = LensGlassSize.x * .5f;
             for (var i = 0; i < _targets.Count; i++)
             {
                 var t = _targets[i];
-                if (t.Confirmed) continue;
                 var d = Vector2.Distance(lensCenter, BodyPoint(t.Spec.Pos.x, t.Spec.Pos.y));
-                var cover = lensRadius + Mathf.Max(8f, t.Spec.Radius);
-                if (d <= cover && d < bestD)
+                // 榜单需进入对应文字列；其他调查沿用覆盖即有效的容差。
+                var cover = DefId == "L02" ? t.Spec.Radius : lensRadius + Mathf.Max(8f, t.Spec.Radius);
+                if (d < cover && d < bestD)
                 {
                     bestD = d;
                     best = t;
                 }
             }
+            return best;
+        }
 
+        void Investigate(Vector2 lensCenter)
+        {
+            var best = Focus(lensCenter);
             if (best == null)
             {
                 Miss(lensCenter);
                 return;
             }
-            Confirm(best);
+            if (!best.Confirmed) Confirm(best);
         }
 
         void Confirm(TargetView target)
         {
             target.Confirmed = true;
+            _clickCue.gameObject.SetActive(false);
+            if (_glassMat != null) _glassMat.SetColor("_RimColor", _rim);
 
             // ① 描边闪烁 ② 目标点转亮 ③ 右栏刷新 ④ 计数滚动（§6.5 的 M2 简化版）
             FlashHighlight(target.Dot, MiniGameTheme.Yellow, 3);
@@ -243,15 +328,17 @@ namespace EggRescue.MiniGame.Boards
             var toast = MiniGameUIKit.Label(Body, "Miss", 20f, MiniGameTheme.Deep,
                 TextAlignmentOptions.Center);
             toast.enableWordWrapping = false;
+            var messagePoint = lensCenter + new Vector2(0f, lensCenter.y > -170f ? -140f : 140f);
+            messagePoint.x = Mathf.Clamp(messagePoint.x, 212f, Body.rect.width - 212f);
             MiniGameUIKit.Place(toast.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                lensCenter + new Vector2(0f, LensSize.y * 0.5f + 40f), new Vector2(420f, 44f));
-            toast.text = "好像没什么特别的……";
+                messagePoint, new Vector2(420f, 44f));
+            toast.text = MiniGameText.T("好像没什么特别的……");
 
             var bg = MiniGameUIKit.Panel(toast.transform.parent, "MissBg",
                 MiniGameTheme.Alpha(MiniGameTheme.Cream, 0.92f), 12f);
             bg.SetSiblingIndex(toast.transform.GetSiblingIndex());
             MiniGameUIKit.Place(bg, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                lensCenter + new Vector2(0f, LensSize.y * 0.5f + 40f), new Vector2(420f, 52f));
+                messagePoint, new Vector2(420f, 52f));
 
             StartCoroutine(FadeOut(toast.gameObject, bg.gameObject, 0.9f));
         }
@@ -291,7 +378,6 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
 
             var ids = Csv(progress.MaskBase64).Split(',');
             for (var i = 0; i < ids.Length; i++)
@@ -308,6 +394,10 @@ namespace EggRescue.MiniGame.Boards
                     break;
                 }
             }
+            // 以去重后的真实调查项恢复。旧进度里的陈旧计数不能单独触发提交。
+            int count = 0;
+            foreach (var item in _targets) if (item.Confirmed) count++;
+            Judge.SetDone(count);
         }
 
         public override MiniGameProgress CaptureProgress()

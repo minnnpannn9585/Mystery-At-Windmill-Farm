@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EggRescue.MiniGame.Boards
 {
@@ -107,13 +108,24 @@ namespace EggRescue.MiniGame.Boards
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0f, 1f),
                     BodyPoint(spec.Pos.x, spec.Pos.y), spec.Size);
 
+                // 九宫格只绘制框线，中心继续用各归位状态的深色底。
+                var border = MiniGameUIKit.SpriteArt(rect, "Border", "MiniGameArt/T7-S_9s", Color.white);
+                MiniGameUIKit.Stretch(border);
+                var frame = border.GetComponent<Image>();
+                frame.type = Image.Type.Sliced;
+                frame.fillCenter = false;
+
                 var name = MiniGameUIKit.Label(rect, "Name", 22f, Color.white);
                 MiniGameUIKit.Place(name.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                    new Vector2(0f, -30f), new Vector2(spec.Size.x - 32f, 36f));
+                    new Vector2(0f, -12f), new Vector2(spec.Size.x - 90f, 36f));
+                name.enableAutoSizing = true;
+                name.fontSizeMin = 15;
+                name.fontSizeMax = 22;
                 name.text = spec.Label;
 
                 var mark = MiniGameUIKit.Label(rect, "Mark", 30f, MiniGameTheme.Yellow);
-                MiniGameUIKit.Stretch(mark.rectTransform);
+                MiniGameUIKit.Place(mark.rectTransform, Vector2.one, Vector2.one,
+                    new Vector2(-12f, -12f), new Vector2(34f, 36f));
                 mark.text = "";
 
                 AddTarget(new DropTarget
@@ -153,21 +165,43 @@ namespace EggRescue.MiniGame.Boards
             if (n == 0) return;
 
             _stacked = ShouldStack(n);
-            for (var i = 0; i < n; i++) CreateCard(cards[i], i, n);
+            // 仅打乱桌面座次。原始卡序用于 Q07 的首缺提示，不能在注册表上洗牌。
+            var seats = new int[n];
+            for (var i = 0; i < n; i++) seats[i] = i;
+            if (n > 1 && !string.IsNullOrEmpty(DefId) && DefId.StartsWith("Q"))
+            {
+                for (var i = n - 1; i > 0; i--)
+                {
+                    int j = UnityEngine.Random.Range(0, i + 1);
+                    int swap = seats[j];
+                    seats[j] = seats[i];
+                    seats[i] = swap;
+                }
+                // 避免抽到原序。Q13 的前两卡同槽，仅互换这两卡也等于原序。
+                bool ordered = true;
+                for (var i = 0; i < n; i++)
+                    if (cards[seats[i]].SlotId != cards[i].SlotId) { ordered = false; break; }
+                if (ordered)
+                {
+                    int swap = seats[0];
+                    seats[0] = seats[n - 1];
+                    seats[n - 1] = swap;
+                }
+            }
+            for (var i = 0; i < n; i++) CreateCard(cards[i], seats[i], n);
             if (_stackCards.Count > 0) _stackBaseSibling = _stackCards[0].GetSiblingIndex();
         }
 
         /// <summary>建一张卡：投影在最底层，卡面图标 / 文字在上；位置与角度走堆叠布局。</summary>
         void CreateCard(MiniGameCard card, int index, int total)
         {
-            var rect = MiniGameUIKit.Panel(Body, "Card_" + card.Id, MiniGameTheme.Cream, 12f, true);
-
-            // 投影：子物体先建 => 渲染在最底，卡面 Image 盖住内部，只露出偏移出去的一圈阴影。
-            var shadow = MiniGameUIKit.Panel(rect, "Shadow", new Color(0f, 0f, 0f, 0.22f), 12f);
-            MiniGameUIKit.Place(shadow, Vector2.one * 0.5f, Vector2.one * 0.5f,
-                new Vector2(8f, -10f), CardSize);
-            var shadowImage = shadow.GetComponent<UnityEngine.UI.Image>();
-            if (shadowImage != null) shadowImage.raycastTarget = false;
+            var rect = MiniGameUIKit.Panel(Body, "Card_" + card.Id, Color.clear, 0f, true);
+            const string paper = "MiniGameArt/M13_card";
+            var shadow = MiniGameUIKit.SpriteArt(rect, "Shadow", paper, new Color(0f, 0f, 0f, .22f));
+            MiniGameUIKit.Stretch(shadow);
+            shadow.anchoredPosition = new Vector2(8f, -10f);
+            var face = MiniGameUIKit.SpriteArt(rect, "Paper", paper, Color.white);
+            MiniGameUIKit.Stretch(face);
 
             // 图标位：有正式卡面图标（T7-01~18）就铺 sprite，否则退回黄色色块占位。
             RectTransform icon;
@@ -176,6 +210,16 @@ namespace EggRescue.MiniGame.Boards
                 icon = MiniGameUIKit.SpriteArt(rect, "Icon", card.IconPath, Color.white);
                 MiniGameUIKit.Place(icon, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(0f, 46f), new Vector2(96f, 96f));
+                if (DefId == "Q07")
+                {
+                    // 三张蛙证词只显示下半部的水波，隐藏原图上按顺序递增的刻痕。
+                    var waves = icon.GetComponent<Image>();
+                    waves.type = Image.Type.Filled;
+                    waves.fillMethod = Image.FillMethod.Vertical;
+                    waves.fillOrigin = (int)Image.OriginVertical.Bottom;
+                    waves.fillAmount = .45f;
+                    icon.anchoredPosition += Vector2.up * 22f;
+                }
             }
             else
             {
@@ -188,6 +232,9 @@ namespace EggRescue.MiniGame.Boards
                 TextAlignmentOptions.Center);
             MiniGameUIKit.Place(text.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                 new Vector2(0f, 26f), new Vector2(CardSize.x - 32f, 96f));
+            text.enableAutoSizing = true;
+            text.fontSizeMax = 22f;
+            text.fontSizeMin = 14f;
             text.text = card.Text;
 
             var center = CardSlotPosition(index, total);
@@ -444,6 +491,12 @@ namespace EggRescue.MiniGame.Boards
 
         // ---------------- 交互 ----------------
 
+        protected override void OnPieceClick(MiniGamePiece piece)
+        {
+            // 点击查看不应把整张卡片吸到指针上。
+            if (piece != null) piece.Handle.SyncTo(piece.DragOrigin);
+        }
+
         protected override bool OnDrop(DropTarget target, CarryHandle handle)
         {
             var card = Content.Card(handle != null ? handle.Id : null);
@@ -489,19 +542,23 @@ namespace EggRescue.MiniGame.Boards
             if (piece == null) return;
             int seats = Mathf.Max(1, slot.Spec.Capacity);
             float span = slot.Spec.Size.x / seats;
+            const float header = 48f;
             var home = BodyPoint(slot.Spec.Pos.x + span * (slot.Cards.Count - .5f),
-                slot.Spec.Pos.y + slot.Spec.Size.y * .5f);
+                slot.Spec.Pos.y + (slot.Spec.Size.y + header) * .5f);
             piece.HomePos = home;
             piece.Handle.SyncTo(home);
             piece.Placed = true;
-            if (seats == 1) return;
-            // Leave room for both statements without covering their text.
-            float width = Mathf.Min(CardSize.x, span - 10f);
+            // 缩成槽标题下的短卡，保留证词、勾选与双卡槽的两张独立卡面。
+            float width = Mathf.Min(CardSize.x, span - 16f);
+            float height = slot.Spec.Size.y - header - 18f;
             piece.Rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
-            var shadow = piece.Rect.Find("Shadow") as RectTransform;
+            piece.Rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            var icon = piece.Rect.Find("Icon") as RectTransform;
+            if (icon) MiniGameUIKit.Place(icon, new Vector2(.5f, 1f), new Vector2(.5f, 1f),
+                new Vector2(0, DefId == "Q07" ? 4f : -9f), Vector2.one * 43f);
             var label = piece.Rect.Find("Text") as RectTransform;
-            if (shadow) shadow.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
-            if (label) label.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width-20f);
+            if (label) MiniGameUIKit.Place(label, new Vector2(.5f, 0), new Vector2(.5f, 0),
+                new Vector2(0, 11f), new Vector2(width - 24f, height - 64f));
         }
 
         protected override JudgeResult OnJudge()
@@ -574,20 +631,28 @@ namespace EggRescue.MiniGame.Boards
         {
             if (level < 2) return;
 
-            // 二级：高亮一张还没归位的卡 + 它该去的槽（§6.8 复用）
+            // 二级先给本局指定线索，已归位后才按原序补缺。Q07 始终提示首缺。
+            string preferred = null;
+            switch (DefId)
+            {
+                case "Q01": preferred = "this_morning"; break;
+                case "Q04": preferred = "public"; break;
+                case "Q05": preferred = "pond_frog"; break;
+                case "Q08": preferred = "barn_roof"; break;
+                case "Q13": preferred = "last_night"; break;
+            }
+            MiniGameCard next = null;
             for (var i = 0; i < Content.Cards.Length; i++)
             {
                 var card = Content.Cards[i];
-                if (string.IsNullOrEmpty(card.SlotId)) continue;
-                string placed;
-                if (_slotOf.TryGetValue(card.Id, out placed) && placed == card.SlotId) continue;
-
-                var rect = RectOf(card.Id);
-                if (rect != null) ShowHighlight(rect, MiniGameTheme.Yellow, 3f);
-                var slot = FindSlot(card.SlotId);
-                if (slot != null) ShowHighlight(slot.Rect, MiniGameTheme.Blue, 3f);
-                return;
+                if (string.IsNullOrEmpty(card.SlotId) || _slotOf.ContainsKey(card.Id)) continue;
+                if (next == null || card.Id == preferred) next = card;
+                if (card.Id == preferred) break;
             }
+            if (next == null) return;
+            ShowHighlight(RectOf(next.Id), MiniGameTheme.Yellow, 3f);
+            var slot = FindSlot(next.SlotId);
+            if (slot != null) ShowHighlight(slot.Rect, MiniGameTheme.Blue, 3f);
         }
 
         // ---------------- 进度 ----------------
@@ -595,9 +660,9 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            // 存档形如 "k1>s1;k2>s2"，重进时把卡贴回槽里，玩家看到的和退出前一致
-            var pairs = System.Text.Encoding.UTF8.GetString(
-                System.Convert.FromBase64String(progress.MaskBase64)).Split(';');
+            // 旧档只有归位信息。新档在竖线后保存尚未入槽的桌面卡位。
+            var parts = MagnifierBoard.Csv(progress.MaskBase64).Split('|');
+            var pairs = parts[0].Split(';');
             for (var i = 0; i < pairs.Length; i++)
             {
                 if (string.IsNullOrEmpty(pairs[i])) continue;
@@ -615,6 +680,22 @@ namespace EggRescue.MiniGame.Boards
 
                 FileCard(piece, slot);
             }
+            // 调试时增删卡片会改变整排间距。只有同一副卡才可复用桌面坐标。
+            var positions = parts.Length > 1 ? parts[1].Split(';') : System.Array.Empty<string>();
+            if (positions.Length + _slotOf.Count == Pieces.Count)
+            {
+                foreach (string token in positions)
+                {
+                    string id;
+                    Vector2? point;
+                    if (!SavedPiecePosition.TryRead(token, out id, out point) || !point.HasValue) continue;
+                    var piece = FindPiece(id);
+                    if (piece == null || piece.Placed) continue;
+                    _basePos[id] = point.Value;
+                    piece.HomePos = point.Value;
+                    piece.Handle.SyncTo(point.Value);
+                }
+            }
             // Recover the number of distinct filed statements, including older saves.
             Judge.SetDone(_slotOf.Count);
         }
@@ -623,13 +704,23 @@ namespace EggRescue.MiniGame.Boards
         {
             var progress = NewProgress();
             var sb = new System.Text.StringBuilder();
-            foreach (var kv in _slotOf)
+            foreach (var slot in _slots)
             {
-                if (sb.Length > 0) sb.Append(';');
-                sb.Append(kv.Key).Append('>').Append(kv.Value);
+                foreach (string id in slot.Cards)
+                {
+                    if (sb.Length > 0) sb.Append(';');
+                    sb.Append(id).Append('>').Append(slot.Spec.Id);
+                }
             }
-            progress.MaskBase64 = System.Convert.ToBase64String(
-                System.Text.Encoding.UTF8.GetBytes(sb.ToString()));
+            var free = new List<string>();
+            foreach (var piece in Pieces)
+            {
+                if (piece == null || piece.Placed || piece.Rect == null) continue;
+                var point = piece.Returning || piece == CarryingPiece ? piece.DragOrigin : piece.Rect.anchoredPosition;
+                free.Add(SavedPiecePosition.Encode(piece.Id, point));
+            }
+            if (free.Count > 0) sb.Append('|').Append(string.Join(";", free.ToArray()));
+            progress.MaskBase64 = MagnifierBoard.Encode(sb.ToString());
             return progress;
         }
     }

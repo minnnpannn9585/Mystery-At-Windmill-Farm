@@ -113,6 +113,10 @@ namespace EggRescue.MiniGame
                     InProgress = item["inProgress"].AsBool(),
                     MaskBase64 = item["mask"].AsString(),
                 };
+                // 旧档在退出时先设 IsFinished，导致有进度的记录误写为 false。
+                // Q12 唯一使用 false 表示前半段检查点，不能将它当成未完成局。
+                if (!p.InProgress && !p.IsEmpty && !(id == "Q12" && p.Done == p.Total))
+                    p.InProgress = true;
                 Map[id] = p;
             }
         }

@@ -64,9 +64,9 @@ namespace EggRescue.MiniGame
             return new MiniGameSlot(id, label, new Vector2(x, y), new Vector2(w, h), capacity);
         }
 
-        static MiniGameSegment G(string id, string label, float x, float y, float w, float h)
+        static MiniGameSegment G(string id, string label, float x, float y, float w, float h, string art = null)
         {
-            return new MiniGameSegment(id, label, new Vector2(x, y), new Vector2(w, h));
+            return new MiniGameSegment(id, label, new Vector2(x, y), new Vector2(w, h)) { SpritePath = art };
         }
 
         static MiniGameCard K(string id, string text, string slotId, int order = 0, string icon = null)
@@ -87,12 +87,12 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q06()
         {
             var c = New("Q06", "E12_PondPad");
-            c.BackgroundResource = "MiniGameArt/BG_B05_Pond";  // BG_B05_Pond（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q06";  // BG_B05_Pond（ComfyUI 实机模板重生成）
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("pad_edge", "与荷叶不同的绿色垫边", 438f, 288f, 82f),
-                T("pad_lift", "垫在身下形成的隆起", 872f, 352f, 82f),
+                T("pad_edge", "与荷叶不同的绿色垫边", 438f, 288f, 82f).WithSprite("MiniGameArt/T1-01_edge"),
+                T("pad_lift", "垫在身下形成的隆起", 872f, 352f, 82f).WithSprite("MiniGameArt/T1-02_lift"),
             };
             return c;
         }
@@ -101,14 +101,12 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q09()
         {
             var c = New("Q09", "E05_Trough");
-            // 任务表单第 5 项：原 BG_B05_Pond 是池塘+青蛙，与 19 文档 Q09「桶内浑浊浅黄液体 + 3 粒胀谷粒」完全不符。
-            // 改为俯视谷物泡水专用底图 BG_B08_GrainSoak（低多边形卡通重做）。
-            c.BackgroundResource = "MiniGameArt/BG_B08_GrainSoak";
+            c.BackgroundResource = "MiniGameArt/Board_Q09";
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("soaked_grain", "浮着的胀谷粒", 452f, 284f, 92f),
-                T("murky_water", "浑浊液体", 880f, 360f, 88f),
+                T("soaked_grain", "浮着的胀谷粒", 452f, 252f, 92f).WithSprite("MiniGameArt/T1-03_grain"),
+                T("murky_water", "浑浊液体", 865f, 258f, 88f).WithSprite("MiniGameArt/T1-04_murky"),
             };
             return c;
         }
@@ -117,12 +115,12 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q11()
         {
             var c = New("Q11", "E08_Straw");
-            c.BackgroundResource = "MiniGameArt/BG_B01_Haystack";  // BG_B01_Haystack（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q11";
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("burnt_tip", "草尖焦黑", 422f, 276f, 78f),
-                T("curl_fur", "毛尖燎卷", 868f, 348f, 78f),
+                T("burnt_tip", "草尖焦黑", 422f, 276f, 78f).WithSprite("MiniGameArt/T1-05_burnt"),
+                T("curl_fur", "毛尖燎卷", 868f, 348f, 78f).WithSprite("MiniGameArt/T1-06_curl"),
             };
             return c;
         }
@@ -135,8 +133,8 @@ namespace EggRescue.MiniGame
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("latch", "细小锁扣", 842f, 244f, 76f),
-                T("worn_edge", "磨亮边缘", 446f, 424f, 82f),
+                T("latch", "细小锁扣", 842f, 244f, 76f).WithSprite("MiniGameArt/T1-07_latch"),
+                T("worn_edge", "磨亮边缘", 446f, 424f, 82f).WithSprite("MiniGameArt/T1-08_worn"),
             };
             return c;
         }
@@ -156,8 +154,8 @@ namespace EggRescue.MiniGame
             };
             c.Segments = new[]
             {
-                G("grass_l", "浮草左束", 580f, 188f, 180f, 236f),
-                G("grass_r", "浮草右束", 826f, 188f, 180f, 236f),
+                G("grass_l", "浮草左束", 580f, 188f, 180f, 236f, "MiniGameArt/SP_M01_strawbundle_Q10"),
+                G("grass_r", "浮草右束", 826f, 188f, 180f, 236f, "MiniGameArt/M02_straw"),
             };
             c.Slots = new[] { S("park", "停放区", 96f, 130f, 260f, 430f) };
             return c;
@@ -171,13 +169,13 @@ namespace EggRescue.MiniGame
             c.SlotCount = 1;
             c.Targets = new[]
             {
-                T("heart_face", "爱心面轮廓", 722f, 300f, 110f),
+                T("heart_face", "爱心面轮廓", 722f, 300f, 110f).WithSprite("MiniGameArt/T2-03_heart"),
             };
             c.Segments = new[]
             {
-                G("nest_l", "巢草左束", 522f, 178f, 156f, 244f),
-                G("nest_m", "巢草中束", 706f, 158f, 156f, 250f),
-                G("nest_r", "巢草右束", 890f, 182f, 156f, 242f),
+                G("nest_l", "巢草左束", 522f, 178f, 156f, 244f, "MiniGameArt/M03_nest"),
+                G("nest_m", "巢草中束", 706f, 158f, 156f, 250f, "MiniGameArt/M03_nest"),
+                G("nest_r", "巢草右束", 890f, 182f, 156f, 242f, "MiniGameArt/M03_nest"),
             };
             c.Slots = new[] { S("park", "停放区", 88f, 120f, 258f, 440f) };
             return c;
@@ -192,18 +190,18 @@ namespace EggRescue.MiniGame
         ///   ② 碳条尾部盖着一片可交互树叶 → 翻转这片树叶 → 露出炭迹 leaf_powder。
         /// 除这两个可交互目标外，其余（背景树叶 / 两片绿叶 / 小石子）都是底图，
         /// 程序不建对象、美术不单列素材（用户强规则）。
-        /// 原型一律最简形状 + 文档色值占位，spritePath 留空；正式图到位填编号路径即可。
+        /// 正反贴图共享轴心，目标跟随各自的背面。
         /// 成功阈值 2/2。
         /// </summary>
         static MiniGameContent Q02()
         {
             var c = New("Q02", "E01_Charcoal");
-            c.BackgroundResource = "MiniGameArt/BG_B01_Haystack";  // B-01 稻草堆（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q02";  // B-01 稻草堆（ComfyUI 实机模板重生成）
             c.SlotCount = 2;
             // 主区 1285×637。碳条横向居中偏右、尖尖朝右；尾叶盖在碳条左端（尾部）。
             c.Targets = new[]
             {
-                T("flat_tip", "磨平的炭尖", 800f, 280f, 76f),     // 碳条右端（尖尖处）
+                T("flat_tip", "磨平的炭尖", 650f, 285f, 70f),     // 翻到端面后画面与热区同步收窄
                 T("leaf_powder", "蹭在草叶上的炭粉", 430f, 330f, 76f), // 尾叶背面
             };
             // 兼容单物体路径的简写（多物体局实际走 FlipObjects）
@@ -225,6 +223,7 @@ namespace EggRescue.MiniGame
                 {
                     Shape = FlipShape.Rect,
                     SpritePath = "MiniGameArt/SP_M04_charcoal_Q02",  // 正式素材（ComfyUI 重生成）
+                    BackSpritePath = "MiniGameArt/M04_flat",
                     Color = coalColor,
                     Faces = new[]
                     {
@@ -239,6 +238,7 @@ namespace EggRescue.MiniGame
                 {
                     Shape = FlipShape.Ellipse,
                     SpritePath = "MiniGameArt/SP_M15_tailleaf_Q02",  // 正式素材（ComfyUI 重生成）
+                    BackSpritePath = "MiniGameArt/M15_dust",
                     Color = leafColor,
                     Faces = new[]
                     {
@@ -257,11 +257,12 @@ namespace EggRescue.MiniGame
             var c = New("Q15", "E15_FoodBowl");
             c.BackgroundResource = "MiniGameArt/BG_B07_FloorBowl";  // BG_B07_FloorBowl（ComfyUI 实机模板重生成）
             c.ObjectSpritePath = "MiniGameArt/SP_M06_bowl_Q15";  // M-06 陶瓷食碗（正式素材）
+            c.ObjectBackSpritePath = "MiniGameArt/M06_tilt55";
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("rim_paw", "碗沿爪印", 528f, 278f, 66f),
-                T("bowl_dregs", "碗底余渣", 756f, 316f, 66f),
+                T("rim_paw", "碗沿爪印", 534.5f, 330.5f, 66f),
+                T("bowl_dregs", "碗底余渣", 716.5f, 323.5f, 66f),
             };
             c.Faces = new[]
             {
@@ -275,13 +276,14 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q18()
         {
             var c = New("Q18", "E17_Bucket");
-            c.BackgroundResource = "MiniGameArt/BG_B06_CatDoor";  // BG_B06_CatDoor（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q18";
             c.ObjectSpritePath = "MiniGameArt/SP_M07_bucket_Q18";  // M-07 倒扣水桶（正式素材）
+            c.ObjectBackSpritePath = "MiniGameArt/M07_bottom";
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("empty_inside", "桶里是空的", 548f, 288f, 70f),
-                T("mud_bottom", "外底粘着湿泥细沙", 736f, 320f, 70f),
+                T("empty_inside", "桶里是空的", 642.5f, 223.5f, 70f),
+                T("mud_bottom", "外底粘着湿泥细沙", 668.5f, 223.5f, 70f),
             };
             c.Faces = new[]
             {
@@ -300,11 +302,12 @@ namespace EggRescue.MiniGame
             var c = New("Q12B", "E10_NestStone");
             c.BackgroundResource = "MiniGameArt/BG_B03_CrowNest";  // BG_B03_CrowNest（ComfyUI 实机模板重生成）
             c.ObjectSpritePath = "MiniGameArt/SP_M05_whitestone_Q12";  // M-05 白圆石（正式素材）
+            c.ObjectBackSpritePath = c.ObjectSpritePath;  // 两面共用素石，图案由 StoneSketchDrawing 绘制。
             c.SlotCount = 2;
             c.Targets = new[]
             {
-                T("heart", "爱心", 548f, 290f, 76f),
-                T("ghost", "鬼脸", 736f, 318f, 76f),
+                T("heart", "爱心", 636.5f, 296.5f, 82f),
+                T("ghost", "鬼脸", 648.5f, 282.5f, 55f),
             };
             c.Faces = new[]
             {
@@ -320,7 +323,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q19()
         {
             var c = New("Q19", "E18_Bootprints");
-            c.BackgroundResource = "MiniGameArt/BG_B07_FloorBowl";  // BG_B07_FloorBowl（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q19";
             c.SlotCount = 6;
             const float w = 200f, h = 160f, gap = 8f;
             const float ox = 334f, oy = 154f; // (1285-616)/2, (637-328)/2 —— 六格在主区居中
@@ -344,7 +347,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q17()
         {
             var c = New("Q17", "E28_TreeScratch");
-            c.BackgroundResource = "MiniGameArt/BG_B04_TreeRoot";  // BG_B04_TreeRoot（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q17";  // BG_B04_TreeRoot（ComfyUI 实机模板重生成）
             c.SlotCount = 3;
             c.Segments = new[]
             {
@@ -362,7 +365,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q03()
         {
             var c = New("Q03", "E02_Feathers");
-            c.BackgroundResource = "MiniGameArt/BG_B01_Haystack";  // BG_B01_Haystack（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q03";
             c.SlotCount = 3;
             c.Targets = new[]
             {
@@ -378,7 +381,7 @@ namespace EggRescue.MiniGame
         static MiniGameContent Q16()
         {
             var c = New("Q16", "E16_BlackFur");
-            c.BackgroundResource = "MiniGameArt/BG_B06_CatDoor";  // BG_B06_CatDoor（ComfyUI 实机模板重生成）
+            c.BackgroundResource = "MiniGameArt/Board_Q16";
             c.SlotCount = 2;
             c.Targets = new[]
             {

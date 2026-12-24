@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,12 +10,7 @@ namespace EggRescue.MiniGame.Boards
     /// <summary>
     /// T3 翻转查验（§8）。Q12（白石双面）/ Q02（炭块）/ Q15（碗）/ Q18（桶）。
     ///
-    /// 关键取舍：**转的不是贴图，是宽度 + 一次换图**（§8.3）。
-    /// 压扁 1 → 0.12、0.12 → 1，中间 90° 那一帧换面并立起 3px 厚度条；
-    /// 硬转贴图会「纸片化」，这正是 19-文档要求白石翻转时维持实心轮廓的原因。
-    ///
-    /// 物件不能跟着指针走（那是拖拽模板的做法），所以这块不走骨架的 carry：
-    /// 在 TickBoard 里自己读按住 / 位移 / 松手，只把「停在哪一档」交给判定。
+    /// 物件分别沿自己的观察轴翻转。只有到达稳定观察角度的可见目标能拦截点击。
     /// </summary>
     public sealed class RotateBoard : MiniGameBoard
     {
@@ -45,14 +42,14 @@ namespace EggRescue.MiniGame.Boards
             public RectTransform FaceBack;
             public RectTransform Edge;
             public float Angle;
-            public bool Flipping;
-            public float LastPointerX;
-            public bool ShowingBack { get { return Angle > 90f; } }
+            public bool QuarterTurn { get { return Spec.Id == "charcoal"; } }
+            public float Stop { get { return QuarterTurn ? 90f : 180f; } }
+            public bool ShowingBack { get { return Angle > Stop * .5f; } }
             public bool IsDecoy { get { return Spec != null && Spec.IsDecoy; } }
         }
 
         static readonly Vector2 ObjectSize = new Vector2(460f, 400f);
-        static readonly float[] Stops = { 0f, 180f };
+        static readonly Vector2 Half = Vector2.one * .5f;
 
         readonly List<TargetView> _targets = new List<TargetView>();
         readonly List<FaceView> _faces = new List<FaceView>();
@@ -68,23 +65,25 @@ namespace EggRescue.MiniGame.Boards
         Coroutine _hintArrowRoutine;
 
         RectTransform _object;
-        RectTransform _edge;
-        Button _objectButton;
         float _angle;
-        float _targetAngle;
+        bool _pressed;
         bool _dragging;
-        float _lastPointerX;
+        bool _settling;
+        Vector2 _pressPoint;
+        float _startAngle;
+        FlipObjectView _activeFlip;
+        readonly List<RaycastResult> _hits = new List<RaycastResult>();
 
-        bool ShowingBack { get { return _angle > 90f; } }
+        bool Vertical { get { return DefId == "Q15"; } }
+        float Stop { get { return Vertical ? 55f : 180f; } }
+        bool ShowingBack { get { return _angle > Stop * .5f; } }
+        bool Turning { get { return _dragging || _settling; } }
+        Vector2 ObjectCenter { get { return BodyPoint(MiniGameTheme.Body.width * .5f, MiniGameTheme.Body.height * .5f - 20f); } }
 
-        /// <summary>
-        /// 第二视角占位图（任务表单 4）：素材目前只有一个视角，背面统一铺这张不透明空白图，
-        /// 不再拿正面图染成半透明。用户提供第二视角概念图后，把对应 FlipObject.SpritePath /
-        /// Content.ObjectSpritePath 拆成正反两张即可（后续扩展 BackSpritePath）。
-        /// </summary>
+        // 保留无背面资源的旧内容回退路径。
         const string BlankFaceResource = "MiniGameArt/SP_BlankView";
 
-        protected override string FooterText { get { return "翻转 ｜ 左右拖动 · 点击细节"; } }
+        protected override string FooterText { get { return Vertical ? "翻转 ｜ 上下拖动 · 点击细节" : "翻转 ｜ 左右拖动 · 点击细节"; } }
 
         protected override void BuildBoard()
         {
@@ -94,55 +93,88 @@ namespace EggRescue.MiniGame.Boards
 
         void BuildSingleBoard()
         {
-            var center = BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height * 0.5f - 20f);
+            _object = MiniGameUIKit.Panel(Body, "Object", Color.clear, 0f, true);
+            MiniGameUIKit.Place(_object, Vector2.up, Half, ObjectCenter, ObjectSize);
+            Hover(_object, () => !Turning);
 
-            _object = MiniGameUIKit.Panel(Body, "Object", MiniGameTheme.Cream, 24f, true);
-            MiniGameUIKit.Place(_object, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), center, ObjectSize);
-            _objectButton = _object.gameObject.AddComponent<Button>();
-            _objectButton.targetGraphic = _object.GetComponent<Image>();
-            _objectButton.transition = Selectable.Transition.None;
-            // 物件本体只是「可按住的地方」，不做点击语义；真正的点击落在目标上
-            _objectButton.onClick.AddListener(() => { });
-
-            // 两面：正面用正式贴图（ObjectSpritePath），背面**不复用正面染半透明**——
-            // 任务表单 4：第二视角素材尚未提供，统一用空白占位图（不透明）顶上，
-            // 等用户提供每个素材的第二视角概念图后再替换。之前背面 Alpha(Deep,0.28)
-            // 的「透明发暗」效果会让玩家误以为看到透视，明确删掉。
             RectTransform front, back;
-            if (!string.IsNullOrEmpty(Content.ObjectSpritePath) &&
+            if (DefId == "Q12B")
+                front = MiniGameUIKit.Panel(_object, "FaceFront", Color.clear, 0f);
+            else if (!string.IsNullOrEmpty(Content.ObjectSpritePath) &&
                 Resources.Load<Sprite>(Content.ObjectSpritePath) != null)
-            {
                 front = MiniGameUIKit.SpriteArt(_object, "FaceFront", Content.ObjectSpritePath, Color.white);
-                MiniGameUIKit.Stretch(front);
-            }
             else
-            {
                 front = MiniGameUIKit.Panel(_object, "FaceFront", MiniGameTheme.Cream, 20f);
-                MiniGameUIKit.Stretch(front);
-            }
-            back = MiniGameUIKit.SpriteArt(_object, "FaceBack", BlankFaceResource, Color.white);
+            back = MiniGameUIKit.SpriteArt(_object, "FaceBack",
+                Content.ObjectBackSpritePath ?? BlankFaceResource, Color.white);
+            front.pivot = back.pivot = Half;
+            MiniGameUIKit.Stretch(front);
             MiniGameUIKit.Stretch(back);
 
             if (Def.Id == "Q12B")
             {
-                // Two different drawings live on the same stone. Each drawing moves with its own face.
-                back.GetComponent<Image>().color=Color.white;
-                StoneSketchDrawing.Draw(front,false);
-                StoneSketchDrawing.Draw(back,true);
+                // 正面沿用拨草时的整颗爱心石，背面才在镜像素石上绘制鬼脸。
+                back.localScale = new Vector3(-1f, 1f, 1f);
+                StoneSketchDrawing.Draw(back, true);
             }
             _faces.Add(new FaceView { Spec = FaceOf(false), Skin = front.GetComponent<Image>() });
             _faces.Add(new FaceView { Spec = FaceOf(true), Skin = back.GetComponent<Image>() });
 
-            // 厚度条：只在 80°–100° 之间出现，让「侧过来」有实体感
-            _edge = MiniGameUIKit.Panel(_object, "Edge", MiniGameTheme.Deep, 0f);
-            MiniGameUIKit.Place(_edge, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                Vector2.zero, new Vector2(3f, ObjectSize.y));
-            _edge.gameObject.SetActive(false);
-
             BuildTargets();
             ApplyAngle(0f, true);
+            if (DefId == "Q12B") PrepareStoneShot(front);
 
             Judge.Total = Mathf.Max(1, _targets.Count);
+        }
+
+        // 接上拨草阶段的最后一帧，镜头始终以石头为焦点，纸框和外部 UI 保持原位。
+        RectTransform _nest;
+        Vector2 _stoneStart;
+
+        void PrepareStoneShot(RectTransform front)
+        {
+            var first = MiniGameContents.For("Q12").Targets[0];
+            _stoneStart = BodyPoint(first.Pos.x, first.Pos.y);
+            // 220×220 的原图等比放大两倍后，石头轮廓与 460×400 的背面相合。
+            var heart = MiniGameUIKit.SpriteArt(front, "PaintedHeart", first.SpritePath, Color.white);
+            MiniGameUIKit.Place(heart, Half, Half, Vector2.zero, Vector2.one * (first.Radius * 4f));
+            Body.gameObject.AddComponent<RectMask2D>();
+            _nest = Body.Find("BodyBackdrop") as RectTransform;
+            if (_nest != null)
+            {
+                var size = MiniGameTheme.Body.size;
+                var pivot = new Vector2(_stoneStart.x / size.x, 1f + _stoneStart.y / size.y);
+                MiniGameUIKit.Place(_nest, Vector2.up, pivot, _stoneStart, size);
+            }
+            SetStoneShot(0f);
+        }
+
+        void SetStoneShot(float t)
+        {
+            var focus = Vector2.Lerp(_stoneStart, ObjectCenter, t);
+            var zoom = Mathf.Lerp(1f, 2f, t);
+            _object.anchoredPosition = focus;
+            _object.localScale = new Vector3(zoom * .5f, zoom * .5f, 1f);
+            if (_nest == null) return;
+            _nest.anchoredPosition = focus;
+            _nest.localScale = new Vector3(zoom, zoom, 1f);
+        }
+
+        protected override IEnumerator Intro()
+        {
+            if (DefId != "Q12B") yield break;
+            // 退出后继续双面查验时，直接回到上次的观察面。
+            if (Judge.Done == 0 && !ShowingBack)
+            {
+                const float duration = 1.25f;
+                for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
+                {
+                    SetStoneShot(Mathf.SmoothStep(0f, 1f, t / duration));
+                    yield return null;
+                }
+            }
+            SetStoneShot(1f);
+            ApplyAngle(_angle, true);
         }
 
         // ================= 多物体翻转框架（§8.10）=================
@@ -184,15 +216,15 @@ namespace EggRescue.MiniGame.Boards
                 BodyPoint(spec.Pos.x, spec.Pos.y), spec.Size);
             rect.SetAsLastSibling(); // 后建的在上层（SortOrder 已排序）
             view.Rect = rect;
+            if (spec.Flippable && !spec.IsDecoy) Hover(rect, () => !Turning);
 
             if (!string.IsNullOrEmpty(spec.SpritePath))
             {
-                // 有真贴图：正面铺正式素材，背面铺不透明空白占位（任务表单 4）。
-                // 之前背面复用正面并染 Alpha(Deep,0.28) 做出「透明发暗」的假透视，已删除。
                 var artF = MiniGameUIKit.SpriteArt(rect, "FaceFront", spec.SpritePath, Color.white);
                 MiniGameUIKit.Stretch(artF);
                 view.FaceFront = artF;
-                var artB = MiniGameUIKit.SpriteArt(rect, "FaceBack", BlankFaceResource, Color.white);
+                var artB = MiniGameUIKit.SpriteArt(rect, "FaceBack",
+                    spec.BackSpritePath ?? BlankFaceResource, Color.white);
                 MiniGameUIKit.Stretch(artB);
                 view.FaceBack = artB;
             }
@@ -238,14 +270,15 @@ namespace EggRescue.MiniGame.Boards
                 var face = FaceContaining(spec.Id);
 
                 var rect = MiniGameUIKit.Panel(Body, "Target_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Yellow, 0.9f), 12f, true);
+                    Color.clear, 12f, true);
                 // 与物件同样用左上锚 (0,1)，不能再偏移半个 Body
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                    BodyPoint(spec.Pos.x, spec.Pos.y), new Vector2(110f, 110f));
+                    BodyPoint(spec.Pos.x, spec.Pos.y), Vector2.one * Mathf.Min(spec.Radius * 2f, owner?.Spec.Size.y ?? 110f));
                 rect.SetAsLastSibling();
 
                 var group = rect.gameObject.AddComponent<CanvasGroup>();
                 var button = rect.gameObject.AddComponent<Button>();
+                HoverArtwork(rect, owner?.Rect);
                 button.targetGraphic = rect.GetComponent<Image>();
                 var captured = i;
                 button.onClick.AddListener(() => OnTargetClicked(captured));
@@ -329,23 +362,30 @@ namespace EggRescue.MiniGame.Boards
         void ApplyObjectAngle(FlipObjectView v, float angle)
         {
             if (v == null || v.Rect == null) return;
-            v.Angle = angle;
-            var rad = angle * Mathf.Deg2Rad;
-            var sx = Mathf.Max(0.12f, Mathf.Abs(Mathf.Cos(rad)));
-            v.Rect.localScale = new Vector3(sx, 1f, 1f);
-
-            var nearEdge = Mathf.Abs(angle - 90f) < 14f;
-            if (v.Edge != null)
+            v.Angle = Mathf.Clamp(angle, 0f, v.Stop);
+            var rad = v.Angle * Mathf.Deg2Rad;
+            if (v.QuarterTurn)
             {
-                v.Edge.gameObject.SetActive(nearEdge && !v.IsDecoy);
-                if (nearEdge)
-                {
-                    var k = 1f - Mathf.Abs(angle - 90f) / 14f;
-                    v.Edge.sizeDelta = new Vector2(3f * k + 0.5f, v.Spec.Size.y);
-                }
+                // 炭条是实体。侧面投影逐渐缩短，端面从右端向中心展开。
+                // 父矩形同时就是拿取热区，停在 90° 时由 460×150 收为 150×150。
+                var diameter = v.Spec.Size.y;
+                var side = Mathf.Max(0f, v.Spec.Size.x * Mathf.Cos(rad));
+                var tip = diameter * Mathf.Sin(rad);
+                var width = Mathf.Lerp(diameter, v.Spec.Size.x, Mathf.Max(0f, Mathf.Cos(rad)));
+                v.Rect.sizeDelta = new Vector2(width, diameter);
+                MiniGameUIKit.Place(v.FaceFront, Half, Half, new Vector2((side - width) * .5f, 0f),
+                    new Vector2(side, diameter));
+                MiniGameUIKit.Place(v.FaceBack, Half, Half, new Vector2((width - tip) * .5f, 0f),
+                    new Vector2(tip, diameter));
+                v.FaceFront.gameObject.SetActive(side > .05f);
+                v.FaceBack.gameObject.SetActive(tip > .05f);
+                return;
             }
-            if (v.FaceFront != null) v.FaceFront.gameObject.SetActive(!v.ShowingBack);
-            if (v.FaceBack != null) v.FaceBack.gameObject.SetActive(v.ShowingBack);
+            // 叶背图已按 180° 绘制，叶尖与叶柄均在对应的另一侧。
+            v.Rect.localScale = new Vector3(Mathf.Max(.12f, Mathf.Abs(Mathf.Cos(rad))), 1f, 1f);
+            v.Edge.gameObject.SetActive(!v.IsDecoy && Mathf.Abs(v.Angle - 90f) < 14f);
+            v.FaceFront.gameObject.SetActive(!v.ShowingBack);
+            v.FaceBack.gameObject.SetActive(v.ShowingBack);
         }
 
         MiniGameFace FaceOf(bool back)
@@ -357,15 +397,21 @@ namespace EggRescue.MiniGame.Boards
 
         bool ReadyToInspect(TargetView target)
         {
-            if(target.Confirmed) return false;
-            if(UseMulti) return CanConfirmMulti(target);
-            if(!IsFaceUp(target.FaceId)) return false;
-            if(Def.Id=="Q12B" && target.Spec.Id=="ghost")
+            if (Turning || target.Confirmed) return false;
+            if (UseMulti)
             {
-                foreach(var t in _targets) if(t.Spec.Id=="heart")return t.Confirmed;
-                return false;
+                var owner = target.Owner;
+                return owner != null && AtStop(owner.Angle, owner.Stop) && CanConfirmMulti(target);
             }
+            if (!AtStop(_angle, Stop) || !IsFaceUp(target.FaceId)) return false;
+            if (target.Spec.Id == "ghost" || target.Spec.Id == "bowl_dregs")
+                return _targets[0].Confirmed;
             return true;
+        }
+
+        static bool AtStop(float angle, float stop)
+        {
+            return Mathf.Approximately(angle, 0f) || Mathf.Approximately(angle, stop);
         }
 
         void BuildTargets()
@@ -376,17 +422,14 @@ namespace EggRescue.MiniGame.Boards
                 var face = FaceContaining(spec.Id);
 
                 // 目标坐标是主区美术坐标，物件中心固定在主区中心 —— 换成物件内局部坐标
-                var local = BodyPoint(spec.Pos.x, spec.Pos.y)
-                            - BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height * 0.5f - 20f);
-
-                if(Def.Id=="Q12B")local=new Vector2(-6f,16f);
-                var rect = MiniGameUIKit.Panel(_object, "Target_" + spec.Id,
-                    MiniGameTheme.Alpha(MiniGameTheme.Yellow, Def.Id=="Q12B" ? .055f : .9f), 12f, true);
-                MiniGameUIKit.Place(rect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                    local, new Vector2(110f, 110f));
+                var local = BodyPoint(spec.Pos.x, spec.Pos.y) - ObjectCenter;
+                var size = spec.Radius * 2f;
+                var rect = MiniGameUIKit.Panel(_object, "Target_" + spec.Id, Color.clear, 12f, true);
+                MiniGameUIKit.Place(rect, Half, Half, local, Vector2.one * size);
 
                 var group = rect.gameObject.AddComponent<CanvasGroup>();
                 var button = rect.gameObject.AddComponent<Button>();
+                HoverArtwork(rect, _object);
                 button.targetGraphic = rect.GetComponent<Image>();
                 var captured = i;
                 button.onClick.AddListener(() => OnTargetClicked(captured));
@@ -418,219 +461,132 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void TickBoard(float dt)
         {
-            if (UseMulti) { TickMulti(dt); return; }
-            TickSingle(dt);
-        }
+            if (_settling) return;
+            if (!_pressed)
+            {
+                if (!Input.GetMouseButtonDown(0) || !TryPickObject()) return;
+                _pressed = true;
+                _pressPoint = Input.mousePosition;
+                _startAngle = UseMulti ? _activeFlip.Angle : _angle;
+                return;
+            }
 
-        void TickSingle(float dt)
-        {
+            var pointer = (Vector2)Input.mousePosition;
+            if (!_dragging && (pointer - _pressPoint).sqrMagnitude >= 8f * 8f)
+            {
+                _dragging = true;
+                HideHighlight();
+                ClearHintVisuals();
+                RefreshMultiTargets();
+            }
             if (_dragging)
             {
-                if (Input.GetMouseButtonUp(0))
+                Vector2 start, current;
+                if (MiniGameUIKit.ScreenToLocal(Body, _pressPoint, out start) &&
+                    MiniGameUIKit.ScreenToLocal(Body, pointer, out current))
                 {
-                    _dragging = false;
-                    SnapToNearestStop();
+                    var distance = Vertical ? current.y - start.y : current.x - start.x;
+                    var limit = UseMulti ? _activeFlip.Stop : Stop;
+                    // 水平转轴可从两侧翻，碗则向上倾斜、向下放回。
+                    var travel = UseMulti ? _activeFlip.Spec.Size.x * .5f : 240f;
+                    if (!Vertical) distance = Mathf.Abs(distance) * (_startAngle > 0f ? -1f : 1f);
+                    var angle = Mathf.Clamp(_startAngle + limit * distance / travel, 0f, limit);
+                    if (UseMulti) ApplyObjectAngle(_activeFlip, angle);
+                    else ApplyAngle(angle, false);
                 }
-                else
-                {
-                    var dx = Input.mousePosition.x - _lastPointerX;
-                    _lastPointerX = Input.mousePosition.x;
-                    _angle = Mathf.Clamp(_angle + dx * 0.6f, Stops[0] - 8f, Stops[1] + 8f);
-                    ApplyAngle(_angle, false);
-                }
-                return;
             }
-
-            if (!Input.GetMouseButtonDown(0)) return;
-            if (!PointerOnObject()) return;
-
-            // 点在目标上就交给目标按钮，不要同时开始转物件
-            if (TargetUnderPointer()) return;
-
-            _dragging = true;
-            _lastPointerX = Input.mousePosition.x;
-
-            // 有确认过的一面就把起手角度放在那一面，避免每次进来都从正面开始
-            _targetAngle = _angle;
-        }
-
-        // ---- 多物体拖动 ----
-
-        FlipObjectView _activeFlip;
-
-        void TickMulti(float dt)
-        {
-            if (_activeFlip != null && _activeFlip.Flipping)
+            if (Input.GetMouseButton(0)) return;
+            _pressed = false;
+            if (_dragging)
             {
-                if (Input.GetMouseButtonUp(0))
-                {
-                    var v = _activeFlip;
-                    v.Flipping = false;
-                    var target = Mathf.Abs(v.Angle - Stops[0]) <= Mathf.Abs(v.Angle - Stops[1]) ? Stops[0] : Stops[1];
-                    StartCoroutine(SnapObjectRoutine(v, v.Angle, target));
-                    // 翻动遮挡草叶后，刷新所有目标的可点态
-                    RefreshMultiTargets();
-                }
-                else
-                {
-                    var dx = Input.mousePosition.x - _activeFlip.LastPointerX;
-                    _activeFlip.LastPointerX = Input.mousePosition.x;
-                    var a = Mathf.Clamp(_activeFlip.Angle + dx * 0.6f, Stops[0] - 8f, Stops[1] + 8f);
-                    ApplyObjectAngle(_activeFlip, a);
-                }
-                return;
+                _dragging = false;
+                StartCoroutine(SnapRoutine(_activeFlip));
             }
-
-            if (!Input.GetMouseButtonDown(0)) return;
-            // 翻面自由：线索点出现的区域照样能拖动翻面，不因线索点而缩小判定范围。
-            // 旧代码在这里遇到「可确认目标」就 return，导致线索点黄圈盖住的那块无法翻回。
-            // 现在统一交给 TopFlippableUnderPointer 的几何判定（不依赖射线/线索点）：
-            //   - 拖动 → 翻面（Button.onClick 因 pointer 移出不会误确认）；
-            //   - 纯点击 → Button.onClick 确认线索点，同时 snap 回原角度（角度不变、确认不丢）。
-
-            // 命中一个可翻转物件（从最上层往下找，跳过干扰物）
-            var hit = TopFlippableUnderPointer();
-            if (hit == null) return;
-            hit.Flipping = true;
-            hit.LastPointerX = Input.mousePosition.x;
-            _activeFlip = hit;
+            _activeFlip = null;
         }
 
-        FlipObjectView TopFlippableUnderPointer()
+        // 使用与 Button 完全相同的第一条射线结果。按住可见线索也能开始拖动；
+        // 超过点击阈值才关闭该线索的射线，避免误把点击判为拖动或反过来。
+        bool TryPickObject()
         {
-            for (var i = _objects.Count - 1; i >= 0; i--)
+            var events = EventSystem.current;
+            if (events == null) return false;
+            events.RaycastAll(new PointerEventData(events) { position = Input.mousePosition }, _hits);
+            if (_hits.Count == 0) return false;
+            var hit = _hits[0].gameObject.transform;
+            if (!UseMulti) return hit.IsChildOf(_object);
+
+            _activeFlip = null;
+            foreach (var t in _targets)
+                if (hit.IsChildOf(t.Rect)) { _activeFlip = t.Owner; break; }
+            if (_activeFlip == null)
+                foreach (var obj in _objects)
+                    if (hit.IsChildOf(obj.Rect)) { _activeFlip = obj; break; }
+            return _activeFlip != null && _activeFlip.Spec.Flippable && !_activeFlip.IsDecoy;
+        }
+
+        IEnumerator SnapRoutine(FlipObjectView obj)
+        {
+            _settling = true;
+            var from = obj != null ? obj.Angle : _angle;
+            var stop = obj != null ? obj.Stop : Stop;
+            var to = from > stop * .5f ? stop : 0f;
+            const float duration = .18f;
+            for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
             {
-                var v = _objects[i];
-                if (!v.Spec.Flippable || v.IsDecoy) continue;
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                    v.Rect, Input.mousePosition, null, out var local);
-                var r = new Rect(-v.Spec.Size.x * 0.5f - 20f, -v.Spec.Size.y * 0.5f - 20f,
-                    v.Spec.Size.x + 40f, v.Spec.Size.y + 40f);
-                if (r.Contains(local)) return v;
-            }
-            return null;
-        }
-
-        bool PointerNearTarget(TargetView t)
-        {
-            var screen = RectTransformUtility.WorldToScreenPoint(null, t.Rect.position);
-            return Vector2.Distance(screen, (Vector2)Input.mousePosition) <= t.Spec.Radius;
-        }
-
-        System.Collections.IEnumerator SnapObjectRoutine(FlipObjectView v, float from, float to)
-        {
-            var t = 0f;
-            const float duration = 0.18f;
-            while (t < duration)
-            {
-                t += Time.unscaledDeltaTime;
-                var k = SpringReturn.EaseOutCubic(Mathf.Clamp01(t / duration));
-                ApplyObjectAngle(v, Mathf.Lerp(from, to, k));
+                var angle = Mathf.Lerp(from, to, SpringReturn.EaseOutCubic(t / duration));
+                if (obj != null) ApplyObjectAngle(obj, angle);
+                else ApplyAngle(angle, false);
                 yield return null;
             }
-            ApplyObjectAngle(v, to);
-            RefreshMultiTargets();
+            _settling = false;
+            if (obj != null)
+            {
+                ApplyObjectAngle(obj, to);
+                RefreshMultiTargets();
+            }
+            else ApplyAngle(to, true);
         }
 
-        /// <summary>根据遮挡/翻面状态刷新多物体目标的可点态与可见性。</summary>
+        // 单面和多件共用同一套显隐与点击条件。仅关闭透明度不会阻止 uGUI 拦截射线。
         void RefreshMultiTargets()
         {
-            for (var i = 0; i < _targets.Count; i++)
+            foreach (var t in _targets)
             {
-                var t = _targets[i];
-                // 已确认的目标常亮（绿），其余只在「所属面朝前且未被遮挡」时显示黄圈可点。
-                var up = t.Confirmed || CanConfirmMulti(t);
-                t.Group.alpha = up ? 1f : 0f;
-                // 不可见时必须关掉射线拦截，否则透明黄圈会盖住底下的物件，玩家拖不动去翻面。
-                t.Group.blocksRaycasts = up;
-                t.Button.interactable = up;
+                var ready = ReadyToInspect(t);
+                t.Group.alpha = ready ? 1f : 0f;
+                SetClickable(t, ready);
             }
         }
 
-        bool PointerOnObject()
+        static void SetClickable(TargetView t, bool ready)
         {
-            Vector2 local;
-            if (!MiniGameUIKit.TryGetLocalPoint(Body, Input.mousePosition, out local)) return false;
-            var center = BodyPoint(MiniGameTheme.Body.width * 0.5f, MiniGameTheme.Body.height * 0.5f - 20f);
-            var r = new Rect(center.x - ObjectSize.x * 0.5f - 20f, center.y - ObjectSize.y * 0.5f - 20f,
-                ObjectSize.x + 40f, ObjectSize.y + 40f);
-            return r.Contains(local);
+            t.Group.blocksRaycasts = ready;
+            t.Button.interactable = ready;
+            t.Button.targetGraphic.raycastTarget = ready;
         }
 
-        bool TargetUnderPointer()
-        {
-            Vector2 local;
-            if (!MiniGameUIKit.TryGetLocalPoint(Body, Input.mousePosition, out local)) return false;
-            for (var i = 0; i < _targets.Count; i++)
-            {
-                var t = _targets[i];
-                if (t.Confirmed || !IsFaceUp(t.FaceId)) continue;
-                var p = t.Rect.transform.position;
-                var screen = RectTransformUtility.WorldToScreenPoint(null, p);
-                if (Vector2.Distance(screen, (Vector2)Input.mousePosition) <= 60f) return true;
-            }
-            return false;
-        }
-
-        void SnapToNearestStop()
-        {
-            _targetAngle = Mathf.Abs(_angle - Stops[0]) <= Mathf.Abs(_angle - Stops[1]) ? Stops[0] : Stops[1];
-            StartCoroutine(SnapRoutine());
-        }
-
-        System.Collections.IEnumerator SnapRoutine()
-        {
-            var from = _angle;
-            var t = 0f;
-            const float duration = 0.18f;
-            while (t < duration)
-            {
-                t += Time.unscaledDeltaTime;
-                var k = SpringReturn.EaseOutCubic(Mathf.Clamp01(t / duration));
-                ApplyAngle(Mathf.Lerp(from, _targetAngle, k), false);
-                yield return null;
-            }
-            ApplyAngle(_targetAngle, false);
-        }
-
-        /// <summary>压扁 → 换图 → 展开。实心厚度条只在临界角出现。</summary>
         void ApplyAngle(float angle, bool immediate)
         {
-            _angle = angle;
-
-            var rad = angle * Mathf.Deg2Rad;
-            var cos = Mathf.Abs(Mathf.Cos(rad));
-            var sx = Mathf.Max(0.12f, cos);
-            _object.localScale = new Vector3(sx, 1f, 1f);
-
-            var nearEdge = Mathf.Abs(angle - 90f) < 14f;
-            _edge.gameObject.SetActive(nearEdge);
-            if (nearEdge)
+            _angle = Mathf.Clamp(angle, 0f, Stop);
+            var fraction = _angle / Stop;
+            var atEdge = Mathf.Sin(fraction * Mathf.PI);
+            // 碗不经过侧立状态。石头与桶在半转时仍保持有厚度的实心轮廓。
+            var minWidth = DefId == "Q12B" ? .72f : .55f;
+            var width = Vertical ? 1f : Mathf.Lerp(1f, minWidth, atEdge * atEdge);
+            var height = Vertical ? 1f - .08f * atEdge : 1f;
+            _object.localScale = new Vector3(width, height, 1f);
+            var blend = Vertical ? Mathf.SmoothStep(0f, 1f, (fraction - .25f) * 2f)
+                                 : (ShowingBack ? 1f : 0f);
+            foreach (var face in _faces)
             {
-                var k = 1f - Mathf.Abs(angle - 90f) / 14f;
-                _edge.sizeDelta = new Vector2(3f * k + 0.5f, ObjectSize.y);
+                var back = face.Spec != null && face.Spec.Back;
+                var opacity = back ? blend : 1f - blend;
+                face.Skin.enabled = opacity > 0f;
+                if (Vertical) face.Skin.color = new Color(1f, 1f, 1f, opacity);
+                if (DefId == "Q12B") face.Skin.gameObject.SetActive(opacity > 0f);
             }
-
-            var back = angle > 90f;
-            for (var i = 0; i < _faces.Count; i++)
-            {
-                var face = _faces[i];
-                var isBack = face.Spec != null && face.Spec.Back;
-                if (face.Skin != null)
-                {
-                    face.Skin.enabled=isBack==back;
-                    if(Def.Id=="Q12B")face.Skin.gameObject.SetActive(isBack==back);
-                }
-            }
-
-            for (var i = 0; i < _targets.Count; i++)
-            {
-                var t = _targets[i];
-                var up = ReadyToInspect(t);
-                // 未翻到该面时描边不出现，避免「点了没反应」（§8.5）
-                t.Group.alpha = up ? 1f : 0f;
-                t.Button.interactable = up;
-            }
+            RefreshMultiTargets();
         }
 
         bool IsFaceUp(string faceId)
@@ -655,13 +611,17 @@ namespace EggRescue.MiniGame.Boards
             if (index < 0 || index >= _targets.Count) return;
             var target = _targets[index];
             // 多物体：必须面朝前且未被遮挡；单物体：只看面
-            if(!ReadyToInspect(target)) return;
-            target.Button.interactable=false;
+            if (InputLocked || !ReadyToInspect(target)) return;
+            // EventSystem 可能在本帧 TickBoard 之前派发松手事件。
+            if (_pressed && ((Vector2)Input.mousePosition - _pressPoint).sqrMagnitude >= 8f * 8f) return;
+            ClearHintVisuals();
+            HideHighlight();
+            SetClickable(target, false);
 
             target.Confirmed = true;
             FlashHighlight(target.Rect, MiniGameTheme.Yellow, 3);
             var image = target.Rect.GetComponent<Image>();
-            if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.9f);
+            if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.2f);
 
             if (target.Rail != null)
             {
@@ -688,18 +648,23 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyHint(int level, string text)
         {
             if (level < 2) return;
+            if (Turning) return;
             if (UseMulti) { ApplyHintMulti(); return; }
+            ClearHintVisuals();
             for (var i = 0; i < _targets.Count; i++)
             {
                 var t = _targets[i];
                 if (t.Confirmed) continue;
-                if (IsFaceUp(t.FaceId))
+                if (ReadyToInspect(t))
                 {
                     ShowHighlight(t.Rect, MiniGameTheme.Yellow, 3f);
                     return;
                 }
                 // 目标在另一面：点亮物件本体，提示「得翻过去」
                 ShowHighlight(_object, MiniGameTheme.Blue, 3f);
+                var arrow = SpawnHintArrow(_object.anchoredPosition + new Vector2(0f, -257f), "Object");
+                if (Vertical) arrow.localRotation = Quaternion.Euler(0f, 0f, ShowingBack ? 90f : -90f);
+                _hintArrowRoutine = StartCoroutine(FadeHintArrowsRoutine());
                 return;
             }
         }
@@ -729,12 +694,12 @@ namespace EggRescue.MiniGame.Boards
 
                 // 每个物件一个独立高亮实例：支持两件一起高亮（单个 _activeHighlight 做不到）。
                 var hl = NewHighlight("HintHL_" + owner.Spec.Id);
-                hl.Show(owner.Rect, MiniGameTheme.Yellow, 3f, 8f);
+                hl.Show(ReadyToInspect(t) ? t.Rect : owner.Rect, MiniGameTheme.Yellow, 3f, 8f);
                 _hintHighlights.Add(hl);
 
                 // 未翻到目标面才给箭头；已翻好只高亮线索点。
                 if (!faceIsFront)
-                    SpawnHintArrow(owner);
+                    SpawnHintArrow(owner.Rect.anchoredPosition + new Vector2(0f, owner.Rect.rect.height * .5f + 48f), owner.Spec.Id);
             }
 
             if (_hintArrows.Count > 0)
@@ -745,18 +710,18 @@ namespace EggRescue.MiniGame.Boards
         /// 不接收点击；只在二级提示时淡入淡出（§5.4 选项 C）。资源缺失时回落 "↻" 文字占位。</summary>
         const string FlipArrowResource = "MiniGameArt/FlipArrow_W04";
 
-        void SpawnHintArrow(FlipObjectView owner)
+        RectTransform SpawnHintArrow(Vector2 position, string id)
         {
             RectTransform arrowRect;
             var sprite = Resources.Load<Sprite>(FlipArrowResource);
             if (sprite != null)
             {
-                arrowRect = MiniGameUIKit.SpriteArt(Body, "HintArrow_" + owner.Spec.Id,
+                arrowRect = MiniGameUIKit.SpriteArt(Body, "HintArrow_" + id,
                     FlipArrowResource, Color.white);
             }
             else
             {
-                var label = MiniGameUIKit.Label(Body, "HintArrow_" + owner.Spec.Id, 64f,
+                var label = MiniGameUIKit.Label(Body, "HintArrow_" + id, 64f,
                     MiniGameTheme.Deep, TextAlignmentOptions.Center);
                 label.text = "↻";
                 label.raycastTarget = false;
@@ -765,12 +730,10 @@ namespace EggRescue.MiniGame.Boards
             var group = arrowRect.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
             group.blocksRaycasts = false;
-            // 放在物件正上方（Body 左上锚坐标系）
-            MiniGameUIKit.Place(arrowRect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
-                BodyPoint(owner.Spec.Pos.x, owner.Spec.Pos.y - owner.Spec.Size.y * 0.5f - 42f),
-                new Vector2(96f, 96f));
+            MiniGameUIKit.Place(arrowRect, Vector2.up, Half, position, Vector2.one * 96f);
             arrowRect.SetAsLastSibling();
             _hintArrows.Add(arrowRect.gameObject);
+            return arrowRect;
         }
 
         /// <summary>箭头淡入 0.35s → 停留 1.5s → 淡出 0.4s（W-04 选项 C）。</summary>
@@ -818,24 +781,11 @@ namespace EggRescue.MiniGame.Boards
             _hintHighlights.Clear();
         }
 
-        FlipObjectView FindBlockerOf(FlipObjectView owner)
-        {
-            for (var i = 0; i < _objects.Count; i++)
-            {
-                var b = _objects[i];
-                if (b == owner || b.Spec.IsDecoy) continue;
-                if (b.Spec.OccludesObjectId == owner.Spec.Id && b.Spec.SortOrder > owner.Spec.SortOrder)
-                    return b;
-            }
-            return null;
-        }
-
         // ---------------- 进度 ----------------
 
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
 
             // 单物体 "ids|angle"；多物体 "ids|a0,a1,..."（按 _objects 顺序）
             var raw = MagnifierBoard.Csv(progress.MaskBase64);
@@ -847,13 +797,17 @@ namespace EggRescue.MiniGame.Boards
                 for (var i = 0; i < _objects.Count && i < angles.Length; i++)
                 {
                     float a;
-                    if (float.TryParse(angles[i], out a)) ApplyObjectAngle(_objects[i], a);
+                    if (float.TryParse(angles[i], out a))
+                    {
+                        var obj = _objects[i];
+                        ApplyObjectAngle(obj, a > obj.Stop * .5f ? obj.Stop : 0f);
+                    }
                 }
             }
             else if (angles.Length > 0)
             {
                 float angle;
-                if (float.TryParse(angles[0], out angle)) ApplyAngle(angle, true);
+                if (float.TryParse(angles[0], out angle)) ApplyAngle(angle > Stop * .5f ? Stop : 0f, true);
             }
 
             if (parts.Length > 0 && parts[0].Length > 0)
@@ -862,8 +816,12 @@ namespace EggRescue.MiniGame.Boards
                 for (var i = 0; i < ids.Length; i++) RestoreConfirmed(ids[i]);
             }
 
-            if (UseMulti) RefreshMultiTargets();
-            else ApplyAngle(_angle, true);
+            // 以去重后的真实调查项恢复。旧进度里的陈旧计数不能单独触发提交。
+            int count = 0;
+            foreach (var item in _targets) if (item.Confirmed) count++;
+            Judge.SetDone(count);
+            RefreshMultiTargets();
+            if (DefId == "Q12B") SetStoneShot(Judge.Done > 0 || ShowingBack ? 1f : 0f);
         }
 
         void RestoreConfirmed(string id)
@@ -874,7 +832,7 @@ namespace EggRescue.MiniGame.Boards
                 var target = _targets[t];
                 target.Confirmed = true;
                 var image = target.Rect.GetComponent<Image>();
-                if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.9f);
+                if (image != null) image.color = MiniGameTheme.Alpha(MiniGameTheme.Green, 0.2f);
                 if (target.Rail != null)
                 {
                     RevealRail(target.Rail);
@@ -901,10 +859,10 @@ namespace EggRescue.MiniGame.Boards
             {
                 var parts = new List<string>();
                 for (var i = 0; i < _objects.Count; i++)
-                    parts.Add(Mathf.RoundToInt(_objects[i].Angle).ToString());
+                    parts.Add((_objects[i].ShowingBack ? _objects[i].Stop : 0f).ToString());
                 angles = string.Join(",", parts.ToArray());
             }
-            else angles = Mathf.RoundToInt(_angle).ToString();
+            else angles = (ShowingBack ? Stop : 0f).ToString();
 
             progress.MaskBase64 = MagnifierBoard.Encode(string.Join(",", ids.ToArray()) + "|" + angles);
             return progress;

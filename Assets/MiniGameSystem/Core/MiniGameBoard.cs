@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace EggRescue.MiniGame
@@ -54,7 +55,7 @@ namespace EggRescue.MiniGame
     /// 模板基类。骨架（顶栏 / 目标句 / 主区 / 右栏 / 底栏 / 提示 / 退出确认）在这里建好，
     /// 子类只写主区内容 + 一个判定函数（§15.2 / §18.2.3 / §18.2.4）。
     /// </summary>
-    public abstract class MiniGameBoard : MonoBehaviour
+    public abstract partial class MiniGameBoard : MonoBehaviour
     {
         public event Action<MiniGameBoard> OnSubmit;
         public event Action<MiniGameBoard, MiniGameExit> OnExit;
@@ -95,6 +96,7 @@ namespace EggRescue.MiniGame
 
         /// <summary>最近一次落位的目标与携带物，供 OnJudge 读取（OnJudge 本身不带参）。</summary>
         protected DropTarget LastTarget;
+        protected Vector2 LastDropPoint;
         protected CarryHandle LastHandle;
 
         /// <summary>
@@ -117,13 +119,10 @@ namespace EggRescue.MiniGame
         /// <summary>右栏标题。T4 的右栏放的是待拼的图块，不叫「已发现」而叫「线索集」。</summary>
         protected virtual string RailTitle { get { return "已发现"; } }
 
-        /// <summary>
-        /// 「落进了某个目标、但判定被拒」时，物件要不要回位。
-        /// 注意：丢在空白处（hit == null）一律就地留下、不回原位——玩家要像在桌上摆线索那样
-        /// 把组件放到屏幕任意一处，这条路径不受本开关影响（2026-11-24 用户口径）。
-        /// T1 的镜片、T4 的图块即使落进目标被拒也不回位，弹回去玩家根本点不到它。
-        /// </summary>
-        protected virtual bool ReturnHomeOnReject { get { return true; } }
+        // 允许自由摆放的模板在空白处保留落点。必须投放到槽位的物件可单独关闭。
+        protected virtual bool KeepOnEmpty => true;
+        protected virtual bool ReturnHomeOnReject => true;
+        protected virtual IEnumerator Intro() { yield break; }
 
         /// <summary>拒绝落位时用「渐入回位」代替弹性回位。T7 错误卡专用（柔和、不弹跳）。</summary>
         protected virtual bool RejectUsesFade { get { return false; } }
@@ -143,7 +142,7 @@ namespace EggRescue.MiniGame
         public void Initialize(MiniGameDef def, MiniGameContent content, RectTransform root)
         {
             Def = def;
-            Content = content ?? new MiniGameContent();
+            Content = MiniGameText.Localize(content ?? new MiniGameContent());
             Root = root;
             State = MiniGameState.Enter;
             Phase = InteractionPhase.Idle;
@@ -207,8 +206,8 @@ namespace EggRescue.MiniGame
             // MiniGameUIKit.Label 用 MiniGameTheme.Font = 项目已装 MiSans（TMP）。
             _titleLabel = MiniGameUIKit.Label(Root, "TitleRow", 30f, MiniGameTheme.Deep, TextAlignmentOptions.Left);
             MiniGameUIKit.PlaceArt(_titleLabel.rectTransform, MiniGameLayout.TitleRow);
-            _titleLabel.text = Def != null && !string.IsNullOrEmpty(Def.Objective) ? Def.Objective :
-                               (Def != null ? Def.Title : "");
+            _titleLabel.text = MiniGameText.T(Def != null && !string.IsNullOrEmpty(Def.Objective) ? Def.Objective :
+                               (Def != null ? Def.Title : ""));
 
             // 提示行 = 任务线一级提示（§12.6.1 照搬原文），底栏只作承载、不再画 Cream 底板。
             // FooterText 是模板的操作说明，接在提示行前面，保持各模板的可用性。
@@ -218,16 +217,18 @@ namespace EggRescue.MiniGame
             FooterLabel.enableWordWrapping = true;
             FooterLabel.overflowMode = TextOverflowModes.Overflow;
             var footerRect = FooterLabel.rectTransform;
-            // 用户口径（任务表单 1）：文字只占底栏左半区，绝不侵入右侧「重听 / 提示」按钮。
-            // anchorMax.x=0.5 把文字框右边界钉在底栏中线；两行分别承载 FooterText 与提示。
+            // 留出右边重听、提示按钮的宽度。两行文字遇到长句可以缩到三行。
             footerRect.anchorMin = Vector2.zero;
-            footerRect.anchorMax = new Vector2(0.5f, 1f);
-            footerRect.offsetMin = new Vector2(12f, 4f);
-            footerRect.offsetMax = new Vector2(-12f, -4f);
+            footerRect.anchorMax = Vector2.one;
+            footerRect.offsetMin = new Vector2(12f, -5f);
+            footerRect.offsetMax = new Vector2(-132f, 12f);
+            FooterLabel.enableAutoSizing = true;
+            FooterLabel.fontSizeMin = 16f;
+            FooterLabel.fontSizeMax = 21f;
             // 底栏开局只显示模板操作说明，不显示提示文字。
             // 提示必须玩家点「提示」按钮后才出现（ShowHint 里再拼进去），
             // 不能在建骨架时就写死一级提示——那样等于没点就泄露了第一段提示。
-            FooterLabel.text = FooterText;
+            FooterLabel.text = MiniGameText.T(FooterText);
 
             // ============ 交互层：坐标保持旧口径，等 M3 逐项换算内容 ============
             _objectiveLabel = MiniGameUIKit.Label(Root, "ObjectiveLegacy", 1f, MiniGameTheme.Deep);
@@ -260,14 +261,23 @@ namespace EggRescue.MiniGame
             _hintLabel = _hintButton.GetComponentInChildren<TMP_Text>();
             _hintButton.onClick.AddListener(() => ShowHint(_hintLevel + 1));
 
-            // 提示按钮左侧灯泡图标（美术文档 G-20b）：用概念图 HintBulb_G20B，
-            // 资源缺失时静默跳过、按钮只剩文字（不阻塞）。
+            // 灯泡仅切换图案，保留原按钮颜色与点击范围。
             if (Resources.Load<Sprite>("MiniGameArt/HintBulb_G20B") != null)
             {
                 var bulb = MiniGameUIKit.SpriteArt(_hintButton.transform, "HintBulb",
                     "MiniGameArt/HintBulb_G20B", Color.white);
                 MiniGameUIKit.Place(bulb, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f),
                     new Vector2(28f, 0f), new Vector2(40f, 40f));
+                var icon = bulb.GetComponent<Image>();
+                var normal = icon.sprite;
+                var hover = Resources.Load<Sprite>("MiniGameArt/G20b_hover");
+                var events = _hintButton.gameObject.AddComponent<EventTrigger>();
+                var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+                var leave = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                enter.callback.AddListener(_ => icon.sprite = hover != null ? hover : normal);
+                leave.callback.AddListener(_ => icon.sprite = normal);
+                events.triggers.Add(enter);
+                events.triggers.Add(leave);
                 // 文字右移给灯泡腾位
                 if (_hintLabel != null)
                 {
@@ -287,6 +297,14 @@ namespace EggRescue.MiniGame
                 var hintArt = MiniGameLayout.HintButtonArea;
                 MiniGameUIKit.PlaceArt((RectTransform)replayBtn.transform,
                     new Rect(hintArt.x - 116f, hintArt.y, 104f, hintArt.height));
+                var speaker = MiniGameUIKit.SpriteArt(replayBtn.transform, "Speaker", "MiniGameArt/W07_replay", Color.white);
+                MiniGameUIKit.Place(speaker, new Vector2(0f, .5f), Vector2.one * .5f,
+                    new Vector2(17f, 0f), new Vector2(24f, 24f));
+                var caption = replayBtn.GetComponentInChildren<TMP_Text>();
+                caption.rectTransform.offsetMin = new Vector2(28f, 0f);
+                caption.enableAutoSizing = true;
+                caption.fontSizeMin = 12f;
+                caption.fontSizeMax = 18f;
                 _replay = new MiniGameReplay(Root);
                 var module = replayModule;
                 var tag = Content.ReplayTag;
@@ -316,7 +334,7 @@ namespace EggRescue.MiniGame
             var title = MiniGameUIKit.Label(Rail, "RailTitle", 17f, MiniGameTheme.NoteInk, TextAlignmentOptions.Left);
             MiniGameUIKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(10f, -8f), new Vector2(124f, 28f));
-            title.text = RailTitle;
+            title.text = MiniGameText.T(RailTitle);
 
             RailSlots = MiniGameUIKit.Node(Rail, "Slots");
             MiniGameUIKit.Place(RailSlots, new Vector2(0f, 1f), new Vector2(0f, 1f),
@@ -340,7 +358,7 @@ namespace EggRescue.MiniGame
             var ask = MiniGameUIKit.Label(panel, "Ask", 26f, MiniGameTheme.Deep, TextAlignmentOptions.Top);
             MiniGameUIKit.Place(ask.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(0f, -40f), new Vector2(480f, 90f));
-            ask.text = "本局进度会保留，下次进来接着做。\n要现在退出吗？";
+            ask.text = MiniGameText.T("本局进度会保留，下次进来接着做。\n要现在退出吗？");
 
             var stay = MiniGameUIKit.Btn(panel, "Stay", "继续", MiniGameTheme.Yellow, MiniGameTheme.Deep, 22f);
             MiniGameUIKit.Place((RectTransform)stay.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
@@ -365,7 +383,7 @@ namespace EggRescue.MiniGame
             MiniGameUIKit.Stretch(bar);
             _bannerLabel = MiniGameUIKit.Label(bar, "Text", 34f, MiniGameTheme.Cream);
             MiniGameUIKit.Stretch(_bannerLabel.rectTransform);
-            _bannerLabel.text = "已查清";
+            _bannerLabel.text = MiniGameText.T("已查清");
             _banner.gameObject.SetActive(false);
         }
 
@@ -399,6 +417,7 @@ namespace EggRescue.MiniGame
             };
             rect.anchoredPosition = homePos;
             Pieces.Add(piece);
+            RegisterPiece(piece);
             return piece;
         }
 
@@ -473,7 +492,7 @@ namespace EggRescue.MiniGame
             text.overflowMode = TextOverflowModes.Ellipsis;
             MiniGameUIKit.Place(text.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(7f, -6f), new Vector2(size.x - 12f, size.y - 12f));
-            text.text = label;
+            text.text = MiniGameText.T(label);
 
             // 已发现线索槽：开局隐藏，玩家发现对应线索后才渐显（用户口径）。
             // T4 线索集/ T7 槽位是操作元素、不隐藏（调用方不传 hiddenUntilFound）。
@@ -637,26 +656,30 @@ namespace EggRescue.MiniGame
 
         IEnumerator EnterRoutine()
         {
-            var group = Root.GetComponent<CanvasGroup>();
-            if (group == null) group = Root.gameObject.AddComponent<CanvasGroup>();
-            group.alpha = 0f;
-            var t = 0f;
-            const float duration = 0.45f;
-            while (t < duration)
+            _input = Root.GetComponent<CanvasGroup>();
+            if (_input == null) _input = Root.gameObject.AddComponent<CanvasGroup>();
+            _input.interactable = false;
+            var duration = DefId == "Q12B" ? 0f : .45f;
+            for (var t = 0f; t < duration; t += Time.unscaledDeltaTime)
             {
-                t += Time.unscaledDeltaTime;
-                group.alpha = Mathf.Clamp01(t / duration);
+                _input.alpha = t / duration;
                 yield return null;
             }
-            group.alpha = 1f;
+            _input.alpha = 1f;
+            yield return Intro();
+            if (IsFinished || State != MiniGameState.Enter) yield break;
             State = MiniGameState.Play;
+            RegisterButtons();
+            // 兼容旧版在完成动画中退出的档。拼图拼满后仍有方向题。
+            if (Judge.IsComplete && Def.Template != MiniGameTemplate.Jigsaw) MarkComplete();
+            RefreshInput();
         }
 
         void Update()
         {
-            if (IsFinished) return;
-
-            if (Input.GetKeyDown(KeyCode.Escape) && State == MiniGameState.Play)
+            if (InputLocked) return;
+            if (Input.GetMouseButtonDown(0)) ResetHover();
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (_replay != null && _replay.IsOpen) _replay.Close();
                 else if (_confirm != null && _confirm.gameObject.activeSelf) CloseConfirm();
@@ -667,11 +690,9 @@ namespace EggRescue.MiniGame
             // 重听浮层打开时不吃主区输入：这是一份阅读记录，不是可操作状态。
             if (_replay != null && _replay.IsOpen) return;
 
-            // 输入只在 Play 里响应（Enter / Complete / Exit 都不吃输入），
-            // 但模板自己的每帧动画不能跟着停：Feedback 那 0.3s 一停，
-            // 揭盖显隐、连续出墨这类补间就会卡住再续上，看起来是一顿（§4.4 Feedback 不锁输入）。
-            if (State == MiniGameState.Play) TickPointer();
-            TickBoard(Time.unscaledDeltaTime);
+            if (Input.GetMouseButtonDown(0) && OverControl()) return;
+            TickPointer();
+            if (!InputLocked) TickBoard(Time.unscaledDeltaTime);
         }
 
         /// <summary>模板每帧的自定义逻辑（T5 的连续出墨、T3 的惯性吸附等）。</summary>
@@ -736,17 +757,18 @@ namespace EggRescue.MiniGame
         /// <summary>默认实现：谁在最上面就拖谁。T1 的镜片、T5 的炭条需要覆盖。</summary>
         protected virtual bool TryBeginCarry(Vector2 local)
         {
+            MiniGamePiece top = null;
             for (var i = Pieces.Count - 1; i >= 0; i--)
             {
                 var piece = Pieces[i];
-                if (piece == null || piece.Rect == null) continue;
-                if (piece.Placed) continue;
-                if (piece.Returning) continue;     // 错误回位动画中，别让新拖拽把它从半路又抓走
-                if (!HitTest(piece, local)) continue;
-                BeginCarry(piece, local);
-                return true;
+                if (piece == null || piece.Rect == null || !piece.Rect.gameObject.activeInHierarchy) continue;
+                if (piece.Placed || piece.Returning || !HitTest(piece, local)) continue;
+                if (top == null || (piece.Rect.parent == top.Rect.parent &&
+                    piece.Rect.GetSiblingIndex() > top.Rect.GetSiblingIndex())) top = piece;
             }
-            return false;
+            if (top == null) return false;
+            BeginCarry(top, local);
+            return true;
         }
 
         /// <summary>
@@ -812,9 +834,15 @@ namespace EggRescue.MiniGame
             DropTarget hit = null;
             for (var i = 0; i < Targets.Count; i++)
             {
-                if (Targets[i] != null && Targets[i].Accepts(handle, dropPoint)) { hit = Targets[i]; break; }
+                var candidate = Targets[i];
+                if (candidate == null || !candidate.Accepts(handle, dropPoint)) continue;
+                if (candidate.Shape != DropShape.GridCell) { hit = candidate; break; }
+                // 相邻格吸附区交叠时按中心距离裁决，避免遍历在先的格子抢走本格落点。
+                if (hit == null || (candidate.Rect.center - dropPoint).sqrMagnitude <
+                    (hit.Rect.center - dropPoint).sqrMagnitude) hit = candidate;
             }
 
+            LastDropPoint = dropPoint;
             LastTarget = hit;
             LastHandle = handle;
 
@@ -830,10 +858,7 @@ namespace EggRescue.MiniGame
             }
 
             Phase = InteractionPhase.Idle;
-            // 用户口径（2026-11-24）：丢在空白处 = 把线索摆在桌上任意位置，就地留下、不回原位。
-            // 只有「落进了槽位/目标，但判定被拒」才按模板规则回位（T7 即闪红后回拖拽前位置）。
-            // 因此这里第一步先看 hit 是否为 null，null 直接就地留下，不再进入任何回位代码路径。
-            if (hit != null && ReturnHomeOnReject)
+            if (hit == null ? !KeepOnEmpty : ReturnHomeOnReject)
             {
                 if (RejectReturnDelay > 0f || RejectUsesFade)
                 {
@@ -869,7 +894,7 @@ namespace EggRescue.MiniGame
         /// <summary>§4.4：Feedback 不锁输入，0.3 s 后自动回 Play。</summary>
         protected void EnterFeedback()
         {
-            if (IsFinished) return;
+            if (InputLocked) return;
             State = MiniGameState.Feedback;
             StartCoroutine(FeedbackRoutine());
         }
@@ -919,6 +944,10 @@ namespace EggRescue.MiniGame
         {
             if (IsFinished || State == MiniGameState.Complete) return;
             State = MiniGameState.Complete;
+            if (_input != null) _input.interactable = false;
+            ResetHover();
+            CloseConfirm();
+            HideHighlight();
             StartCoroutine(CompleteRoutine());
         }
 
@@ -932,6 +961,7 @@ namespace EggRescue.MiniGame
                 yield return null;
             }
 
+            if (!string.IsNullOrEmpty(Def.ContinuationId)) { RaiseSubmit(); yield break; }
             if (_banner != null)
             {
                 _banner.SetAsLastSibling();
@@ -958,8 +988,12 @@ namespace EggRescue.MiniGame
 
         public void RequestExit()
         {
-            if (IsFinished) return;
-            if (_confirm != null) _confirm.gameObject.SetActive(true);
+            if (InputLocked || ModalOpen) return;
+            if (_confirm != null)
+            {
+                _confirm.SetAsLastSibling();
+                _confirm.gameObject.SetActive(true);
+            }
             else ConfirmExit();
         }
 
@@ -970,7 +1004,7 @@ namespace EggRescue.MiniGame
 
         void ConfirmExit()
         {
-            if (IsFinished) return;
+            if (InputLocked) return;
             IsFinished = true;
             State = MiniGameState.Exit;
             if (OnExit != null) OnExit(this, MiniGameExit.Aborted);
@@ -989,18 +1023,18 @@ namespace EggRescue.MiniGame
 
         protected void ShowHint(int level)
         {
-            if (Def == null) return;
+            if (Def == null || InputLocked || ModalOpen) return;
             _hintLevel = Mathf.Clamp(level, 1, 2);
-            if (_hintLabel != null) _hintLabel.text = "提示 " + _hintLevel + "/2";
+            if (_hintLabel != null) _hintLabel.text = MiniGameText.T("提示") + " " + _hintLevel + "/2";
 
             // 底栏的提示文字只在点按钮后出现，且**两级共用同一段一级提示**：
             // Row(id,2)（二级文本）是写给开发看的动作说明（「先出现转动箭头，再高亮…」），
             // 不是给玩家的文案——二级点击只改按钮计数并触发 ApplyHint 视觉动作，不改文字。
-            var displayText = Def.Hint(1);
+            var displayText = MiniGameText.T(Def.Hint(1));
             if (FooterLabel != null && !string.IsNullOrEmpty(displayText))
                 // 任务表单 1：操作说明独占第一行、提示原文独占第二行，两行都在底栏左半区换行。
                 // 之前用全角「｜」拼接成一行，长提示会横穿到右侧按钮上造成遮挡。
-                FooterLabel.text = string.IsNullOrEmpty(FooterText) ? displayText : (FooterText + "\n" + displayText);
+                FooterLabel.text = string.IsNullOrEmpty(FooterText) ? displayText : (MiniGameText.T(FooterText) + "\n" + displayText);
 
             var actionText = Def.Hint(_hintLevel);
             ApplyHint(_hintLevel, actionText);
@@ -1028,7 +1062,7 @@ namespace EggRescue.MiniGame
                 DefId = DefId,
                 Total = Judge != null ? Judge.Total : 1,
                 Done = Judge != null ? Judge.Done : 0,
-                InProgress = !IsFinished,
+                InProgress = true,
             };
         }
     }

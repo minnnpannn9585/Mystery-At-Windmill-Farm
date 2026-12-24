@@ -8,18 +8,8 @@ namespace EggRescue.MiniGame.Boards
     /// <summary>
     /// T4 观察图拼合（§9）。只有 Q19 一局，但它有两段：拼图 → 选方向。
     ///
-    /// 判定比整数：图块与格各带 index，直接比，不做图像相似度（§9.3）。
-    /// 错位**允许留存**（评审 J 条），代价是点提示时所有错位格红闪两次把错处指出来。
-    /// 正确的块拖到被错位块占着的格子上，错位块自动退回线索集——不做交换动画，
-    /// 交换会让玩家分不清哪块进了哪格。
-    ///
-    /// 三处和别的模板不一样，都是这一局特有的：
-    /// ① 图块**住在右栏**（线索集），不是主区。玩家从右栏把块拖进主区的格子里，
-    ///    所以起手判定要把右栏也算成合法起点（覆盖 TryPickupPoint / TryBeginCarry），
-    ///    抓到手上时把块从右栏挂到主区、并放大到格子尺寸——「抽出来」这个动作要看得见。
-    /// ② 主区的格子不再用内容里的坐标，而是按主区尺寸重新排成**铺满**的方阵。
-    ///    内容只提供格子数量与顺序（§9.1 的格号），位置由这里算。
-    /// ③ 右栏标题是「线索集」不是「已发现」：拼图块是待用素材，不是调查结论。
+    /// 右栏待选块与答案格分别编号，主区格号始终对应画面顺序。
+    /// 仅正确图块锁定并计分。六块拼合后仍须在现场指认方向。
     /// </summary>
     public sealed class JigsawBoard : MiniGameBoard
     {
@@ -30,7 +20,6 @@ namespace EggRescue.MiniGame.Boards
             public MiniGamePiece Piece;
             /// <summary>在线索集里的位置（RailSlots 局部坐标）。</summary>
             public Vector2 RailPos;
-            public int Cell = -1;
             public bool Locked;
         }
 
@@ -56,13 +45,18 @@ namespace EggRescue.MiniGame.Boards
 
         readonly List<TileView> _tiles = new List<TileView>();
         readonly List<CellView> _cells = new List<CellView>();
+        // 固定打乱顺序，退出再进时，未拼图块仍在原来的槽位。
+        static readonly int[] RailOrder = { 4, 2, 5, 1, 0, 3 };
         bool _phase2;
         RectTransform _choiceRoot;
+        RectTransform _route;
+        RectTransform _coopButton;
+        TMP_Text _question;
 
         /// <summary>放入格子后的图块尺寸（= 一个格子的大小，铺满，不留边框）。</summary>
         Vector2 _tileFull = new Vector2(200f, 200f);
 
-        protected override string FooterText { get { return "拼合 ｜ 从线索集拖出图块 · 放进正确位置"; } }
+        protected override string FooterText { get { return _phase2 ? "沿足印判断方向" : "拼合 ｜ 从线索集拖出图块 · 放进正确位置"; } }
 
         /// <summary>这一局的右栏装的是待拼的素材，不叫「已发现」。</summary>
         protected override string RailTitle { get { return "线索集"; } }
@@ -107,6 +101,7 @@ namespace EggRescue.MiniGame.Boards
 
                 var rect = MiniGameUIKit.Panel(Body, "Cell_" + spec.Id,
                     MiniGameTheme.Alpha(MiniGameTheme.Deep, 0.10f), 6f, true);
+                MiniGameUIKit.SetArtwork(rect, "MiniGameArt/T4-C_9s", true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0f, 1f),
                     BodyPoint(x, y), new Vector2(side, side));
 
@@ -124,18 +119,15 @@ namespace EggRescue.MiniGame.Boards
                 MiniGameUIKit.Stretch(mark.rectTransform);
                 mark.text = (i + 1).ToString();
 
-                // 右栏槽：块拿走后这里显示线索名，放对了打钩
-                var slot = AddRailSlot(spec.Label, i, RailColumns);
-                var railLabel = slot != null ? slot.Find("Label") : null;
-                var railText = railLabel != null ? railLabel.GetComponent<TMP_Text>() : null;
-
-                // 槽里上半部分要让给图块，线索名压到槽底那一条
-                if (railLabel != null)
+                // 答案方位只在落位后显示，未放置的图块由纹路来辨认。
+                var slot = AddRailSlot("", RailIndex(i), RailColumns);
+                var railText = slot != null ? slot.GetComponentInChildren<TMP_Text>() : null;
+                if (railText != null)
                 {
-                    var slotSize = RailSlotSize(RailColumns);
-                    if (railText != null) railText.fontSize = 12f;
-                    MiniGameUIKit.Place((RectTransform)railLabel, new Vector2(0f, 0f), new Vector2(0f, 0f),
-                        new Vector2(4f, 2f), new Vector2(slotSize.x - 6f, 18f));
+                    railText.alignment = TextAlignmentOptions.Center;
+                    railText.fontSize = 14f;
+                    MiniGameUIKit.Place(railText.rectTransform, Vector2.one * .5f, Vector2.one * .5f,
+                        Vector2.zero, slot.sizeDelta - Vector2.one * 4f);
                 }
 
                 _cells.Add(new CellView
@@ -186,6 +178,11 @@ namespace EggRescue.MiniGame.Boards
             side = Mathf.Max(48f, Mathf.Floor(side));
         }
 
+        int RailIndex(int tileIndex)
+        {
+            return Content.Slots.Length == RailOrder.Length ? RailOrder[tileIndex] : tileIndex;
+        }
+
         void BuildTiles()
         {
             // 块数跟着格子走：一个格子必须正好有一块，少一块这局就拼不完
@@ -197,17 +194,13 @@ namespace EggRescue.MiniGame.Boards
 
             for (var i = 0; i < n; i++)
             {
-                var topLeft = RailSlotTopLeft(i, RailColumns);
-                // 块贴槽顶，槽底留出一条给线索名
-                var railPos = new Vector2(topLeft.x + slotSize.x * 0.5f,
-                    topLeft.y - 6f - ThumbSide * 0.5f);
+                var topLeft = RailSlotTopLeft(RailIndex(i), RailColumns);
+                var railPos = topLeft + new Vector2(slotSize.x, -slotSize.y) * .5f;
 
                 var rect = MiniGameUIKit.Panel(RailSlots, "Tile_" + i, MiniGameTheme.Yellow, 6f, true);
                 MiniGameUIKit.Place(rect, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), railPos, thumb);
 
-                var label = MiniGameUIKit.Label(rect, "Text", 22f, MiniGameTheme.Deep);
-                MiniGameUIKit.Stretch(label.rectTransform);
-                label.text = i < Content.Labels.Length ? Content.Labels[i] : ("块 " + (i + 1));
+                MiniGameUIKit.SetArtwork(rect, "MiniGameArt/M08_piece" + (i + 1));
 
                 var piece = AddPiece("t" + i, rect, railPos);   // 起手就在槽里
                 piece.MinHitSize = 64f;
@@ -227,6 +220,7 @@ namespace EggRescue.MiniGame.Boards
         /// <summary>指针落在主区或右栏都算合法起点（右栏里才有待拼的块）。</summary>
         protected override bool TryPickupPoint(out Vector2 local)
         {
+            if (_phase2) { local = Vector2.zero; return false; }
             return PointerInBodyOrRail(out local);
         }
 
@@ -249,36 +243,18 @@ namespace EggRescue.MiniGame.Boards
 
         protected override bool TryBeginCarry(Vector2 bodyLocal)
         {
-            // ① 主区里的块（放错过、还能再拿的）
-            for (var i = _tiles.Count - 1; i >= 0; i--)
-            {
-                var tile = _tiles[i];
-                if (tile.Locked || tile.Rect.parent != Body) continue;
-                if (!HitTest(tile.Piece, bodyLocal)) continue;
-                PickUp(tile, bodyLocal);
-                return true;
-            }
-
-            // ② 线索集里的块：命中测试要换到右栏坐标系
+            if (_phase2) return false;
             Vector2 railLocal;
-            if (!MiniGameUIKit.ScreenToLocal(RailSlots, Input.mousePosition, out railLocal)) return false;
+            if (!MiniGameUIKit.TryGetLocalPoint(RailSlots, Input.mousePosition, out railLocal)) return false;
             for (var i = _tiles.Count - 1; i >= 0; i--)
             {
                 var tile = _tiles[i];
-                if (tile.Locked || tile.Rect.parent == Body) continue;
-                if (!HitTest(tile.Piece, railLocal)) continue;
-                PickUp(tile, bodyLocal);
+                if (tile.Locked || tile.Rect.parent != RailSlots || !HitTest(tile.Piece, railLocal)) continue;
+                DragToBody(tile);
+                BeginCarry(tile.Piece, bodyLocal);
                 return true;
             }
             return false;
-        }
-
-        void PickUp(TileView tile, Vector2 bodyLocal)
-        {
-            tile.Cell = -1;
-            tile.Locked = false;
-            DragToBody(tile);
-            BeginCarry(tile.Piece, bodyLocal);   // 起手点用指针，块会自己滑到手上
         }
 
         /// <summary>把块从线索集挂到主区，并放大成格子大小——「抽出来」这个动作得看得见。</summary>
@@ -294,7 +270,6 @@ namespace EggRescue.MiniGame.Boards
             rect.position = world;
             tile.Piece.Handle.Area = Body;
             tile.Piece.Handle.SmoothTime = MiniGameMotion.FollowSmoothTimeJigsaw;
-            Paint(tile, MiniGameTheme.Yellow);
         }
 
         /// <summary>挂回线索集的原槽位。</summary>
@@ -308,109 +283,58 @@ namespace EggRescue.MiniGame.Boards
             rect.anchoredPosition = tile.RailPos;
             rect.localScale = Vector3.one;
             rect.localEulerAngles = Vector3.zero;
-            Paint(tile, MiniGameTheme.Yellow);
-        }
-
-        static void Paint(TileView tile, Color color)
-        {
-            var image = tile.Rect.GetComponent<Image>();
-            if (image != null) image.color = color;
+            tile.Piece.HomePos = tile.RailPos;
+            tile.Piece.Handle.Area = RailSlots;
+            tile.Piece.Handle.SyncTo(tile.RailPos);
         }
 
         // ---------------- 落位 ----------------
 
         protected override bool OnDrop(DropTarget target, CarryHandle handle)
         {
-            // 任何格都接受——对不对由 OnJudge 说，这样「错位留存」这条路才走得到
-            return target != null && CellIndexOf(target.Id) >= 0;
+            if (_phase2 || target == null || handle == null) return false;
+            var index = CellIndexOf(target.Id);
+            var tile = FindTile(handle.Id);
+            return tile != null && !tile.Locked && tile.Index == index && !_cells[index].Filled;
         }
 
         protected override JudgeResult OnJudge()
         {
-            if (LastTarget == null || LastHandle == null) return JudgeResult.No();
-
-            var cellIndex = CellIndexOf(LastTarget.Id);
-            var tile = FindTile(LastHandle.Id);
-            if (tile == null || cellIndex < 0) return JudgeResult.No();
-
-            var cell = _cells[cellIndex];
-            var correct = tile.Index == cellIndex;
-
-            if (!correct)
-            {
-                // 「错了也留着」：降饱和 + 橙闪，格边留个空位说明它没归位（§9.3）
-                LeaveInCell(tile, cell, false);
-                FlashHighlight(tile.Rect, MiniGameTheme.Orange, 2);
-                return JudgeResult.No("jigsaw-mismatch");
-            }
-
-            // 挤让：正确的块来到被错位块占着的格子 → 错位块退回线索集
-            var squatter = TileInCell(cellIndex);
-            if (squatter != null && squatter != tile) SendHome(squatter);
-
-            LeaveInCell(tile, cell, true);
-            cell.Filled = true;
-            var label = cell.Rect.Find("Num");
-            if (label != null)
-            {
-                var text = label.GetComponent<TMP_Text>();
-                if (text != null) text.text = "✓";
-            }
-            if (cell.RailLabel != null)
-            {
-                cell.RailLabel.text = "✓ " + Content.Slots[cellIndex].Label;
-                cell.RailLabel.color = MiniGameTheme.DarkGreen;
-            }
-            RefreshRailCount();
+            if (!OnDrop(LastTarget, LastHandle)) return JudgeResult.No("jigsaw-mismatch");
+            LockTile(FindTile(LastHandle.Id));
             return JudgeResult.Yes(LastTarget.Id);
         }
 
-        void LeaveInCell(TileView tile, CellView cell, bool locked)
+        void LockTile(TileView tile)
         {
-            tile.Cell = cell.Index;
-            tile.Locked = locked;
+            if (tile.Locked) return;
+            var cell = _cells[tile.Index];
+            if (tile.Rect.parent != Body) DragToBody(tile);
+            tile.Locked = true;
+            cell.Filled = true;
             tile.Piece.HomePos = cell.Center;
-            tile.Piece.Placed = locked;
+            tile.Piece.Placed = true;
             tile.Piece.Handle.SyncTo(cell.Center);
-            Paint(tile, locked
-                ? MiniGameTheme.Alpha(MiniGameTheme.Green, 0.45f)
-                : MiniGameTheme.Alpha(MiniGameTheme.Grey, 0.55f));
+            tile.Rect.GetComponent<Image>().raycastTarget = false;
+            if (cell.RailLabel == null) return;
+            cell.RailLabel.text = "✓\n" + Content.Slots[cell.Index].Label;
+            cell.RailLabel.color = MiniGameTheme.DarkGreen;
         }
 
-        void SendHome(TileView tile)
-        {
-            tile.Cell = -1;
-            tile.Locked = false;
-            tile.Piece.Placed = false;
-            DragToRail(tile);
-        }
-
-        /// <summary>
-        /// 原地点击（位移不到 8px）不算「拖出来」，块要回线索集。
-        /// 不这么做的话，在线索集上点一下会把块抽到主区右边缘挂着，玩家会以为它卡住了。
-        /// </summary>
         protected override void OnPieceClick(MiniGamePiece piece)
         {
             if (piece == null) return;
             var tile = FindTile(piece.Id);
-            if (tile == null || tile.Locked) return;
-            SendHome(tile);
+            if (tile != null && !tile.Locked) DragToRail(tile);
         }
 
-        /// <summary>松手没落到任何格子上：块回线索集，格子空着等下一块。</summary>
         protected override void OnReject(DropTarget target, CarryHandle handle)
         {
             if (handle == null) return;
             var tile = FindTile(handle.Id);
             if (tile == null || tile.Locked) return;
-            SendHome(tile);
-        }
-
-        TileView TileInCell(int cellIndex)
-        {
-            for (var i = 0; i < _tiles.Count; i++)
-                if (_tiles[i].Cell == cellIndex) return _tiles[i];
-            return null;
+            DragToRail(tile);
+            if (target != null) FlashHighlight(tile.Rect, MiniGameTheme.Orange, 2);
         }
 
         int CellIndexOf(string id)
@@ -432,84 +356,123 @@ namespace EggRescue.MiniGame.Boards
 
         protected override void OnJudgeCompleted(JudgeStep step)
         {
-            if (IsFinished) return;
-            if (_phase2)
-            {
-                MarkComplete();
-                return;
-            }
+            if (IsFinished || _phase2) return;
+            _phase2 = true;
+            SetTransition(true);
             StartCoroutine(PhaseTwoRoutine());
         }
 
+        // 全景中最近的一枚脚印沿用六块原图，原图 789×526，按 30% 放入透视场景。
+        // 将它与刚拼好的图案对准后再拉远，缩放轴始终落在同一枚鞋印上。
+        static readonly Vector2 PrintCenter = new Vector2(645f, -540f);
+        const float PrintWidth = 789f * .30f;
+
         System.Collections.IEnumerator PhaseTwoRoutine()
         {
-            // 停一拍，让玩家看清自己拼出来的东西（§9.4：这一拍必须留）
-            var t = 0f;
-            while (t < 0.5f)
+            yield return new WaitForSecondsRealtime(.5f);
+            CreateRoute();
+            var image = _route.GetComponent<Image>();
+            var center = BodyPoint(MiniGameTheme.Body.width * .5f, MiniGameTheme.Body.height * .5f);
+            var startScale = _tileFull.x * 3f / PrintWidth;
+            const float duration = 2.8f;
+            for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
             {
-                t += Time.unscaledDeltaTime;
+                var close = Mathf.SmoothStep(0f, 1f, t / .38f);
+                for (var i = 0; i < _tiles.Count; i++)
+                {
+                    var cell = _cells[i].Center;
+                    var joined = center + (cell - center) * (_tileFull.x / (_tileFull.x + CellGap));
+                    _tiles[i].Rect.anchoredPosition = Vector2.Lerp(cell, joined, close);
+                }
+                var opacity = Mathf.SmoothStep(0f, 1f, (t - .3f) / .52f);
+                image.color = new Color(1f, 1f, 1f, opacity);
+                var travel = Mathf.SmoothStep(0f, 1f, (t - .8f) / (duration - .8f));
+                var zoom = Mathf.Pow(startScale, 1f - travel);
+                _route.localScale = new Vector3(zoom, zoom, 1f);
+                // 平移与缩放同步，画框下缘全程在图内。
+                _route.anchoredPosition = Vector2.Lerp(PrintCenter, center, (zoom - 1f) / (startScale - 1f));
                 yield return null;
             }
-
             BuildChoice();
-            _phase2 = true;
+            SetTransition(false);
+        }
+
+        void CreateRoute()
+        {
+            if (_choiceRoot != null) return;
+            _choiceRoot = MiniGameUIKit.Node(Root, "Choice");
+            MiniGameUIKit.PlaceArtFit(_choiceRoot, MiniGameTheme.Body, MiniGameLayout.BodyArea);
+            // 路图只占插画框，层级始终位于退出确认和重听面板下方。
+            _choiceRoot.SetSiblingIndex(Body.GetSiblingIndex() + 1);
+            _choiceRoot.gameObject.AddComponent<RectMask2D>();
+            _route = MiniGameUIKit.SpriteArt(_choiceRoot, "Route", "MiniGameArt/T4_route", Color.white);
+            var size = MiniGameTheme.Body.size;
+            var pivot = new Vector2(PrintCenter.x / size.x, 1f + PrintCenter.y / size.y);
+            MiniGameUIKit.Place(_route, Vector2.up, pivot, PrintCenter, size);
         }
 
         void BuildChoice()
         {
-            _choiceRoot = MiniGameUIKit.Node(Root, "Choice");
-            MiniGameUIKit.Stretch(_choiceRoot);
+            if (_coopButton != null) return;
+            _phase2 = true;
+            CreateRoute();
+            _route.anchoredPosition = PrintCenter;
+            _route.localScale = Vector3.one;
+            _route.GetComponent<Image>().color = Color.white;
+            Body.gameObject.SetActive(false);
+            if (FooterLabel != null) FooterLabel.text = MiniGameText.T(FooterText);
 
-            var scrim = MiniGameUIKit.Panel(_choiceRoot, "Scrim", MiniGameTheme.Alpha(MiniGameTheme.Cream, 0.82f), 0f);
-            MiniGameUIKit.Stretch(scrim);
+            var panel = MiniGameUIKit.Panel(_choiceRoot, "Question",
+                MiniGameTheme.Alpha(MiniGameTheme.Cream, .93f), 20f);
+            MiniGameUIKit.Place(panel, Vector2.up, Vector2.one * .5f,
+                BodyPoint(MiniGameTheme.Body.width * .5f, 55f), new Vector2(470f, 68f));
+            _question = MiniGameUIKit.Label(panel, "Ask", 27f, MiniGameTheme.Deep);
+            MiniGameUIKit.Stretch(_question.rectTransform);
+            _question.text = MiniGameText.T("脚印朝哪边走？");
 
-            var ask = MiniGameUIKit.Label(_choiceRoot, "Ask", 30f, MiniGameTheme.Deep);
-            MiniGameUIKit.Place(ask.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, 150f), new Vector2(900f, 48f));
-            ask.text = "脚印朝哪边走？";
-
-            MakeCard("往鸡舍", -180f, true);
-            MakeCard("往红顶屋", 180f, false);
+            // 两个路标齐底，避开鸡舍门口的小鸡、桥面和最后一段足印。
+            MakeDirection("往红顶屋", BodyPoint(220f, 552f), false);
+            _coopButton = MakeDirection("往鸡舍", BodyPoint(1065f, 552f), true);
         }
 
-        void MakeCard(string caption, float x, bool correct)
+        RectTransform MakeDirection(string caption, Vector2 center, bool correct)
         {
-            var card = MiniGameUIKit.Btn(_choiceRoot, "Dir_" + caption, caption,
-                MiniGameTheme.Cream, MiniGameTheme.Deep, 26f, 14f);
-            MiniGameUIKit.Place((RectTransform)card.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(x, 20f), new Vector2(300f, 140f));
+            var card = MiniGameUIKit.Btn(_choiceRoot, "Dir_" + caption, MiniGameText.T(caption),
+                MiniGameTheme.Cream, MiniGameTheme.Deep, 25f, 15f);
+            var rect = (RectTransform)card.transform;
+            MiniGameUIKit.Place(rect, Vector2.up, Vector2.one * .5f, center, new Vector2(284f, 76f));
+            var tip = MiniGameUIKit.Panel(rect, "Pointer", MiniGameTheme.Cream, 0f);
+            MiniGameUIKit.Place(tip, new Vector2(.5f, 1f), Vector2.one * .5f,
+                new Vector2(0f, -4f), Vector2.one * 28f);
+            tip.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            tip.SetAsFirstSibling();
+
             card.onClick.AddListener(() =>
             {
-                if (correct)
-                {
-                    if (_choiceRoot != null) _choiceRoot.gameObject.SetActive(false);
-                    MarkComplete();
-                }
+                if (InputLocked || !Judge.IsComplete) return;
+                if (correct) MarkComplete();
                 else
                 {
-                    FlashHighlight((RectTransform)card.transform, MiniGameTheme.Orange, 2);
+                    _question.text = MiniGameText.T("再沿足印看一次");
+                    FlashHighlight(rect, MiniGameTheme.Orange, 2);
                 }
             });
+            return rect;
         }
 
         protected override void ApplyHint(int level, string text)
         {
             if (level < 2) return;
-
-            // 所有错位格红闪 2 次（§9.3 的「留存的代价与补偿」）
-            for (var i = 0; i < _tiles.Count; i++)
+            if (_phase2)
             {
-                var tile = _tiles[i];
-                if (tile.Cell < 0 || tile.Locked) continue;
-                FlashHighlight(_cells[tile.Cell].Rect, MiniGameTheme.Orange, 2);
+                if (_coopButton != null) ShowHighlight(_coopButton, MiniGameTheme.Yellow, 3f);
+                return;
             }
-
-            // 再点亮一块未归位的图 + 它该去的格
             for (var i = 0; i < _tiles.Count; i++)
             {
                 if (_tiles[i].Locked) continue;
                 ShowHighlight(_tiles[i].Rect, MiniGameTheme.Yellow, 3f);
-                ShowHighlight(_cells[_tiles[i].Index].Rect, MiniGameTheme.Blue, 3f);
+                ShowHighlight(_cells[i].Rect, MiniGameTheme.Blue, 3f);
                 return;
             }
         }
@@ -519,35 +482,21 @@ namespace EggRescue.MiniGame.Boards
         protected override void ApplyProgress(MiniGameProgress progress)
         {
             if (progress == null || string.IsNullOrEmpty(progress.MaskBase64)) return;
-            SyncJudgeFromProgress(progress);
 
-            // "0>0,1>2|1" —— 前半段是「块>格」，后半段是第二阶段是否已过
+            // 旧档可能在同一格叠了多块。只恢复唯一的正确配对，错块留在线索集。
+            // “|1”代表正在选方向，绝不等于答对。先恢复阶段，再发出计数回调。
             var raw = MagnifierBoard.Csv(progress.MaskBase64);
-            var parts = raw.Split('|');
-            if (parts.Length > 0 && parts[0].Length > 0)
+            var pairs = raw.Split('|')[0].Split(',');
+            foreach (var pair in pairs)
             {
-                var pairs = parts[0].Split(',');
-                for (var i = 0; i < pairs.Length; i++)
-                {
-                    var kv = pairs[i].Split('>');
-                    if (kv.Length != 2) continue;
-                    int tileIndex, cellIndex;
-                    if (!int.TryParse(kv[0], out tileIndex) || !int.TryParse(kv[1], out cellIndex)) continue;
-                    if (tileIndex < 0 || tileIndex >= _tiles.Count) continue;
-                    if (cellIndex < 0 || cellIndex >= _cells.Count) continue;
-
-                    var tile = _tiles[tileIndex];
-                    var cell = _cells[cellIndex];
-                    if (tile.Rect.parent != Body) DragToBody(tile);   // 从线索集挪进主区
-                    LeaveInCell(tile, cell, tile.Index == cellIndex);
-                    if (tile.Locked) cell.Filled = true;
-                }
+                var kv = pair.Split('>');
+                int tile, cell;
+                if (kv.Length != 2 || !int.TryParse(kv[0], out tile) || !int.TryParse(kv[1], out cell)) continue;
+                if (tile == cell && tile >= 0 && tile < _tiles.Count) LockTile(_tiles[tile]);
             }
-            if (parts.Length > 1 && parts[1] == "1")
-            {
-                _phase2 = true;
-                MarkComplete();
-            }
+            var count = _tiles.FindAll(tile => tile.Locked).Count;
+            if (count == Judge.Total) BuildChoice();
+            Judge.SetDone(count);
         }
 
         public override MiniGameProgress CaptureProgress()
@@ -557,7 +506,7 @@ namespace EggRescue.MiniGame.Boards
             for (var i = 0; i < _tiles.Count; i++)
             {
                 var tile = _tiles[i];
-                if (tile.Cell >= 0) pairs.Add(tile.Index + ">" + tile.Cell);
+                if (tile.Locked) pairs.Add(tile.Index + ">" + tile.Index);
             }
             progress.MaskBase64 = MagnifierBoard.Encode(
                 string.Join(",", pairs.ToArray()) + "|" + (_phase2 ? "1" : "0"));
