@@ -9,12 +9,13 @@ namespace EggRescue.MiniGame.EditorTools
 {
     /// <summary>
     /// 编辑器里执行小游戏时，自动出现在屏幕左侧的调试菜单。
-    /// 两块能力：
+    /// 三块能力：
     ///   ① 任务表单第 7 项（表单编号 6）：Q1–Q19 任意跳转，快速切换交互部分审核 / 开发；
     ///   ② 原 T7 的加 / 减卡片，验证堆叠、悬浮置顶与判定。
+    ///   ③ F6 切换四章和尾声，独立存档或只预览结算。
     /// 面板常驻左侧、可折叠；整份代码被 UNITY_EDITOR 包住，不进正式包。
     /// </summary>
-    public sealed class MiniGameDebugMenu : MonoBehaviour
+    public sealed partial class MiniGameDebugMenu : MonoBehaviour
     {
         static MiniGameDebugMenu _instance;
 
@@ -116,6 +117,7 @@ namespace EggRescue.MiniGame.EditorTools
             MiniGameUIKit.Place((RectTransform)_remove.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(0f, -408f), new Vector2(190f, 44f));
             _remove.onClick.AddListener(() => Apply(false));
+            BuildChapters();
         }
 
         void TogglePanel()
@@ -127,6 +129,7 @@ namespace EggRescue.MiniGame.EditorTools
 
         void Update()
         {
+            UpdateChapters();
             if (_status != null)
                 _status.text = MiniGameHost.IsOpen
                     ? "当前：" + MiniGameHost.CurrentId
@@ -141,7 +144,7 @@ namespace EggRescue.MiniGame.EditorTools
         /// <summary>先关掉当前局（收尾是协程），等关干净再开目标局，避免 "already open"。</summary>
         void JumpTo(string id)
         {
-            if (_jumping) return;
+            if (_jumping || _choosingChapter || Recaps.RecapScenes.IsPlaying) return;
             StartCoroutine(JumpRoutine(id));
         }
 

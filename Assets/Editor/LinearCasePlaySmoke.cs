@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using EggRescue;
 using EggRescue.MiniGame;
+using EggRescue.Recaps;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -35,6 +36,11 @@ public static class LinearCasePlaySmoke
     static bool firstNotebook, finishing;
     static readonly HashSet<string> solvedChapterBoards=new HashSet<string>();
     static double deadline;
+    static readonly string[] recapOrder = {
+        "roofLook","chicksConfess","bridgeStep","comicDone","caseClosed","comicDone","caseClosed"
+    };
+    static int recapCount;
+    static ChapterRecap watching;
     static string ActiveId {get {var r=alternate?paid:full;return index<r.Length?r[index]:"complete";}}
     static string Scratch {get {return SessionState.GetString(PathKey,"");}}
     static bool IsOn {get {return SessionState.GetBool(ActiveKey,false);}}
@@ -87,7 +93,7 @@ public static class LinearCasePlaySmoke
                 InstallRedirect();
                 data=new Dictionary<string,CaseAction>();
                 foreach(var a in JsonUtility.FromJson<CaseScript>(Resources.Load<TextAsset>("GameData/linear_case").text).actions)data.Add(a.id,a);
-                running=true;deadline=EditorApplication.timeSinceStartup+100;
+                running=true;deadline=EditorApplication.timeSinceStartup+240; // five interactive previews before the routes
                 Assert(!LinearCase.Done("commission"),"Test did not start fresh.");
                 Assert(LinearCase.Prompt("E12")==null && LinearCase.Prompt("powder_pit")==null && LinearCase.Prompt("E13")==null,"Early investigation visible.");
                 Log("Fresh scene initialized.");
@@ -98,6 +104,8 @@ public static class LinearCasePlaySmoke
             if (!firstNotebook)
             {
                 if (initialFrames++ < 2) return; // let scene Start and HUD bindings complete
+                if (!ChapterDebugChecks.Tick(Scratch)) return;
+                deadline=EditorApplication.timeSinceStartup+100; // previews have their own budget
                 LinearNotebookChecks.Milestone("start"); firstNotebook=true;return;
             }
             if(LinearNotebookChecks.WaitingForInk())return;
@@ -113,11 +121,13 @@ public static class LinearCasePlaySmoke
                 Log("PASS. Completed free and paid routes, "+totalBoards+" board handoffs, "+playedComic+" comic pages, "+clicks+" dialogue advances. Isolated save "+Scratch);
                 EditorApplication.Exit(0);return;
             }
+            if(RecapScenes.IsPlaying) { DriveRecap(); return; }
             if(DriveDialogue() || DriveBoard() || DriveComic())return;
             string k=ActiveId;
             if(k=="complete")
             {
                 if(LinearCase.Busy)return;
+                Assert(recapCount==(alternate?7:5),"Missing chapter recap before route end.");
                 if(!alternate){StartPaid();return;}
                 Assert(shortSeen && declined && wrongTried && interruptedQ12==2,"Some retry or purchase checks were skipped.");
                 Assert(solvedChapterBoards.Count==5 && interruptedPit==3,"New chapter board judgment or partial progress was skipped.");
@@ -155,6 +165,27 @@ public static class LinearCasePlaySmoke
             EditorApplication.Exit(2);
         }
     }
+    static void DriveRecap()
+    {
+        Assert(LinearCase.Busy && GameEvents.NotebookOpen && !GameEvents.DialogueActive &&
+               !MiniGameHost.IsOpen,"Unexpected modal during recap.");
+        var player=UnityEngine.Object.FindObjectOfType<ChapterRecap>();
+        if(!player || player.IsFinished) return; // Additive load/unload.
+        if(watching!=player)
+        {
+            Assert(recapCount<recapOrder.Length && ActiveId==recapOrder[recapCount] &&
+                LinearCase.Done(ActiveId),"Recap out of order or before commit.");
+            var chapter=(RecapChapter)(recapCount<5 ? recapCount+1 : recapCount-1);
+            Assert(player.gameObject.scene.path==RecapScenes.PathFor(chapter),"Wrong chapter scene.");
+            watching=player;
+            player.Finished+=p=>recapCount++;
+        }
+        if(!player.Waiting)return;
+        var area=player.Current.area;
+        var point=RectTransformUtility.WorldToScreenPoint(null,area.TransformPoint(area.rect.center));
+        Assert(player.TryClick(point),"Could not click recap clue "+player.Solved);
+    }
+
     static void CheckMilestone(string k)
     {
         Assert(SaveService.Path==Scratch && File.Exists(Scratch),"Commit not serialized to test file.");

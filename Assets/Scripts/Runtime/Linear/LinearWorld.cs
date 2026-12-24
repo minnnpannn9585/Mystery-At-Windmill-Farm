@@ -321,6 +321,15 @@ namespace EggRescue
             if (marker) Show(marker.gameObject, visible);
         }
 
+#if UNITY_EDITOR
+        internal static void DebugLookAtRoof()
+        {
+            if (!live) return;
+            var roof = live.Find("E10");
+            if (roof) live.LookAt(roof.position);
+        }
+#endif
+
         public static void BeforeInteract(string target)
         {
             if (live == null || target != "NPC_488" || !Done("comicDone")) return;

@@ -73,10 +73,7 @@ namespace EggRescue
             if (Input.GetKeyDown(KeyCode.F5)) SaveService.Save();
             if (Input.GetKeyDown(KeyCode.F9) && SaveService.Load())
             {
-                if (PlayerController.Instance != null)
-                    ApplySavedPose(PlayerController.Instance.gameObject);
-                if (CheeseSpawner.Instance != null) CheeseSpawner.Instance.SpawnAll();
-                foreach (var pickup in FindObjectsOfType<CheesePickup>(true)) pickup.ApplyVisibility();
+                RefreshLoadedState();
             }
             if (LinearCase.Active) return;
             // F7 自检：直接开 T7（证词归位）。之前这里开的是 M1 的 DEBUG-01，
@@ -173,6 +170,14 @@ namespace EggRescue
             if (player.GetComponent<PlayerInteraction>() == null)
                 player.AddComponent<PlayerInteraction>();
             return player;
+        }
+
+        internal static void RefreshLoadedState()
+        {
+            if (PlayerController.Instance != null)
+                ApplySavedPose(PlayerController.Instance.gameObject);
+            if (CheeseSpawner.Instance != null) CheeseSpawner.Instance.SpawnAll();
+            foreach (var pickup in FindObjectsOfType<CheesePickup>(true)) pickup.ApplyVisibility();
         }
 
         static void ApplySavedPose(GameObject player)

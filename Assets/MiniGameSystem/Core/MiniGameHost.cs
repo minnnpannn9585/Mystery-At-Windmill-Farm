@@ -233,11 +233,7 @@ namespace EggRescue.MiniGame
         void HandleSubmit(MiniGameBoard board)
         {
             var def = board.Definition;
-            WriteSubmit(def);
-            if (string.IsNullOrEmpty(def.ContinuationId))
-                MiniGameSave.Clear(def.Id);
-            else
-                MiniGameSave.Capture(new MiniGameProgress { DefId = def.Id, Done = 1, Total = 1, InProgress = false });
+            RecordSubmission(def);
             SaveService.Save();
 
             // §7.8 Q12「拨开 + 翻面同一局」：拨草段完成先记住续段，等入册演出 + 拆板子后再开。
@@ -251,6 +247,16 @@ namespace EggRescue.MiniGame
             }
 
             MiniGameResultFlight.Play(_canvas, board, () => Teardown(true));
+        }
+
+        // The same submitted flags, counters and continuation state are needed by editor jumps.
+        internal static void RecordSubmission(MiniGameDef def)
+        {
+            WriteSubmit(def);
+            if (string.IsNullOrEmpty(def.ContinuationId))
+                MiniGameSave.Clear(def.Id);
+            else
+                MiniGameSave.Capture(new MiniGameProgress { DefId = def.Id, Done = 1, Total = 1, InProgress = false });
         }
 
         /// <summary>
